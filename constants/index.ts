@@ -1,9 +1,9 @@
 export const Skill_data = [
     {
-      skill_name: "Html 5",
-      Image: "/html.png",
-      width: 80,
-      height: 80,
+      skill_name: "Desenvolvimento",
+      Image: "/PC_POLAR.svg",
+      width: 800,
+      height: 800,
     }
   
   ];
@@ -19,29 +19,29 @@ export const Skill_data = [
   
   export const Frontend_skill = [
     {
-      skill_name: "Html 5",
-      Image: "/html.png",
-      width: 80,
-      height: 80,
+      skill_name: "PO",
+      Image: "/PO.svg",
+      width: 900,
+      height: 900,
     }
   ];
   
   export const Backend_skill = [
     {
-      skill_name: "Node js",
-      Image: "/node-js.png",
-      width: 80,
-      height: 80,
+      skill_name: "The Whodo",
+      Image: "/WHODO.svg",
+      width: 1000,
+      height: 1000,
     }
   
   ];
   
   export const Full_stack = [
     {
-      skill_name: "React Native",
-      Image: "/ReactNative .png",
-      width: 70,
-      height: 70,
+      skill_name: "App Mobile",
+      Image: "/AppMobile.svg",
+      width: 800,
+      height: 800,
     }
   
   ];
@@ -52,8 +52,8 @@ export const Skill_data = [
     {
       skill_name: "AWS",
       Image: "/AWS_Cloud.svg",
-      width: 300,
-      height: 300,
+      width: 900,
+      height: 900,
     },
   ];
   
