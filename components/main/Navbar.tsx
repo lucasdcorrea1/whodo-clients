@@ -42,7 +42,10 @@ const Navbar = () => {
 
           {Socials.map((social) => (
             social.redirect ? (
-              <a key={social.name}> 
+              <Link 
+              key={social.name}
+              href={social.href}
+              > 
                 <Image
                   src={social.src}
                   alt={social.name}
@@ -50,11 +53,9 @@ const Navbar = () => {
                   height={24}
                 >
                 </Image>
-                <Link href="/Login">Login</Link>
-              </a>
-
+              </Link>
             ) : (
-              <a key={social.name} href={social.url} target="_blank"> 
+              <a key={social.name} href={social.href} target="_blank"> 
                 <Image
                   src={social.src}
                   alt={social.name}

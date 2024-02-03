@@ -24,15 +24,13 @@ export const Skill_data = [
       redirect: false,
       name: "instagram",
       src: "/instagram.svg",
-      page: "null",
-      url: "https://www.instagram.com/code.craf"
+      href: "https://www.instagram.com/code.craf"
     },
     {
       redirect: true,
-      name: "LGPD",
-      src: "/LGPD.svg",
-      page: "/Login",
-      url: "https://www.instagram.com/code.craf"
+      name: "Login",
+      src: "/Login.svg",
+      href: "/Login"
     }
   ];
   
