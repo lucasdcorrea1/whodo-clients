@@ -45,7 +45,9 @@ const Encryption = () => {
         </div>
 
         <div className="Welcome-box px-[15px] py-[4px] z-[20] brder my-[20px] border-[#7042f88b] opacity-[0.9]">
-          <h1 className="Welcome-text text-[12px]">Guardião</h1>
+          <a href="https://www.instagram.com/signa.juris/" target="_blank"> 
+              <h1 className="Welcome-text text-[12px]">Guardião</h1>
+          </a> 
         </div>
       </div>
       <div className="absolute z-[20] bottom-[10px] px-[5px]">

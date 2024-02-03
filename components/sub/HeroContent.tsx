@@ -47,12 +47,14 @@ const HeroContent = () => {
         >
          Inovação e excelência técnica na CodeCrafterrs, transformando visões em realidade digital.
         </motion.p>
-        <motion.a
-          variants={slideInFromLeft(1)}
-          className="py-2 button-primary text-center text-white cursor-pointer rounded-lg max-w-[200px]"
-        >
-          conecte
-        </motion.a>
+          <motion.a
+            href="https://wa.me/message/IN2WJOKLBRJ2G1"
+            target={"_blank"}
+            variants={slideInFromLeft(1)}
+            className="py-2 button-primary text-center text-white cursor-pointer rounded-lg max-w-[200px]"
+          >
+            conecte
+          </motion.a>
       </div>
 
       <motion.div

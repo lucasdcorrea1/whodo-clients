@@ -8,6 +8,8 @@ import {
 import React from "react";
 import SkillDataProvider from "../sub/SkillDataProvider";
 import SkillText from "../sub/SkillText";
+import SkillTextAWS from "../sub/SkillTextAWS";
+import SkillTextWhodo from "../sub/SkillTextWhodo";
 
 const Skills = () => {
   return (
@@ -41,6 +43,8 @@ const Skills = () => {
           />
         ))}
       </div> */}
+
+<SkillTextAWS />
       <div className="flex flex-row justify-around flex-wrap mt-4 gap-5 items-center">
         {Backend_skill.map((image, index) => (
           <SkillDataProvider
@@ -63,6 +67,7 @@ const Skills = () => {
           />
         ))}
       </div> */}
+            <SkillTextWhodo />
       <div className="flex flex-row  justify-around flex-wrap mt-1 gap-1 items-center">
         {Other_skill.map((image, index) => (
           <SkillDataProvider
