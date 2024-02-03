@@ -21,8 +21,18 @@ export const Skill_data = [
   
   export const Socials = [
     {
+      redirect: false,
       name: "instagram",
       src: "/instagram.svg",
+      page: "null",
+      url: "https://www.instagram.com/code.craf"
+    },
+    {
+      redirect: true,
+      name: "LGPD",
+      src: "/LGPD.svg",
+      page: "/Login",
+      url: "https://www.instagram.com/code.craf"
     }
   ];
   

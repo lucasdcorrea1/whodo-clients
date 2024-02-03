@@ -1,6 +1,7 @@
 import { Socials } from "@/constants";
 import Image from "next/image";
 import React from "react";
+import Link from "next/link";
 
 const Navbar = () => {
   return (
@@ -38,22 +39,32 @@ const Navbar = () => {
         </div>
 
         <div className="flex flex-row gap-5">
-        <a href="https://www.instagram.com/code.craf" target="_blank">
 
           {Socials.map((social) => (
-                    <Image
-                      src={social.src}
-                      alt={social.name}
-                      key={social.name}
-                      width={24}
-                      height={24}
-                    />
+            social.redirect ? (
+              <a key={social.name}> 
+                <Image
+                  src={social.src}
+                  alt={social.name}
+                  width={24}
+                  height={24}
+                >
+                </Image>
+                <Link href="/Login">Login</Link>
+              </a>
 
-  
-            
+            ) : (
+              <a key={social.name} href={social.url} target="_blank"> 
+                <Image
+                  src={social.src}
+                  alt={social.name}
+                  width={24}
+                  height={24}
+                >
+                </Image>
+              </a>
+            )
           ))}
-        </a>
-
         </div>
       </div>
     </div>
