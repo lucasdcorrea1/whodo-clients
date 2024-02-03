@@ -12,9 +12,9 @@ const Projects = () => {
       </h1>
       <div className="h-full w-full flex flex-col md:flex-row gap-10 px-10">
         <ProjectCard
-          src="/MVP.svg"
-          title="Impulso Inicial"
-          description="Desperte Novas Possibilidades com Nosso Lançamento Inovador."
+          src="/CodeCraf.svg"
+          title="CodeCrafterrs Alquimistas Digitais"
+          description="Forjando Códigos, Transformando Visões. Onde a Inovação encontra a Excelência Técnica."
         />
         <ProjectCard
           src="/LGPD.svg"
@@ -22,9 +22,9 @@ const Projects = () => {
           description="Segurança cibernética eficiente, sua defesa sólida para a conformidade LGPD. Proteja com confiança."
         />
         <ProjectCard
-          src="/CodeCraf.svg"
-          title="CodeCrafterrs Alquimistas Digitais"
-          description="Forjando Códigos, Transformando Visões. Onde a Inovação encontra a Excelência Técnica."
+          src="/MVP.svg"
+          title="Impulso Inicial"
+          description="Desperte Novas Possibilidades com Nosso Lançamento Inovador."
         />
       </div>
     </div>
