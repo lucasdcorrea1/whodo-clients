@@ -10,6 +10,10 @@ import {
 import Image from "next/image";
 import { log } from "console";
 
+import Button from '@mui/material/Button';
+import Snackbar, { SnackbarOrigin } from '@mui/material/Snackbar';
+
+
 const LoginForm = () => {
 
   const [state, setState] = useState<string>('login');
@@ -28,6 +32,17 @@ const LoginForm = () => {
       animate="visible"
       className="flex flex-row items-center justify-center px-20 mt-40 w-full z-[20]"
     >
+            <motion.div
+        variants={slideInFromRight(0.8)}
+        className="w-full h-full flex justify-center items-center pe-10"
+      >
+        <Image
+          src="/AWS_Cloud.svg"
+          alt="work icons"
+          height={400}
+          width={400}
+        />
+      </motion.div>
       <motion.div
         variants={slideInFromTop}
       >
@@ -62,7 +77,7 @@ const LoginForm = () => {
                   <input className="field" type="password" placeholder="Senha" />
                 </div>
                 <div className="inputBox">
-                  <button onClick={() => handleButton()} className="submit" type="button" id="btn">conecte</button>
+                  <Button variant="text" onClick={() => handleButton()} className="submit" type="button" id="btn">conecte</Button>
                 </div>
               </>
             }
@@ -77,17 +92,6 @@ const LoginForm = () => {
         </div>
       </motion.div>
 
-      <motion.div
-        variants={slideInFromRight(0.8)}
-        className="w-full h-full flex justify-center items-center pe-10"
-      >
-        <Image
-          src="/AWS_Cloud.svg"
-          alt="work icons"
-          height={650}
-          width={650}
-        />
-      </motion.div>
     </motion.div>
   );
 };
