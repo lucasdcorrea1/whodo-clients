@@ -30,7 +30,7 @@ export const Skill_data = [
       redirect: true,
       name: "Login",
       src: "/Login.svg",
-      href: "/Login"
+      href: "/login"
     }
   ];
   

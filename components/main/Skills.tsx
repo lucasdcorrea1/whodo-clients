@@ -15,7 +15,7 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="flex flex-col items-center justify-center gap-3 h-full relative overflow-hidden pb-80 py-20"
+      className="flex flex-col items-center justify-center gap-3 h-full relative overflow-hidden"
       style={{ transform: "scale(0.9" }}
     >
       <SkillText />
@@ -67,8 +67,8 @@ const Skills = () => {
           />
         ))}
       </div> */}
-            <SkillTextWhodo />
-      <div className="flex flex-row  justify-around flex-wrap mt-1 gap-1 items-center">
+      <SkillTextWhodo />
+      <div className="flex flex-row  justify-around flex-wrap mt-1 gap-1 items-center pt-24">
         {Other_skill.map((image, index) => (
           <SkillDataProvider
             key={index}
