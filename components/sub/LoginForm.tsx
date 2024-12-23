@@ -36,9 +36,9 @@ const LoginForm = () => {
     resetForm();
   };
 
-  const handleSubmit = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
+  
     if (state === "register") {
       if (!formData.name || !formData.email || !formData.password || !formData.cpfCnpj) {
         showNotification("Por favor, preencha todos os campos obrigatórios.", "warning");
