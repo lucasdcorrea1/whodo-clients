@@ -83,16 +83,7 @@ main {
   overflow: hidden; /* Remove overflow */
 }
 
-/* Estilo do vídeo */
-video {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  z-index: -1; /* Mantém o vídeo embaixo dos elementos */
-}
+
 
 .project-title {
   font-size: 1.5rem;
@@ -160,3 +151,88 @@ video {
 }
 
 
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* Garante o preenchimento completo da tela */
+  z-index: 1; /* Coloca o conteúdo acima do vídeo */
+  padding: 2rem 1rem;
+  text-align: center;
+  gap: 2rem;
+}
+
+.hero-container .hero-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.hero-container .hero-button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(to right, #4f46e5, #6366f1);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.hero-container .hero-button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(to right, #4338ca, #4f46e5);
+}
+
+/* Vídeo do Hero */
+.hero-container video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Vídeo de fundo */
+video.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1; /* Coloca o vídeo de fundo abaixo do conteúdo */
+}
+
+/* Estilo adicional para ajustar espaços */
+.relative-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Ajuste para o layout responsivo */
+@media (min-width: 1024px) {
+  .hero-container {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4rem;
+  }
+
+  .hero-container .hero-text {
+    font-size: 2rem;
+    max-width: 50%;
+  }
+
+  .hero-container video {
+    max-width: 50%;
+    max-height: 500px;
+  }
+}

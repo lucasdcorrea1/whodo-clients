@@ -1,7 +1,7 @@
 export const Product_data = [
   {
     skill_name: "Essencial",
-    Image: "/mainIconsdark.png",
+    Image: "/Product06.png",
     width: 600,
     height: 600,
     value: 150, // Valor do produto
@@ -11,7 +11,7 @@ export const Product_data = [
   },
   {
     skill_name: "Avançado",
-    Image: "/Product02.png",
+    Image: "/Product04.png",
     width: 600,
     height: 600,
     value: 300, // Valor do produto
@@ -21,7 +21,7 @@ export const Product_data = [
   },
   {
     skill_name: "Personalizado",
-    Image: "/Product03.png",
+    Image: "/Product05.png",
     width: 600,
     height: 600,
     value: 500, // Valor do produto

@@ -9,7 +9,16 @@ const HeroLogin = () => {
         autoPlay
         muted
         loop
-        className="rotate-180 absolute top-[-340px]  h-full w-full left-0 z-[1]"
+        className="absolute inset-0 h-full w-full pointer-events-none"
+        style={{
+          position: "absolute",
+          zIndex: 1,
+          transform: "rotate(180deg) scale(1.2)", // Gira e ajusta escala
+          left: "50%",
+          top: "8%",
+          transformOrigin: "center",
+          translate: "-50% -50%", // Centraliza o vídeo
+        }}
       >
         <source src="/blackhole.webm" type="video/webm" />
       </video>
