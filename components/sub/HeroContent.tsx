@@ -15,56 +15,57 @@ const HeroContent = () => {
     <motion.div
       initial="hidden"
       animate="visible"
-      className="flex flex-row items-center justify-center px-20 mt-40 w-full z-[20]"
+      className="flex flex-col-reverse lg:flex-row items-center justify-between w-full px-6 sm:px-12 lg:px-20 mt-20 lg:mt-0"
     >
-      <div className="h-full w-full flex flex-col gap-5 justify-center m-auto text-start">
+      {/* Texto */}
+      <div className="flex flex-col gap-5 items-start max-w-lg w-full text-center lg:text-left">
         <motion.div
           variants={slideInFromTop}
-          className="Welcome-box py-[8px] px-[7px] border border-[#7042f88b] opacity-[0.9]"
+          className="flex items-center py-2 px-3 border border-[#7042f88b] opacity-90 rounded-lg bg-black/50"
         >
-          <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
-          <h1 className="Welcome-text text-[13px]">
-          Venda mais com tecnologia, cresça com eficiência
+          <SparklesIcon className="text-[#b49bff] mr-2 h-5 w-5" />
+          <h1 className="text-sm text-white">
+            Venda mais com tecnologia, cresça com eficiência
           </h1>
         </motion.div>
 
         <motion.div
           variants={slideInFromLeft(0.5)}
-          className="flex flex-col gap-6 mt-6 text-6xl font-bold text-white max-w-[600px] w-auto h-auto"
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight"
         >
-          <span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-              {" "}
-              CodeCrafterrs{" "}
-            </span>
-            Seu E-commerce Pronto para Crescer
-          </span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
+            CodeCrafterrs
+          </span>{" "}
+          Seu E-commerce Pronto para Crescer
         </motion.div>
 
         <motion.p
           variants={slideInFromLeft(0.8)}
-          className="text-lg text-gray-400 my-5 max-w-[600px]"
+          className="text-base sm:text-lg text-gray-400"
         >
           Entregamos a plataforma perfeita para sua marca. Fácil de personalizar, pronta para vender e feita para crescer com você.
         </motion.p>
-          <motion.a
-            href="/login"
-            variants={slideInFromLeft(1)}
-            className="py-2 button-primary text-center text-white cursor-pointer rounded-lg max-w-[200px]"
-          >
-            Comece e venda mais!
-          </motion.a>
+
+        <motion.a
+          href="/login"
+          variants={slideInFromLeft(1)}
+          className="py-2 px-6 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-center rounded-lg hover:opacity-90 transition-all duration-300"
+        >
+          Comece e venda mais!
+        </motion.a>
       </div>
 
+      {/* Imagem */}
       <motion.div
         variants={slideInFromRight(0.8)}
-        className="w-full h-full flex justify-center items-center"
+        className="flex justify-center items-center w-full max-w-xs sm:max-w-md lg:max-w-lg"
       >
         <Image
           src="/Product01.png"
           alt="work icons"
-          height={650}
-          width={650}
+          height={500}
+          width={500}
+          className="object-contain"
         />
       </motion.div>
     </motion.div>

@@ -4,7 +4,8 @@ export const Product_data = [
     Image: "/mainIconsdark.png",
     width: 600,
     height: 600,
-    description: "Ideal para pequenos negócios que querem começar a vender online de forma prática e acessível. Inclui: Plataforma pronta para uso, design personalizável, suporte técnico básico e integração com métodos de pagamento.",
+    description:
+      "Ideal para pequenos negócios que querem começar a vender online de forma prática e acessível. Inclui: Plataforma pronta para uso, design personalizável, suporte técnico básico e integração com métodos de pagamento.",
     action: "Comece já e alcance novos clientes!",
   },
   {
@@ -12,10 +13,21 @@ export const Product_data = [
     Image: "/Product02.png",
     width: 600,
     height: 600,
-    description: "Feito para negócios que buscam escalabilidade e alta performance. Inclui: Todas as funcionalidades do Plano Essencial, relatórios detalhados de vendas, integração com marketplaces e redes sociais, suporte técnico premium e ferramentas de SEO e marketing avançado.",
+    description:
+      "Feito para negócios que buscam escalabilidade e alta performance. Inclui: Todas as funcionalidades do Plano Essencial, relatórios detalhados de vendas, integração com marketplaces e redes sociais, suporte técnico premium e ferramentas de SEO e marketing avançado.",
     action: "Invista no sucesso do seu e-commerce agora!",
   },
+  {
+    skill_name: "E-commerce Personalizado",
+    Image: "/Product03.png",
+    width: 600,
+    height: 600,
+    description:
+      "Perfeito para negócios que precisam de uma solução exclusiva e sob medida. Inclui: Desenvolvimento totalmente customizado, consultoria estratégica, design exclusivo, integração com APIs personalizadas e suporte técnico dedicado 24/7.",
+    action: "Transforme sua visão em realidade!",
+  },
 ];
+
   
   export const Socials = [
     {

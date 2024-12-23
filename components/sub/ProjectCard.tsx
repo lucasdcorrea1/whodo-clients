@@ -9,18 +9,24 @@ interface Props {
 
 const ProjectCard = ({ src, title, description }: Props) => {
   return (
-    <div className="py-8 w-[33%] flex flex-col justify-center items-center relative overflow-hidden rounded-lg shadow-lg border border-[#2A0E61]">
+    <div className="w-full max-w-sm flex flex-col items-center justify-between bg-[#1a1a2c] rounded-lg shadow-md border border-[#2A0E61] p-6 mx-auto transition-transform hover:scale-105">
+      {/* Imagem do Projeto */}
       <Image
         src={src}
         alt={title}
-        width={300}
-        height={300}
-        className="object-contain"
+        width={200}
+        height={200}
+        className="object-contain mb-4"
       />
 
-      <div className="relative p-2 text-center w-[90%]">
-        <h1 className="text-2xl font-semibold text-white">{title}</h1>
-        <p className="mt-2 text-gray-300 text-sm">{description}</p>
+      {/* Conteúdo */}
+      <div className="text-center">
+        <h1 className="text-xl sm:text-2xl font-semibold text-white mb-2">
+          {title}
+        </h1>
+        <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+          {description}
+        </p>
       </div>
     </div>
   );

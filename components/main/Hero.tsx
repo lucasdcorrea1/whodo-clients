@@ -3,12 +3,12 @@ import HeroContent from "../sub/HeroContent";
 
 const Hero = () => {
   return (
-    <div  className="relative flex flex-col h-full w-full" id="about-me">
+    <div className="relative flex flex-col items-center justify-center w-full min-h-screen" id="about-me">
       <video
         autoPlay
         muted
         loop
-        className="rotate-180 absolute top-[-340px]  h-full w-full left-0 z-[1]"
+        className="absolute inset-0 h-full w-full object-cover z-[-1]"
       >
         <source src="/blackhole.webm" type="video/webm" />
       </video>
