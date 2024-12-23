@@ -61,7 +61,7 @@ const HeroContent = () => {
         className="flex justify-center items-center w-full max-w-xs sm:max-w-md lg:max-w-lg relative z-10"
       >
         <video
-          src="/video01.mp4"
+          src="/video04.mp4"
           autoPlay
           muted
           loop
