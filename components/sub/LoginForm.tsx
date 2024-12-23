@@ -30,12 +30,13 @@ const LoginForm = () => {
     setFormData({ name: "", email: "", password: "", cpfCnpj: "" });
   };
 
-  const handleState = (newState) => {
+  type FormState = "login" | "register" | "recovery";
+  const handleState = (newState:  FormState) => {
     setState(newState);
     resetForm();
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
 
     if (state === "register") {
