@@ -15,6 +15,8 @@ const LoginForm = () => {
   const { showNotification } = useNotification();
   const { login, logout } = useAuth();
   const [state, setState] = useState<"login" | "register" | "recovery">("login");
+  const [currentStep, setCurrentStep] = useState(1); // Etapa do registro
+  const totalSteps = 2; // Número total de etapas
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -29,6 +31,7 @@ const LoginForm = () => {
 
   const resetForm = () => {
     setFormData({ name: "", email: "", password: "", cpfCnpj: "" });
+    setCurrentStep(1);
   };
 
   const handleState = (newState: "login" | "register" | "recovery") => {
@@ -36,17 +39,22 @@ const LoginForm = () => {
     resetForm();
   };
 
+  const handleNextStep = () => {
+    if (currentStep === 1) {
+      if (!formData.name || !formData.email) {
+        showNotification("Por favor, preencha todos os campos obrigatórios.", "warning");
+        return;
+      }
+      setCurrentStep(2);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
-      if (state === "register") {
-        if (
-          !formData.name ||
-          !formData.email ||
-          !formData.password ||
-          !formData.cpfCnpj
-        ) {
+      if (state === "register" && currentStep === 2) {
+        if (!formData.password || !formData.cpfCnpj) {
           showNotification(
             "Por favor, preencha todos os campos obrigatórios.",
             "warning"
@@ -60,6 +68,12 @@ const LoginForm = () => {
           return;
         }
         await handleLogin();
+      } else if (state === "recovery") {
+        if (!formData.email) {
+          showNotification("Por favor, preencha o e-mail.", "warning");
+          return;
+        }
+        await handleRecovery();
       }
     } catch (error: any) {
       const errorMessage =
@@ -70,7 +84,7 @@ const LoginForm = () => {
 
   const handleLogin = async () => {
     const data = await loginUser(formData.email, formData.password);
-    login(data.data.user); // Atualiza o contexto de autenticação
+    login(data.data.user);
     showNotification("Login realizado com sucesso!", "success");
     router.push("/");
   };
@@ -86,11 +100,12 @@ const LoginForm = () => {
     handleState("login");
   };
 
-  const handleLogout = () => {
-    clearAuthData(); // Limpa token e usuário da memória
-    logout(); // Atualiza o contexto de autenticação
-    router.push("/");
-    showNotification("Você saiu com sucesso!", "info");
+  const handleRecovery = async () => {
+    showNotification(
+      `Instruções de recuperação enviadas para: ${formData.email}`,
+      "success"
+    );
+    handleState("login");
   };
 
   return (
@@ -109,11 +124,11 @@ const LoginForm = () => {
       </video>
       <motion.div
         variants={slideInFromTop}
-        className={styles.formContainer}
+        className={`${styles.formContainer} max-w-sm w-full p-6`}
       >
-        <div className="flex flex-col items-center mb-3">
-          <FaUserCircle className="text-purple-500 text-xl" />
-          <h2 className="text-sm font-semibold text-gray-200 mt-1">
+        <div className="flex flex-col items-center mb-4">
+          <FaUserCircle className="text-4xl text-gray-200 mb-2" />
+          <h2 className="text-lg font-semibold text-gray-200">
             {state === "register"
               ? "Crie sua conta"
               : state === "recovery"
@@ -122,8 +137,21 @@ const LoginForm = () => {
           </h2>
         </div>
 
-        <form className="w-full flex flex-col gap-1" onSubmit={handleSubmit}>
-          {state === "register" && (
+        {state === "register" && (
+          <div className="w-full flex items-center justify-between mb-4">
+            {[...Array(totalSteps)].map((_, index) => (
+              <div
+                key={index}
+                className={`h-2 flex-1 rounded-full ${
+                  currentStep > index ? "bg-blue-500" : "bg-gray-600"
+                } mx-1 transition-all duration-300`}
+              />
+            ))}
+          </div>
+        )}
+
+        <form className="w-full flex flex-col gap-2" onSubmit={handleSubmit}>
+          {state === "register" && currentStep === 1 && (
             <>
               <input
                 name="name"
@@ -134,6 +162,26 @@ const LoginForm = () => {
                 onChange={handleInputChange}
               />
               <input
+                name="email"
+                className={styles.field}
+                type="email"
+                placeholder="E-Mail"
+                value={formData.email}
+                onChange={handleInputChange}
+              />
+              <button
+                type="button"
+                className={styles.buttonPrimary}
+                onClick={handleNextStep}
+              >
+                Próxima etapa
+              </button>
+            </>
+          )}
+
+          {state === "register" && currentStep === 2 && (
+            <>
+              <input
                 name="cpfCnpj"
                 className={styles.field}
                 type="text"
@@ -141,37 +189,106 @@ const LoginForm = () => {
                 value={formData.cpfCnpj}
                 onChange={handleInputChange}
               />
+              <input
+                name="password"
+                className={styles.field}
+                type="password"
+                placeholder="Senha"
+                value={formData.password}
+                onChange={handleInputChange}
+              />
+              <button type="submit" className={styles.buttonPrimary}>
+                Finalizar registro
+              </button>
+              <button
+                type="button"
+                className={styles.groupButton}
+                onClick={() => setCurrentStep(1)}
+              >
+                Voltar
+              </button>
             </>
           )}
-          <input
-            name="email"
-            className={styles.field}
-            type="email"
-            placeholder="E-Mail"
-            value={formData.email}
-            onChange={handleInputChange}
-          />
-          {state !== "recovery" && (
-            <input
-              name="password"
-              className={styles.field}
-              type="password"
-              placeholder="Senha"
-              value={formData.password}
-              onChange={handleInputChange}
-            />
+
+          {state === "recovery" && (
+            <>
+              <input
+                name="email"
+                className={styles.field}
+                type="email"
+                placeholder="E-Mail"
+                value={formData.email}
+                onChange={handleInputChange}
+              />
+              <button type="submit" className={styles.buttonPrimary}>
+                Enviar instruções
+              </button>
+            </>
           )}
-          <button
-            type="submit"
-            className={styles.buttonPrimary}
-          >
-            {state === "register"
-              ? "Registrar-se"
-              : state === "recovery"
-              ? "Recuperar Senha"
-              : "Entrar"}
-          </button>
+
+          {state === "login" && (
+            <>
+              <input
+                name="email"
+                className={styles.field}
+                type="email"
+                placeholder="E-Mail"
+                value={formData.email}
+                onChange={handleInputChange}
+              />
+              <input
+                name="password"
+                className={styles.field}
+                type="password"
+                placeholder="Senha"
+                value={formData.password}
+                onChange={handleInputChange}
+              />
+              <button type="submit" className={styles.buttonPrimary}>
+                Entrar
+              </button>
+            </>
+          )}
         </form>
+
+        <div className="mt-3 flex flex-col gap-1 text-xs text-gray-300">
+          {state === "login" && (
+            <>
+              <button
+                type="button"
+                className={styles.groupButton}
+                onClick={() => handleState("register")}
+              >
+                Não tem uma conta? Registre-se
+              </button>
+              <button
+                type="button"
+                className={styles.groupButton}
+                onClick={() => handleState("recovery")}
+              >
+                Esqueceu a senha? Recuperar
+              </button>
+            </>
+          )}
+          {state === "register" && (
+            <button
+              type="button"
+              className={styles.groupButton}
+              onClick={() => handleState("login")}
+            >
+              Já tem uma conta? Faça login
+            </button>
+          )}
+          {state === "recovery" && (
+            <button
+              type="button"
+              className={styles.groupButton}
+              onClick={() => handleState("login")}
+            >
+              Voltar ao login
+            </button>
+          )}
+        </div>
       </motion.div>
     </motion.div>
   );

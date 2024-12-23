@@ -15,7 +15,7 @@ const HeroLogin = () => {
           zIndex: 1,
           transform: "rotate(180deg) scale(1.2)", // Gira e ajusta escala
           left: "50%",
-          top: "8%",
+          top: "10%",
           transformOrigin: "center",
           translate: "-50% -50%", // Centraliza o vídeo
         }}

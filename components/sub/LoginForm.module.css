@@ -1,29 +1,29 @@
-/* Estilos exclusivos para o formulário de login */
+/* Estilos aprimorados para o formulário de login */
 .formContainer {
-  background-color: rgba(20, 20, 40, 0.8); /* Fundo translúcido azul escuro */
-  backdrop-filter: blur(12px); /* Efeito de desfoque */
-  border: 1px solid rgba(255, 255, 255, 0.1); /* Borda discreta */
-  border-radius: 16px; /* Cantos arredondados */
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); /* Sombra suave */
-  padding: 2rem; /* Espaçamento interno */
-  width: 360px; /* Largura fixa */
+  background-color: rgba(20, 20, 40, 0.85); /* Fundo translúcido azul escuro */
+  backdrop-filter: blur(15px); /* Efeito de desfoque mais suave */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Borda sutil */
+  border-radius: 20px; /* Cantos mais arredondados */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7); /* Sombra mais marcante */
+  padding: 2.5rem; /* Espaçamento interno maior */
+  width: 380px; /* Largura ajustada */
   max-width: 90%; /* Responsividade */
-  margin-top: 3rem; /* Espaçamento extra para evitar o menu superior */
+  margin-top: 4rem; /* Espaçamento extra para centralizar */
   display: flex;
   flex-direction: column;
   align-items: center;
   z-index: 20;
-  gap: 1.5rem; /* Espaçamento entre elementos */
+  gap: 1.8rem; /* Espaçamento entre elementos */
   text-align: center;
-  transition: all 0.3s ease; /* Suavidade em mudanças */
+  transition: all 0.4s ease; /* Suavidade em transições */
 }
 
 .field {
-  background-color: rgba(30, 30, 50, 0.9); /* Fundo escuro */
-  color: #ffffff; /* Texto branco */
+  background-color: rgba(30, 30, 50, 0.95); /* Fundo mais opaco */
+  color: #e0e0e0; /* Texto branco levemente acinzentado */
   border: 1px solid rgba(255, 255, 255, 0.2); /* Borda discreta */
-  border-radius: 8px; /* Cantos arredondados */
-  padding: 0.75rem; /* Espaçamento interno */
+  border-radius: 10px; /* Cantos arredondados */
+  padding: 0.9rem; /* Espaçamento interno maior */
   font-size: 1rem; /* Tamanho da fonte */
   width: 100%; /* Largura completa */
   outline: none; /* Remove contorno padrão */
@@ -31,32 +31,33 @@
 }
 
 .field:focus {
-  border-color: #7f7fff; /* Azul claro no foco */
-  box-shadow: 0 0 8px rgba(127, 127, 255, 0.8); /* Brilho no foco */
+  border-color: #8a8aff; /* Azul mais claro no foco */
+  box-shadow: 0 0 10px rgba(138, 138, 255, 0.8); /* Brilho mais suave no foco */
 }
 
 .buttonPrimary {
-  background: linear-gradient(90deg, #7f7fff, #6366f1); /* Gradiente azul */
+  background: linear-gradient(90deg, #8a8aff, #6c6cf1); /* Gradiente azul moderno */
   color: #ffffff; /* Texto branco */
   border: none;
-  border-radius: 8px; /* Cantos arredondados */
-  padding: 0.8rem;
+  border-radius: 10px; /* Cantos arredondados */
+  padding: 0.85rem;
   font-size: 1rem;
-  font-weight: bold;
+  font-weight: 600; /* Peso da fonte médio */
   cursor: pointer;
   width: 100%; /* Largura completa */
+  box-shadow: 0 4px 15px rgba(138, 138, 255, 0.5); /* Sombra inicial */
   transition: all 0.3s ease;
 }
 
 .buttonPrimary:hover {
-  background: linear-gradient(90deg, #6366f1, #4f51d1); /* Azul mais escuro no hover */
-  box-shadow: 0 4px 12px rgba(127, 127, 255, 0.6); /* Sombra no hover */
+  background: linear-gradient(90deg, #6c6cf1, #4f51d1); /* Azul mais vibrante no hover */
+  box-shadow: 0 6px 20px rgba(138, 138, 255, 0.7); /* Sombra mais destacada no hover */
 }
 
 .groupButton {
   background: none;
   border: none;
-  color: #a8b3cf; /* Cinza-azulado */
+  color: #b0badf; /* Cinza-azulado mais suave */
   font-size: 0.875rem; /* Tamanho menor */
   cursor: pointer;
   transition: color 0.3s ease;
@@ -64,4 +65,9 @@
 
 .groupButton:hover {
   color: #ffffff; /* Branco no hover */
+}
+
+.groupButton:focus {
+  outline: none; /* Remove contorno padrão no foco */
+  text-decoration: underline; /* Destaca botão no foco */
 }
