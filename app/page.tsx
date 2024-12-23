@@ -5,6 +5,9 @@ import Encryption from "@/components/main/Encryption";
 import Hero from "@/components/main/Hero";
 import Projects from "@/components/main/Projects";
 import Products from "@/components/main/Products";
+import Subscriptions from "@/components/main/Subscriptions";
+
+
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
@@ -22,6 +25,7 @@ export default function Home() {
     <main id="home" className="h-full w-full">
       <div className="flex flex-col">
           <Hero />
+          <Subscriptions/>
           <Products />
           <Encryption />
           <Projects />

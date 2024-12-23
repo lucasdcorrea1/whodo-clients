@@ -1,4 +1,4 @@
-"use client";
+"use client"; // Coloque isso no topo do arquivo
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -8,7 +8,6 @@ import {
   slideInFromTop,
 } from "@/utils/motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
-import Image from "next/image";
 
 const HeroContent = () => {
   return (
@@ -56,17 +55,23 @@ const HeroContent = () => {
         </motion.a>
       </div>
 
-      {/* Imagem */}
+      {/* Vídeo */}
       <motion.div
         variants={slideInFromRight(0.8)}
-        className="flex justify-center items-center w-full max-w-xs sm:max-w-md lg:max-w-lg"
+        className="flex justify-center items-center w-full max-w-xs sm:max-w-md lg:max-w-lg relative z-10"
       >
-        <Image
-          src="/Product01.png"
-          alt="work icons"
-          height={500}
-          width={500}
-          className="object-contain"
+        <video
+          src="/video01.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="object-contain w-full rounded-lg shadow-lg z-20"
+          style={{
+            zIndex: 20,
+            display: "block",
+            position: "relative",
+          }}
         />
       </motion.div>
     </motion.div>

@@ -8,12 +8,13 @@ import { useNotification } from "@/contexts/NotificationContext";
 import { useAuth } from "@/contexts/AuthProvider";
 import { FaUserCircle } from "react-icons/fa";
 import styles from "./LoginForm.module.css";
+import { loginUser, registerUser, clearAuthData } from "@/services/authService";
 
 const LoginForm = () => {
   const router = useRouter();
   const { showNotification } = useNotification();
-  const { login } = useAuth();
-  const [state, setState] = useState("login");
+  const { login, logout } = useAuth();
+  const [state, setState] = useState<"login" | "register" | "recovery">("login");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -30,91 +31,66 @@ const LoginForm = () => {
     setFormData({ name: "", email: "", password: "", cpfCnpj: "" });
   };
 
-  type FormState = "login" | "register" | "recovery";
-  const handleState = (newState:  FormState) => {
+  const handleState = (newState: "login" | "register" | "recovery") => {
     setState(newState);
     resetForm();
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-  
-    if (state === "register") {
-      if (!formData.name || !formData.email || !formData.password || !formData.cpfCnpj) {
-        showNotification("Por favor, preencha todos os campos obrigatórios.", "warning");
-        return;
+
+    try {
+      if (state === "register") {
+        if (
+          !formData.name ||
+          !formData.email ||
+          !formData.password ||
+          !formData.cpfCnpj
+        ) {
+          showNotification(
+            "Por favor, preencha todos os campos obrigatórios.",
+            "warning"
+          );
+          return;
+        }
+        await handleRegister();
+      } else if (state === "login") {
+        if (!formData.email || !formData.password) {
+          showNotification("Por favor, preencha o e-mail e a senha.", "warning");
+          return;
+        }
+        await handleLogin();
       }
-      await registerUser();
-    } else if (state === "login") {
-      if (!formData.email || !formData.password) {
-        showNotification("Por favor, preencha o e-mail e a senha.", "warning");
-        return;
-      }
-      await loginUser();
+    } catch (error: any) {
+      const errorMessage =
+        error.response?.data?.message || "Erro inesperado. Tente novamente.";
+      showNotification(`Erro: ${errorMessage}`, "error");
     }
   };
 
-  const loginUser = async () => {
-    try {
-      const response = await fetch(
-        "https://dolphin-app-drk83.ondigitalocean.app/api/v1/auth/login",
-        {
-          method: "POST",
-          headers: {
-            accept: "*/*",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: formData.email,
-            password: formData.password,
-          }),
-        }
-      );
-
-      if (response.ok) {
-        const data = await response.json();
-        login(data.data.user);
-        localStorage.setItem("token", data.data.token);
-        showNotification("Login realizado com sucesso!", "success");
-        router.push("/");
-      } else {
-        const errorData = await response.json();
-        showNotification(`Erro: ${errorData.message || "Falha no login"}`, "error");
-      }
-    } catch {
-      showNotification("Erro ao realizar o login. Tente novamente.", "error");
-    }
+  const handleLogin = async () => {
+    const data = await loginUser(formData.email, formData.password);
+    login(data.data.user); // Atualiza o contexto de autenticação
+    showNotification("Login realizado com sucesso!", "success");
+    router.push("/");
   };
 
-  const registerUser = async () => {
-    try {
-      const response = await fetch(
-        "https://dolphin-app-drk83.ondigitalocean.app/api/v1/user",
-        {
-          method: "POST",
-          headers: {
-            accept: "*/*",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            password: formData.password,
-            CpfCnpj: formData.cpfCnpj,
-          }),
-        }
-      );
+  const handleRegister = async () => {
+    await registerUser(
+      formData.name,
+      formData.email,
+      formData.password,
+      formData.cpfCnpj
+    );
+    showNotification("Usuário registrado com sucesso!", "success");
+    handleState("login");
+  };
 
-      if (response.ok) {
-        showNotification("Usuário registrado com sucesso!", "success");
-        handleState("login");
-      } else {
-        const errorData = await response.json();
-        showNotification(`Erro: ${errorData.message || "Falha no registro"}`, "error");
-      }
-    } catch {
-      showNotification("Erro ao registrar o usuário. Tente novamente.", "error");
-    }
+  const handleLogout = () => {
+    clearAuthData(); // Limpa token e usuário da memória
+    logout(); // Atualiza o contexto de autenticação
+    router.push("/");
+    showNotification("Você saiu com sucesso!", "info");
   };
 
   return (
@@ -196,49 +172,6 @@ const LoginForm = () => {
               : "Entrar"}
           </button>
         </form>
-
-        <div className="mt-2 text-center text-xs text-gray-400">
-          {state === "login" && (
-            <>
-              <span>Não tem uma conta? </span>
-              <button
-                className="text-purple-500 font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-purple-300"
-                onClick={() => handleState("register")}
-              >
-                Registrar-se
-              </button>
-              <span className="mx-1">|</span>
-              <button
-                className="text-purple-500 font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-purple-300"
-                onClick={() => handleState("recovery")}
-              >
-                Recuperar senha
-              </button>
-            </>
-          )}
-          {state === "register" && (
-            <>
-              <span>Já tem uma conta? </span>
-              <button
-                className="text-purple-500 font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-purple-300"
-                onClick={() => handleState("login")}
-              >
-                Entrar
-              </button>
-            </>
-          )}
-          {state === "recovery" && (
-            <>
-              <span>Lembrou sua senha? </span>
-              <button
-                className="text-purple-500 font-medium hover:underline focus:outline-none focus:ring-2 focus:ring-purple-300"
-                onClick={() => handleState("login")}
-              >
-                Entrar
-              </button>
-            </>
-          )}
-        </div>
       </motion.div>
     </motion.div>
   );

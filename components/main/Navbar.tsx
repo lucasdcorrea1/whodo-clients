@@ -19,6 +19,20 @@ const Navbar = () => {
     }
   }, [pathname, user, router]);
 
+  // Handle user logout
+  const handleLogout = () => {
+    // Clear localStorage, sessionStorage, and other cached data
+    localStorage.clear();
+    sessionStorage.clear();
+
+    // Call the logout function from the context (if any additional actions are needed)
+    logout();
+
+    // Refresh the page to reset the state
+    router.replace("/"); // Redirect to the homepage
+    window.location.reload(); // Force a full page reload
+  };
+
   // Scroll smoothly to sections
   const handleNavigation = (hash: string) => {
     if (pathname !== "/") {
@@ -92,7 +106,7 @@ const Navbar = () => {
                 <span className="text-white font-semibold">{user.name}</span>!
               </span>
               <button
-                onClick={logout}
+                onClick={handleLogout}
                 className="px-4 py-2 bg-gradient-to-r from-red-500 to-red-700 text-white rounded-md hover:opacity-90 transition"
               >
                 Sair
