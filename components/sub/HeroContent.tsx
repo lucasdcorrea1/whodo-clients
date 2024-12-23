@@ -36,14 +36,15 @@ const HeroContent = () => {
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
             CodeCrafterrs
           </span>{" "}
-          Seu E-commerce Pronto para Crescer
+          Seu <span className="whitespace-nowrap">E-commerce</span> Pronto para Crescer
         </motion.div>
 
         <motion.p
           variants={slideInFromLeft(0.8)}
           className="text-base sm:text-lg text-gray-400"
         >
-          Entregamos a plataforma perfeita para sua marca. Fácil de personalizar, pronta para vender e feita para crescer com você.
+          Entregamos a plataforma perfeita para sua marca. Fácil de personalizar,
+          pronta para vender e feita para crescer com você.
         </motion.p>
 
         <motion.a

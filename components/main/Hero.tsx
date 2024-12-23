@@ -3,7 +3,11 @@ import HeroContent from "../sub/HeroContent";
 
 const Hero = () => {
   return (
-    <div className="relative flex flex-col items-center justify-center w-full min-h-screen" id="about-me">
+    
+    <div
+      className="relative pt-20 flex flex-col h-full w-full mt-16" // Ajuste a margem superior
+      id="about-me"
+    >
       <video
         autoPlay
         muted
