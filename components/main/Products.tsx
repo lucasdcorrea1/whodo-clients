@@ -21,7 +21,7 @@ const Products = () => {
 
     try {
       await axios.post(
-        "http://localhost:5000/api/v1/order/subscription",
+        "https://apihml.codecrafterrs.com.br/api/v1/order/subscription",
         { value },
         {
           headers: {
@@ -33,11 +33,11 @@ const Products = () => {
       );
 
       showNotification("Compra realizada com sucesso!", "success");
-    } catch (error) {
-      showNotification(
-        `Erro ao realizar a compra: ${error.response?.data?.message || "Tente novamente."}`,
-        "error"
-      );
+    } catch (error: any) {
+      // Garantindo que 'error' seja tratado como objeto esperado
+      const errorMessage =
+        error?.response?.data?.message || "Tente novamente.";
+      showNotification(`Erro ao realizar a compra: ${errorMessage}`, "error");
     }
   };
 
