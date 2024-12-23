@@ -1,33 +1,33 @@
 "use client"
 import React from 'react'
-import {motion} from 'framer-motion'
+import { motion } from 'framer-motion'
 import { slideInFromLeft, slideInFromRight, slideInFromTop } from '@/utils/motion'
 import { CheckBadgeIcon } from '@heroicons/react/24/solid'
 
 const SkillText = () => {
   return (
-    <div className='w-full h-auto flex flex-col items-center justify-center'>
-<motion.div
-          variants={slideInFromTop}
-          className="Welcome-box py-[8px] px-[7px] border border-[#7042f88b] opacity-[0.9]"
-        >
-          <CheckBadgeIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
-          <h1 className="Welcome-text text-[13px]">
-          Sua Ideia, Nossa Expertise
-          </h1>
-        </motion.div>
-        <motion.div
+    <div className="w-full min-h-[500px] flex flex-col items-center justify-center px-6 py-12">
+      <motion.div
+        variants={slideInFromTop}
+        className="Welcome-box py-3 px-4 border border-[#7042f88b] opacity-90 flex items-center rounded-md bg-black/60"
+      >
+        <CheckBadgeIcon className="text-[#b49bff] mr-2 h-5 w-5" />
+        <h1 className="Welcome-text text-lg text-gray-200">
+          Inovação e Estratégia ao Seu Alcance
+        </h1>
+      </motion.div>
+      <motion.div
         variants={slideInFromLeft(0.5)}
-        className='text-[30px] text-white font-medium mt-[10px] text-center mb-[15px]'
-        >
-            Desenvolvimento de Software Personalizado para Empresas Visionárias
-        </motion.div>
-        <motion.div
+        className="text-3xl text-white font-bold mt-8 text-center leading-tight"
+      >
+        Soluções de E-commerce por Assinatura Sob Medida
+      </motion.div>
+      <motion.div
         variants={slideInFromRight(0.5)}
-        className='cursive text-[20px] text-gray-200 mb-10 mt-[10px] text-center'
-        >
-            Conectando ideias ao código, criamos soluções digitais que impulsionam o seu sucesso.
-        </motion.div>
+        className="text-xl text-gray-300 mt-6 text-center leading-relaxed max-w-4xl"
+      >
+        Oferecemos plataformas completas e personalizadas para alavancar seu negócio online com eficiência e profissionalismo.
+      </motion.div>
     </div>
   )
 }

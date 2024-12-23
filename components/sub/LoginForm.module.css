@@ -1,0 +1,67 @@
+/* Estilos exclusivos para o formulário de login */
+.formContainer {
+  background-color: rgba(20, 20, 40, 0.8); /* Fundo translúcido azul escuro */
+  backdrop-filter: blur(12px); /* Efeito de desfoque */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Borda discreta */
+  border-radius: 16px; /* Cantos arredondados */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); /* Sombra suave */
+  padding: 2rem; /* Espaçamento interno */
+  width: 360px; /* Largura fixa */
+  max-width: 90%; /* Responsividade */
+  margin-top: 3rem; /* Espaçamento extra para evitar o menu superior */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 20;
+  gap: 1.5rem; /* Espaçamento entre elementos */
+  text-align: center;
+  transition: all 0.3s ease; /* Suavidade em mudanças */
+}
+
+.field {
+  background-color: rgba(30, 30, 50, 0.9); /* Fundo escuro */
+  color: #ffffff; /* Texto branco */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Borda discreta */
+  border-radius: 8px; /* Cantos arredondados */
+  padding: 0.75rem; /* Espaçamento interno */
+  font-size: 1rem; /* Tamanho da fonte */
+  width: 100%; /* Largura completa */
+  outline: none; /* Remove contorno padrão */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.field:focus {
+  border-color: #7f7fff; /* Azul claro no foco */
+  box-shadow: 0 0 8px rgba(127, 127, 255, 0.8); /* Brilho no foco */
+}
+
+.buttonPrimary {
+  background: linear-gradient(90deg, #7f7fff, #6366f1); /* Gradiente azul */
+  color: #ffffff; /* Texto branco */
+  border: none;
+  border-radius: 8px; /* Cantos arredondados */
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%; /* Largura completa */
+  transition: all 0.3s ease;
+}
+
+.buttonPrimary:hover {
+  background: linear-gradient(90deg, #6366f1, #4f51d1); /* Azul mais escuro no hover */
+  box-shadow: 0 4px 12px rgba(127, 127, 255, 0.6); /* Sombra no hover */
+}
+
+.groupButton {
+  background: none;
+  border: none;
+  color: #a8b3cf; /* Cinza-azulado */
+  font-size: 0.875rem; /* Tamanho menor */
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.groupButton:hover {
+  color: #ffffff; /* Branco no hover */
+}

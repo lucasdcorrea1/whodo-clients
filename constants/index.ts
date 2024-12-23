@@ -1,23 +1,21 @@
-export const Skill_data = [    
-    {
-      skill_name: "Saas",
-      Image: "/SAASFlor.svg",
-      width: 400,
-      height: 400,
-    },
-    {
-      skill_name: "Desenvolvimento",
-      Image: "/PC_POLAR.svg",
-      width: 600,
-      height: 600,
-    },    
-    {
-      skill_name: "Saas",
-      Image: "/SAASTec.svg",
-      width: 400,
-      height: 400,
-    }
-  ];
+export const Product_data = [
+  {
+    skill_name: "E-commerce Essencial",
+    Image: "/mainIconsdark.png",
+    width: 600,
+    height: 600,
+    description: "Ideal para pequenos negócios que querem começar a vender online de forma prática e acessível. Inclui: Plataforma pronta para uso, design personalizável, suporte técnico básico e integração com métodos de pagamento.",
+    action: "Comece já e alcance novos clientes!",
+  },
+  {
+    skill_name: "E-commerce Avançado",
+    Image: "/Product02.png",
+    width: 600,
+    height: 600,
+    description: "Feito para negócios que buscam escalabilidade e alta performance. Inclui: Todas as funcionalidades do Plano Essencial, relatórios detalhados de vendas, integração com marketplaces e redes sociais, suporte técnico premium e ferramentas de SEO e marketing avançado.",
+    action: "Invista no sucesso do seu e-commerce agora!",
+  },
+];
   
   export const Socials = [
     {

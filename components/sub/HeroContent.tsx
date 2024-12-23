@@ -24,7 +24,7 @@ const HeroContent = () => {
         >
           <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
           <h1 className="Welcome-text text-[13px]">
-          Inovação poderosa, resultados tangíveis
+          Venda mais com tecnologia, cresça com eficiência
           </h1>
         </motion.div>
 
@@ -37,7 +37,7 @@ const HeroContent = () => {
               {" "}
               CodeCrafterrs{" "}
             </span>
-            Forjando Inovação Digital Excepcional
+            Seu E-commerce Pronto para Crescer
           </span>
         </motion.div>
 
@@ -45,15 +45,14 @@ const HeroContent = () => {
           variants={slideInFromLeft(0.8)}
           className="text-lg text-gray-400 my-5 max-w-[600px]"
         >
-         Inovação e excelência técnica na CodeCrafterrs, transformando visões em realidade digital.
+          Entregamos a plataforma perfeita para sua marca. Fácil de personalizar, pronta para vender e feita para crescer com você.
         </motion.p>
           <motion.a
-            href="https://wa.me/message/IN2WJOKLBRJ2G1"
-            target={"_blank"}
+            href="/login"
             variants={slideInFromLeft(1)}
             className="py-2 button-primary text-center text-white cursor-pointer rounded-lg max-w-[200px]"
           >
-            conecte
+            Comece e venda mais!
           </motion.a>
       </div>
 
@@ -62,7 +61,7 @@ const HeroContent = () => {
         className="w-full h-full flex justify-center items-center"
       >
         <Image
-          src="/mainIconsdark.svg"
+          src="/Product01.png"
           alt="work icons"
           height={650}
           width={650}

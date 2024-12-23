@@ -1,27 +1,48 @@
 {
   "compilerOptions": {
-    "target": "es6",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "preserve",
-    "incremental": true,
+    "target": "es6", // Define o padrão ES6 para compilação
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ], // Inclui bibliotecas modernas
+    "allowJs": true, // Permite arquivos JS no projeto
+    "skipLibCheck": true, // Ignora verificações de tipo em arquivos de declaração
+    "strict": true, // Ativa regras de digitação estritas
+    "noEmit": true, // Impede a saída de arquivos compilados
+    "esModuleInterop": true, // Suporte para módulos ES
+    "module": "esnext", // Configuração de módulo ES
+    "moduleResolution": "node", // Resolva módulos no estilo Node.js
+    "resolveJsonModule": true, // Permite importar arquivos JSON
+    "isolatedModules": true, // Garante que cada arquivo seja tratado como um módulo isolado
+    "jsx": "preserve", // Preserve JSX para ser transformado pelo Next.js
+    "incremental": true, // Habilita compilações incrementais para desempenho
+    "baseUrl": ".", // Base para caminhos relativos
+    "paths": {
+      "@/*": [
+        "./*"
+      ] // Atalho para importar arquivos do projeto
+    },
+    "types": [
+      "node",
+      "jest",
+      "react"
+    ], // Inclui tipos básicos para Node.js, Jest e React
+    "forceConsistentCasingInFileNames": true // Garante consistência no uso de maiúsculas/minúsculas nos caminhos
+    ,
     "plugins": [
       {
         "name": "next"
       }
-    ],
-    "paths": {
-      "@/*": ["./*"]
-    }
+    ]
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
