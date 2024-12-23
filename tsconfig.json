@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "types": ["node"],
     "target": "es6", // Define o padrão ES6 para compilação
     "lib": [
       "dom",
@@ -22,12 +23,7 @@
       "@/*": [
         "./*"
       ] // Atalho para importar arquivos do projeto
-    },
-    "types": [
-      "node",
-      "jest",
-      "react"
-    ], // Inclui tipos básicos para Node.js, Jest e React
+    },// Inclui tipos básicos para Node.js, Jest e React
     "forceConsistentCasingInFileNames": true // Garante consistência no uso de maiúsculas/minúsculas nos caminhos
     ,
     "plugins": [
