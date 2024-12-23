@@ -3,9 +3,9 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
+    "start": "next start -p $PORT",
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "npm install && next build",
     "lint": "next lint"
   },
   "engines": {
