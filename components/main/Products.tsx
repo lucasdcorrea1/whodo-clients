@@ -30,7 +30,8 @@ const cardVariants = {
   },
 };
 
-const ProductBenefits = {
+// Ajuste na tipagem para aceitar string como chave
+const ProductBenefits: Record<string, string[]> = {
   "Plano Básico": [
     "Acesso às ferramentas essenciais",
     "Suporte técnico padrão",
@@ -90,7 +91,6 @@ const Products = () => {
       viewport={{ once: true, amount: 0.2 }}
       variants={containerVariants}
     >
-      {/* Título da Seção */}
       <motion.div
         variants={cardVariants}
         className="flex flex-col items-center text-center mb-8"
@@ -118,7 +118,6 @@ const Products = () => {
             }`}
             variants={cardVariants}
           >
-            {/* Imagem do Produto */}
             <motion.img
               src={product.Image}
               alt={product.skill_name}
@@ -127,7 +126,6 @@ const Products = () => {
               className="rounded-lg mb-4 sm:mb-6 max-h-40 sm:max-h-48 object-cover w-full"
               whileHover={{ scale: 1.05 }}
             />
-            {/* Título */}
             <h3
               className={`text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-4 leading-snug ${
                 index === 1 ? "text-yellow-300" : "text-gray-50"
@@ -135,11 +133,9 @@ const Products = () => {
             >
               {product.skill_name}
             </h3>
-            {/* Descrição */}
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
               {product.description}
             </p>
-            {/* Benefícios */}
             <ul className="text-left text-gray-300 text-sm sm:text-base mb-4 sm:mb-6 space-y-2">
               {ProductBenefits[product.skill_name]?.map((benefit, idx) => (
                 <li key={idx} className="flex items-center gap-2">
@@ -148,7 +144,6 @@ const Products = () => {
                 </li>
               ))}
             </ul>
-            {/* Valor */}
             <p
               className={`text-lg font-bold mb-4 ${
                 index === 1 ? "text-yellow-400" : "text-gray-200"
@@ -156,7 +151,6 @@ const Products = () => {
             >
               R$ {product.value.toFixed(2)}/mês
             </p>
-            {/* Botão */}
             <motion.button
               onClick={() => handlePurchase(product.value)}
               className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base font-medium transition-colors duration-300 ${
