@@ -68,12 +68,18 @@ const Navbar = () => {
 
   return (
     <nav className={`fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 ${pathname === "/login" ? "bg-transparent" : ""} backdrop-blur-lg shadow-lg z-50`}>
-      {/* Logo */}
+      {/* Logo e Bem-vindo */}
       <div onClick={() => router.push("/")} className="flex items-center cursor-pointer">
         <Image src="/NavLogo.svg" alt="Logo" width={30} height={30} />
         <span className="ml-2 text-white text-xl font-semibold hidden sm:block">
           CodeCrafterrs
         </span>
+        {user && (
+          <span className="ml-2 text-gray-300 text-sm sm:text-base hidden sm:block">
+            Bem-vindo, <span className="text-white font-semibold">{user.name}</span>!
+          </span>
+
+        )}
       </div>
 
       {/* Mobile menu button */}
@@ -100,9 +106,6 @@ const Navbar = () => {
         <div className="mt-4 sm:mt-0 flex flex-col sm:flex-row items-center gap-6">
           {user ? (
             <>
-              <span className="text-gray-300 text-sm sm:text-base">
-                Bem-vindo(a), <span className="text-white font-semibold">{user.name}</span>!
-              </span>
               <button
                 onClick={handleLogout}
                 className="text-white bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-3 transition-all hover:bg-gradient-to-r hover:from-red-600 hover:to-yellow-500 hover:scale-105"
