@@ -83,8 +83,7 @@ main {
   overflow: hidden; /* Remove overflow */
 }
 
-
-
+/* Título e descrição do projeto */
 .project-title {
   font-size: 1.5rem;
   font-weight: bold;
@@ -98,9 +97,7 @@ main {
   color: #9ca3af; /* Cinza */
 }
 
-
-
-
+/* Card do projeto */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -150,7 +147,7 @@ main {
   color: #d1d1d1;
 }
 
-
+/* Hero Section */
 .hero-container {
   display: flex;
   flex-direction: column;
@@ -218,6 +215,15 @@ video.background-video {
 }
 
 /* Ajuste para o layout responsivo */
+@media (min-width: 640px) {
+  .hero-container .hero-text {
+    font-size: 1.75rem;
+  }
+  .hero-container .hero-button {
+    font-size: 1.25rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .hero-container {
     flex-direction: row;
@@ -234,5 +240,31 @@ video.background-video {
   .hero-container video {
     max-width: 50%;
     max-height: 500px;
+  }
+
+  .project-card {
+    padding: 3rem;
+  }
+
+  .project-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .project-card p {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-container {
+    gap: 6rem;
+  }
+
+  .hero-container .hero-text {
+    font-size: 2.5rem;
+  }
+
+  .project-card {
+    padding: 4rem;
   }
 }

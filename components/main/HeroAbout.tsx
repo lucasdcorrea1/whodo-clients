@@ -5,53 +5,61 @@ const HeroAbout = () => {
     <div className="text-white pt-28 pb-16 px-8 min-h-screen flex flex-col items-center justify-start space-y-16">
       {/* Seção Principal */}
       <div className="text-center max-w-4xl">
-        <h1 className="text-5xl font-extrabold tracking-tight mb-6 drop-shadow-md">
-          Sobre a {" "}
+        <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight mb-6">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
             CodeCrafterrs
           </span>
         </h1>
-        <p className="text-lg font-light leading-relaxed mb-8 text-gray-300">
+        <p className="text-lg sm:text-xl font-light leading-relaxed mb-8 text-gray-300">
           Na{" "}
           <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
             CodeCrafterrs
-          </span>, criamos soluções tecnológicas inovadoras para transformar negócios. Nosso compromisso é entregar excelência com impacto real.
+          </span>, criamos tecnologias inovadoras para transformar negócios e
+          empoderar ideias. Nosso compromisso é construir soluções que criem
+          impacto positivo, por meio da inovação e da excelência.
         </p>
       </div>
 
       {/* Seção de Missão, Visão e Valores */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full">
-        <div className="bg-purple-800 bg-opacity-20 backdrop-blur-md rounded-lg p-6 shadow-lg hover:scale-105 hover:shadow-xl transition-all duration-300">
+        <div className="bg-gradient-to-r from-purple-700 to-purple-800 p-6 rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-300">
           <h2 className="text-2xl font-bold mb-3">Missão</h2>
           <p className="text-gray-200 leading-relaxed">
-            Simplificar o complexo, desenvolvendo tecnologias que capacitam
-            empresas a alcançar seu máximo potencial.
+            Oferecer soluções tecnológicas conscientes e inovadoras, que
+            simplifiquem o complexo e permitam que nossos clientes alcancem
+            seus maiores objetivos.
           </p>
         </div>
-        <div className="bg-purple-800 bg-opacity-20 backdrop-blur-md rounded-lg p-6 shadow-lg hover:scale-105 hover:shadow-xl transition-all duration-300">
+        <div className="bg-gradient-to-r from-purple-700 to-purple-800 p-6 rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-300">
           <h2 className="text-2xl font-bold mb-3">Visão</h2>
           <p className="text-gray-200 leading-relaxed">
-            Ser referência global em soluções tecnológicas, reconhecida por
-            criatividade, qualidade e impacto positivo no mercado.
+            Ser reconhecida globalmente como líder em tecnologia,
+            destacando-se pela inovação, excelência e impacto transformador no
+            mercado.
           </p>
         </div>
-        <div className="bg-purple-800 bg-opacity-20 backdrop-blur-md rounded-lg p-6 shadow-lg hover:scale-105 hover:shadow-xl transition-all duration-300">
+        <div className="bg-gradient-to-r from-purple-700 to-purple-800 p-6 rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-300">
           <h2 className="text-2xl font-bold mb-3">Valores</h2>
           <ul className="list-disc list-inside text-gray-200 space-y-4">
             <li>
-              <strong>Integridade:</strong> Ética e transparência em tudo que fazemos.
+              <strong>Integridade:</strong> Atuamos com ética, honestidade e
+              transparência.
             </li>
             <li>
-              <strong>Inovação:</strong> Desafiar o status quo com ideias ousadas e tecnológicas.
+              <strong>Inovação:</strong> Questionamos limites e entregamos
+              ideias que transformam.
             </li>
             <li>
-              <strong>Excelência:</strong> Entregar qualidade superior em cada projeto.
+              <strong>Excelência:</strong> Buscamos sempre a perfeição em cada
+              detalhe.
             </li>
             <li>
-              <strong>Colaboração:</strong> Crescer juntos, valorizando parcerias sólidas.
+              <strong>Colaboração:</strong> Acreditamos no poder das conexões e
+              parcerias.
             </li>
             <li>
-              <strong>Impacto:</strong> Criar soluções que realmente fazem a diferença.
+              <strong>Impacto:</strong> Criamos soluções que geram resultados
+              reais e duradouros.
             </li>
           </ul>
         </div>

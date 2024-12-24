@@ -8,6 +8,8 @@ import {
   slideInFromTop,
 } from "@/utils/motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/swiper-bundle.css"; // Importando o CSS do swiper
 
 const HeroContent = () => {
   const scrollToProducts = () => {
@@ -65,7 +67,7 @@ const HeroContent = () => {
         </motion.button>
       </div>
 
-      {/* Vídeo */}
+      {/* Carrossel de Vídeo e Imagens */}
       <motion.div
         variants={slideInFromRight(0.8)}
         className="relative w-full max-w-lg"
@@ -73,14 +75,35 @@ const HeroContent = () => {
           marginTop: "-20px", // Subindo o vídeo para melhor alinhamento
         }}
       >
-        <video
-          src="/video04.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="object-contain w-full max-h-[500px] rounded-lg shadow-lg"
-        />
+        <Swiper
+          spaceBetween={10}
+          slidesPerView={1}
+          autoplay={{
+            delay: 4000, // Tempo de espera entre cada slide
+            disableOnInteraction: false, // Permite que o carrossel continue após interação
+          }}
+          loop={true} // Faz com que o carrossel seja infinito
+          pagination={{ clickable: true }} // Permite que a navegação por pontos seja clicável
+        >
+          <SwiperSlide>
+            <video
+              src="/video04.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="object-contain w-full max-h-[500px] rounded-lg shadow-lg"
+            />
+          </SwiperSlide>
+          <SwiperSlide>
+            <img
+              src="/Product03.png" // Usando a imagem Product02.png
+              alt="Produto 2"
+              className="object-contain w-full max-h-[500px] rounded-lg shadow-lg"
+            />
+          </SwiperSlide>
+          {/* Adicione mais slides conforme necessário */}
+        </Swiper>
       </motion.div>
     </div>
   );

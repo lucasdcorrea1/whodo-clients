@@ -30,6 +30,27 @@ const cardVariants = {
   },
 };
 
+const ProductBenefits = {
+  "Plano Básico": [
+    "Acesso às ferramentas essenciais",
+    "Suporte técnico padrão",
+    "Integração básica com e-commerce",
+  ],
+  "Plano Empresarial": [
+    "Acesso avançado às ferramentas",
+    "Suporte técnico prioritário",
+    "Integração completa com marketplaces",
+    "Análises de desempenho dedicadas",
+  ],
+  "Plano Premium": [
+    "Consultoria jurídica completa",
+    "Suporte técnico 24/7",
+    "Ferramentas exclusivas de automação",
+    "Integração com IA para insights avançados",
+    "Gerenciamento de conformidade LGPD",
+  ],
+};
+
 const Products = () => {
   const { showNotification } = useNotification();
 
@@ -63,24 +84,28 @@ const Products = () => {
 
   return (
     <motion.section
-      className="flex flex-col items-center justify-center gap-8 pt-24 pb-12 relative overflow-hidden min-h-screen px-4 lg:px-8"
+      className="flex flex-col items-center justify-center gap-8 pt-16 pb-12 relative min-h-screen px-4 lg:px-8"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
       variants={containerVariants}
     >
+      {/* Título da Seção */}
       <motion.div
         variants={cardVariants}
-        className="flex items-center py-2 px-3 border border-[#7042f88b] opacity-90 rounded-lg bg-black/50 mb-8"
+        className="flex flex-col items-center text-center mb-8"
       >
-        <SparklesIcon className="text-[#b49bff] mr-2 h-5 w-5" />
-        <h1 id="products" className="text-lg font-semibold text-white">
+        <SparklesIcon className="text-[#b49bff] h-8 w-8 mb-2" />
+        <h1 id="products" className="text-4xl sm:text-5xl font-bold text-white">
           Nossos Produtos e Planos
         </h1>
+        <p className="text-gray-300 text-lg mt-2">
+          Escolha a melhor solução para impulsionar seu negócio.
+        </p>
       </motion.div>
 
       <motion.div
-        className="z-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl"
+        className="z-20 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-6xl"
         variants={containerVariants}
       >
         {Product_data.map((product, index) => (
@@ -114,13 +139,22 @@ const Products = () => {
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
               {product.description}
             </p>
+            {/* Benefícios */}
+            <ul className="text-left text-gray-300 text-sm sm:text-base mb-4 sm:mb-6 space-y-2">
+              {ProductBenefits[product.skill_name]?.map((benefit, idx) => (
+                <li key={idx} className="flex items-center gap-2">
+                  <span className="text-green-400">✔</span>
+                  {benefit}
+                </li>
+              ))}
+            </ul>
             {/* Valor */}
             <p
               className={`text-lg font-bold mb-4 ${
                 index === 1 ? "text-yellow-400" : "text-gray-200"
               }`}
             >
-              R$ {product.value.toFixed(2)}
+              R$ {product.value.toFixed(2)}/mês
             </p>
             {/* Botão */}
             <motion.button
@@ -143,4 +177,3 @@ const Products = () => {
 };
 
 export default Products;
-

@@ -25,20 +25,20 @@ const Encryption = () => {
         {/* Título principal */}
         <motion.div
           variants={slideInFromTop}
-          className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-medium text-gray-200 mb-8 mt-4" // Subido um pouco mais
+          className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-medium text-gray-200 mb-20 mt-4"
         >
+          Segurança Digital com{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
             CodeCrafterrs
           </span>{" "}
           &{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
             Signa
-          </span>{" "}
-          LGPD em Ação
+          </span>
         </motion.div>
 
         {/* Cadeado e Guardião */}
-        <div className="flex flex-col items-center justify-center mb-12">
+        <div className="flex flex-col items-center justify-center mb-20">
           {/* Imagens do cadeado */}
           <div className="flex flex-col items-center group cursor-pointer">
             <Image
@@ -58,23 +58,22 @@ const Encryption = () => {
           </div>
 
           {/* Texto "Guardião" */}
-          <div className="Welcome-box px-4 py-2 z-[2] mt-4 border border-[#7042f88b] opacity-90 rounded-md text-center">
+          <div className="Welcome-box px-4 py-2 z-[2] mt-3 border border-[#7042f88b] opacity-90 rounded-md text-center">
             <a
               href="https://www.instagram.com/signa.juris/"
               target="_blank"
               rel="noopener noreferrer"
             >
               <h1 className="Welcome-text text-xs md:text-sm lg:text-base">
-                Guardião
+                Guardião LGPD
               </h1>
             </a>
           </div>
         </div>
 
         {/* Texto adicional */}
-        <div className="text-sm md:text-base lg:text-lg font-medium text-gray-300 leading-snug mt-8"> {/* Ajustado mais para baixo */}
-          Protegemos seus dados com excelência jurídica. Sua segurança, nossa
-          prioridade.
+        <div className="text-sm md:text-base lg:text-lg font-medium text-gray-300 leading-snug mt-12">
+          Protegemos seus dados com tecnologia e expertise jurídica.
         </div>
       </div>
     </div>

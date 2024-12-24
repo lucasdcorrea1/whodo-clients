@@ -1,17 +1,17 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { FaInstagram, FaYoutube, FaTiktok } from "react-icons/fa";
 import {
-  RxDiscordLogo,
   RxGithubLogo,
+  RxDiscordLogo,
   RxTwitterLogo,
   RxLinkedinLogo,
 } from "react-icons/rx";
-import { FaYoutube, FaTiktok, FaInstagram } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className="w-full text-gray-400 py-10 px-6 relative z-50">
+    <footer className="w-full text-gray-400 py-10 px-6 relative z-20">
       {/* Seção principal */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {/* Ajuda */}
@@ -185,6 +185,21 @@ const Footer = () => {
               alt="Logo Asaas"
               width={80}
               height={24}
+            />
+          </a>
+          <span>Parceiro Jurídico:</span>
+          <a
+            href="https://signajuris.com.br"  // Link para a página do parceiro, caso necessário
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:opacity-80 transition"
+          >
+            <Image
+              src="/signa.jpg" // Caminho da imagem local
+              alt="Logo Signa"
+              width={40}  // Logo Signa menor
+              height={40} // Logo Signa menor
+              className="rounded-full"  // Arredondado a logo
             />
           </a>
         </p>

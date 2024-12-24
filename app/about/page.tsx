@@ -1,5 +1,6 @@
 import React from "react";
 import HeroAbout from "@/components/main/HeroAbout";
+import TeamSection from "@/components/main/TeamSection";
 
 const About = () => {
   return (
@@ -7,6 +8,7 @@ const About = () => {
       <div className="flex flex-col items-center justify-center min-h-screen">
         {/* Hero Section */}
         <HeroAbout />
+        <TeamSection/>
       </div>
     </main>
   );

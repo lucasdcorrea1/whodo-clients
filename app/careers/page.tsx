@@ -8,7 +8,7 @@ const Careers = () => {
     email: string;
     phone: string;
     position: string;
-    resume: File | null; // Corrigido para aceitar `File` ou `null`
+    resume: File | null;
   }>({
     name: "",
     email: "",
@@ -45,17 +45,20 @@ const Careers = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center py-16 px-4">
-      <h1 className="text-4xl font-bold mb-8 text-center">
+    <div className="min-h-screen mb-12 text-white flex flex-col items-center py-16 px-4 relative z-[20]">
+      {/* Título */}
+      <h1 className="text-4xl font-bold mb-12 mt-20 text-center relative z-[20]">
         Faça parte da nossa equipe!
       </h1>
-      <p className="text-lg text-gray-300 text-center max-w-2xl mb-12">
+      <p className="text-lg text-gray-300 text-center max-w-2xl mb-12 relative z-[20]">
         Estamos sempre em busca de talentos incríveis. Preencha o formulário
         abaixo para se candidatar às nossas vagas.
       </p>
+
+      {/* Formulário */}
       <form
         onSubmit={handleSubmit}
-        className="bg-gray-800 shadow-lg rounded-lg p-6 w-full max-w-md space-y-6"
+        className="bg-gray-800 shadow-lg rounded-lg p-6 w-full max-w-md space-y-6 relative z-[20]"
       >
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-gray-300">
@@ -72,29 +75,41 @@ const Careers = () => {
             className="mt-1 block w-full p-3 rounded-md bg-gray-700 text-gray-200 focus:ring-purple-500 focus:border-purple-500"
           />
         </div>
-        {/* Outros campos do formulário */}
+
+        {/* Botão de Upload */}
         <div>
           <label htmlFor="resume" className="block text-sm font-medium text-gray-300">
             Envie seu Currículo (PDF)
           </label>
-          <input
-            type="file"
-            id="resume"
-            name="resume"
-            accept=".pdf"
-            onChange={handleFileChange}
-            required
-            className="mt-1 block w-full p-3 rounded-md bg-gray-700 text-gray-200 focus:ring-purple-500 focus:border-purple-500"
-          />
+          <div className="relative mt-2">
+            <input
+              type="file"
+              id="resume"
+              name="resume"
+              accept=".pdf"
+              onChange={handleFileChange}
+              required
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-[21]"
+            />
+            <div className="w-full py-3 px-4 bg-gray-700 text-gray-300 rounded-lg text-center border border-gray-600 cursor-pointer transition-all hover:bg-gray-600 hover:border-gray-500">
+              {formData.resume ? formData.resume.name : "Selecione um arquivo"}
+            </div>
+          </div>
         </div>
+
+        {/* Botão de Enviar */}
         <button
           type="submit"
-          className="w-full py-3 px-6 bg-purple-600 text-white font-medium rounded-md hover:bg-purple-700 transition"
+          className="w-full py-3 px-6 bg-gradient-to-r from-purple-600 to-purple-800 text-white font-medium rounded-md hover:opacity-90 transition relative z-[21]"
         >
           Enviar Currículo
         </button>
       </form>
-      {message && <p className="mt-6 text-green-400 font-semibold">{message}</p>}
+
+      {/* Mensagem de Confirmação */}
+      {message && (
+        <p className="mt-6 text-green-400 font-semibold relative z-[21]">{message}</p>
+      )}
     </div>
   );
 };
