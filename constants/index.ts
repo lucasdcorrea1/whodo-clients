@@ -1,35 +1,33 @@
 export const Product_data = [
   {
-    skill_name: "Essencial",
-    Image: "/Product06.png",
-    width: 600,
-    height: 600,
-    value: 150, // Valor do produto
-    description: "Comece a vender online de forma prática e acessível.",
-    highlights: ["Plataforma pronta para uso", "Design personalizável"],
-    action: "Comprar agora",
+    "skill_name": "Plano Básico",
+    "description": "Ideal para pequenos negócios que estão começando no mundo digital.",
+    "value": 149.90,
+    "Image": "/Product04.png",
+    "width": 200,
+    "height": 200,
+    "action": "Assine Agora"
   },
   {
-    skill_name: "Avançado",
-    Image: "/Product04.png",
-    width: 600,
-    height: 600,
-    value: 300, // Valor do produto
-    description: "Escalabilidade e alta performance para o seu negócio.",
-    highlights: ["Relatórios detalhados", "Integração com marketplaces"],
-    action: "Comprar agora",
+    "skill_name": "Plano Premium",
+    "description": "Inclui consultoria jurídica completa, suporte técnico avançado e ferramentas exclusivas.",
+    "value": 399.90,
+    "Image": "/Product06.png",
+    "width": 250,
+    "height": 250,
+    "action": "Contratar Agora"
   },
   {
-    skill_name: "Personalizado",
-    Image: "/Product05.png",
-    width: 600,
-    height: 600,
-    value: 500, // Valor do produto
-    description: "Soluções exclusivas sob medida para o seu negócio.",
-    highlights: ["Desenvolvimento customizado", "Design exclusivo"],
-    action: "Comprar agora",
-  },
-];
+    "skill_name": "Plano Empresarial",
+    "description": "Perfeito para empresas que desejam escalabilidade e suporte dedicado.",
+    "value": 299.90,
+    "Image": "/Product05.png",
+    "width": 220,
+    "height": 220,
+    "action": "Assine Agora"
+  }
+]
+
 
 
 export const Socials = [

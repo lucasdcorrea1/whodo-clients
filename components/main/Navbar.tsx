@@ -43,8 +43,32 @@ const Navbar = () => {
         element.scrollIntoView({ behavior: "smooth" });
       }
     }
-    setMenuOpen(false);
+    setMenuOpen(false); // Close the menu after navigation
   };
+
+  // Close the menu if clicking outside of it
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      const menuElement = document.querySelector(".menu-content");
+      const buttonElement = document.querySelector(".menu-button");
+
+      if (
+        menuOpen &&
+        menuElement &&
+        buttonElement &&
+        !menuElement.contains(target) &&
+        !buttonElement.contains(target)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [menuOpen]);
 
   return (
     <nav
@@ -65,7 +89,7 @@ const Navbar = () => {
 
       {/* Mobile menu button */}
       <button
-        className="text-white text-2xl sm:hidden"
+        className="menu-button text-white text-2xl sm:hidden"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label="Toggle Menu"
       >
@@ -74,7 +98,7 @@ const Navbar = () => {
 
       {/* Navigation links */}
       <div
-        className={`${
+        className={`menu-content ${
           menuOpen ? "flex" : "hidden"
         } sm:flex flex-col sm:flex-row items-center gap-6 absolute sm:static top-16 sm:top-0 left-0 w-full sm:w-auto bg-[#1a1a2c] sm:bg-transparent p-4 sm:p-0`}
       >
@@ -114,7 +138,10 @@ const Navbar = () => {
             </>
           ) : (
             <button
-              onClick={() => router.push("/login")}
+              onClick={() => {
+                router.push("/login");
+                setMenuOpen(false); // Close menu after navigation
+              }}
               className="px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-700 text-white rounded-md hover:opacity-90 transition"
             >
               Entrar

@@ -10,11 +10,19 @@ import {
 import { SparklesIcon } from "@heroicons/react/24/solid";
 
 const HeroContent = () => {
+  const scrollToProducts = () => {
+    const productsSection = document.querySelector("#products");
+    if (productsSection) {
+      productsSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <div
       className="relative flex flex-col lg:flex-row items-center justify-between w-full px-6 sm:px-8 lg:px-16 gap-8 lg:gap-12"
       style={{
-        zIndex: 2, // Garante que o conteúdo fique acima do vídeo de fundo
+        zIndex: 20, // Prioridade máxima para garantir que fique acima de tudo
+        position: "relative",
       }}
     >
       {/* Texto */}
@@ -48,13 +56,13 @@ const HeroContent = () => {
           pronta para vender e feita para crescer com você.
         </motion.p>
 
-        <motion.a
-          href="/login"
+        <motion.button
+          onClick={scrollToProducts}
           variants={slideInFromLeft(1)}
           className="py-2 px-6 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-center rounded-lg hover:opacity-90 transition-all duration-300"
         >
           Comece e venda mais!
-        </motion.a>
+        </motion.button>
       </div>
 
       {/* Vídeo */}
