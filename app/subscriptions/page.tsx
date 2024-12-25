@@ -118,11 +118,11 @@ const ClientDashboard = () => {
       <section className="bg-white shadow-lg rounded-lg p-6 mx-28 mt-6">
         <h2 className="text-lg font-medium text-gray-800 mb-4">Avisos Importantes</h2>
         <ul className="list-disc ml-5">
-          {data.notifications.map((notification) => (
+          {data.notifications.map((notification: { id: string; message: string }) => (
             <li
               key={notification.id}
               className={`text-sm font-medium mb-2 ${
-                notification.type === "alert" ? "text-red-600" : "text-yellow-600"
+                notification.id === "alert" ? "text-red-600" : "text-yellow-600"
               }`}
             >
               {notification.message}
