@@ -18,6 +18,26 @@ const teamMembers = [
     role: "CMO",
     image: "/team/gabriel.png",
   },
+  {
+    name: "Andressa",
+    role: "Coordenadora de Produto",
+    image: "/team/Andressa.png",
+  },
+  {
+    name: "David Barbosa Fernandes",
+    role: "developer front-end",
+    image: "/team/david.jpg",
+  },
+  {
+    name: "Rafael Veríssimo da Silva",
+    role: "developer back-end",
+    image: "/team/rafael.jpg",
+  },
+  {
+    name: "Gustaro Soares",
+    role: "developer full-stack",
+    image: "/team/gugu.jpg",
+  }
 ];
 
 const TeamSection = () => {
@@ -40,7 +60,7 @@ const TeamSection = () => {
             key={index}
             className="flex flex-col items-center bg-gray-800 p-6 rounded-lg shadow-md border border-gray-700 hover:shadow-lg hover:border-purple-500 transition-transform duration-300"
           >
-            <div className="relative w-28 h-28 sm:w-32 sm:h-32 mb-4">
+            <div className="relative w-28 h-28 sm:w-32 z-20 sm:h-32 mb-4">
               <img
                 src={member.image}
                 alt={member.name}

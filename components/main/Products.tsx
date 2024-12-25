@@ -2,10 +2,9 @@
 
 import { Product_data } from "@/constants";
 import React from "react";
-import { useNotification } from "@/contexts/NotificationContext";
-import axios from "axios";
 import { motion } from "framer-motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
+import { slideInFromTop } from "@/utils/motion";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -30,59 +29,7 @@ const cardVariants = {
   },
 };
 
-// Ajuste na tipagem para aceitar string como chave
-const ProductBenefits: Record<string, string[]> = {
-  "Plano Básico": [
-    "Acesso às ferramentas essenciais",
-    "Suporte técnico padrão",
-    "Integração básica com e-commerce",
-  ],
-  "Plano Empresarial": [
-    "Acesso avançado às ferramentas",
-    "Suporte técnico prioritário",
-    "Integração completa com marketplaces",
-    "Análises de desempenho dedicadas",
-  ],
-  "Plano Premium": [
-    "Consultoria jurídica completa",
-    "Suporte técnico 24/7",
-    "Ferramentas exclusivas de automação",
-    "Integração com IA para insights avançados",
-    "Gerenciamento de conformidade LGPD",
-  ],
-};
-
 const Products = () => {
-  const { showNotification } = useNotification();
-
-  const handlePurchase = async (value: number) => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      showNotification("Você precisa estar logado para realizar a compra.", "warning");
-      return;
-    }
-
-    try {
-      await axios.post(
-        "https://apihml.codecrafterrs.com.br/api/v1/order/subscription",
-        { value },
-        {
-          headers: {
-            accept: "*/*",
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      showNotification("Compra realizada com sucesso!", "success");
-    } catch (error: any) {
-      const errorMessage = error?.response?.data?.message || "Tente novamente.";
-      showNotification(`Erro ao realizar a compra: ${errorMessage}`, "error");
-    }
-  };
-
   return (
     <motion.section
       className="flex flex-col items-center justify-center gap-8 pt-16 pb-12 relative min-h-screen px-4 lg:px-8"
@@ -91,16 +38,19 @@ const Products = () => {
       viewport={{ once: true, amount: 0.2 }}
       variants={containerVariants}
     >
+      {/* Título da Seção */}
       <motion.div
         variants={cardVariants}
         className="flex flex-col items-center text-center mb-8"
       >
-        <SparklesIcon className="text-[#b49bff] h-8 w-8 mb-2" />
-        <h1 id="products" className="text-4xl sm:text-5xl font-bold text-white">
-          Nossos Produtos e Planos
+        <h1
+          id="products"
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400"
+        >
+          Planos para sua Loja Virtual
         </h1>
-        <p className="text-gray-300 text-lg mt-2">
-          Escolha a melhor solução para impulsionar seu negócio.
+        <p className="text-gray-400 text-sm sm:text-base lg:text-lg mt-2 max-w-2xl">
+          Escolha o plano ideal para transformar seu negócio.
         </p>
       </motion.div>
 
@@ -118,6 +68,7 @@ const Products = () => {
             }`}
             variants={cardVariants}
           >
+            {/* Imagem do Produto */}
             <motion.img
               src={product.Image}
               alt={product.skill_name}
@@ -126,24 +77,28 @@ const Products = () => {
               className="rounded-lg mb-4 sm:mb-6 max-h-40 sm:max-h-48 object-cover w-full"
               whileHover={{ scale: 1.05 }}
             />
+            {/* Título */}
             <h3
-              className={`text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-4 leading-snug ${
+              className={`text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-4 ${
                 index === 1 ? "text-yellow-300" : "text-gray-50"
               }`}
             >
               {product.skill_name}
             </h3>
+            {/* Descrição */}
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
               {product.description}
             </p>
+            {/* Benefícios */}
             <ul className="text-left text-gray-300 text-sm sm:text-base mb-4 sm:mb-6 space-y-2">
-              {ProductBenefits[product.skill_name]?.map((benefit, idx) => (
+              {product.benefits.map((benefit, idx) => (
                 <li key={idx} className="flex items-center gap-2">
                   <span className="text-green-400">✔</span>
                   {benefit}
                 </li>
               ))}
             </ul>
+            {/* Valor */}
             <p
               className={`text-lg font-bold mb-4 ${
                 index === 1 ? "text-yellow-400" : "text-gray-200"
@@ -151,8 +106,8 @@ const Products = () => {
             >
               R$ {product.value.toFixed(2)}/mês
             </p>
+            {/* Botão */}
             <motion.button
-              onClick={() => handlePurchase(product.value)}
               className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base font-medium transition-colors duration-300 ${
                 index === 1
                   ? "bg-yellow-400 hover:bg-yellow-500 text-black"

@@ -1,32 +1,54 @@
 export const Product_data = [
   {
-    "skill_name": "Plano Básico",
-    "description": "Ideal para pequenos negócios que estão começando no mundo digital.",
-    "value": 149.90,
-    "Image": "/Product04.png",
-    "width": 200,
-    "height": 200,
-    "action": "Assine Agora"
+    skill_name: "Plano Básico",
+    description:
+      "Tudo o que você precisa para iniciar sua loja online. Ideal para quem está começando.",
+    value: 149.90,
+    Image: "/Product04.png",
+    width: 200,
+    height: 200,
+    action: "Assine Agora",
+    benefits: [
+      "Criação de loja virtual básica",
+      "Suporte técnico padrão",
+      "Integração inicial com formas de pagamento",
+    ],
+  }, 
+   {
+    skill_name: "Plano Empresarial",
+    description:
+      "Soluções completas para empresas que buscam escalabilidade e resultados.",
+    value: 299.90,
+    Image: "/Product05.png",
+    width: 220,
+    height: 220,
+    action: "Assine Agora",
+    benefits: [
+      "Consultoria especializada para crescimento",
+      "Análise avançada de vendas e desempenho",
+      "Gestão de campanhas promocionais",
+      "Integração total com APIs externas",
+    ],
   },
   {
-    "skill_name": "Plano Premium",
-    "description": "Inclui consultoria jurídica completa, suporte técnico avançado e ferramentas exclusivas.",
-    "value": 399.90,
-    "Image": "/Product06.png",
-    "width": 250,
-    "height": 250,
-    "action": "Contratar Agora"
+    skill_name: "Plano Premium",
+    description:
+      "Recursos avançados para alavancar suas vendas e expandir seu negócio online.",
+    value: 399.90,
+    Image: "/Product06.png",
+    width: 250,
+    height: 250,
+    action: "Contratar Agora",
+    benefits: [
+      "Design personalizado para sua loja",
+      "Suporte técnico prioritário 24/7",
+      "Integração com marketplaces",
+      "Automação de marketing por e-mail",
+    ],
   },
-  {
-    "skill_name": "Plano Empresarial",
-    "description": "Perfeito para empresas que desejam escalabilidade e suporte dedicado.",
-    "value": 299.90,
-    "Image": "/Product05.png",
-    "width": 220,
-    "height": 220,
-    "action": "Assine Agora"
-  }
-]
+
+];
+
 
 
 
