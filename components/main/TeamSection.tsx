@@ -31,7 +31,7 @@ const teamMembers = [
   {
     name: "Rafael Veríssimo da Silva",
     role: "developer back-end",
-    image: "/team/rafael.jpg",
+    image: "/team/rafael01.jpg",
   },
   {
     name: "Gustaro Soares",

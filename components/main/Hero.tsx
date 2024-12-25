@@ -4,11 +4,12 @@ import HeroContent from "../sub/HeroContent";
 const Hero = () => {
   const handleRedirection = (path: string) => {
     if (path.startsWith("#")) {
-      // Scroll suave para âncoras internas
+      // Se for uma âncora na mesma página
       const element = document.querySelector(path);
       if (element) {
-        const offset = -80; // Ajuste para empurrar o conteúdo para baixo devido ao navbar
-        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+        const offset = -80; // Ajuste para empurrar o conteúdo para baixo
+        const elementPosition =
+          element.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = elementPosition + offset;
 
         window.scrollTo({
@@ -17,7 +18,7 @@ const Hero = () => {
         });
       }
     } else {
-      // Redirecionamento para outras páginas
+      // Se for uma rota para outra página
       window.location.href = path;
     }
   };
@@ -32,7 +33,8 @@ const Hero = () => {
             Transforme Seu Negócio Online
           </h1>
           <p className="mt-4 text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
-            A plataforma ideal para criar, gerenciar e expandir sua loja virtual com facilidade e eficiência.
+            A plataforma ideal para criar, gerenciar e expandir sua loja virtual
+            com facilidade e eficiência.
           </p>
 
           {/* Botões de Ação */}
