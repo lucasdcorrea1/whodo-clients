@@ -128,7 +128,7 @@ const Navbar = () => {
           onClick={() => handleNavigation("#products")}
           className="text-gray-300 hover:text-purple-500 transition"
         >
-          Produtos
+          Planos
         </button>
         <button
           onClick={() => handleNavigation("#projects")}

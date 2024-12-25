@@ -11,37 +11,96 @@ interface User {
 // Tipos para o contexto de autenticação
 interface AuthContextType {
   user: User | null;
+  isAuthenticated: boolean;
   login: (user: User) => void;
   logout: () => void;
+  isLoading: boolean; // Para indicar o estado de carregamento
+  error: string | null; // Para armazenar erros
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
+// Helper para manipular armazenamento
+const STORAGE_KEY = "user";
+
+const getUserFromStorage = (): User | null => {
+  try {
+    const storedUser = localStorage.getItem(STORAGE_KEY);
+    return storedUser ? JSON.parse(storedUser) : null;
+  } catch (error) {
+    console.error("Erro ao carregar o usuário do armazenamento:", error);
+    return null;
+  }
+};
+
+const saveUserToStorage = (user: User) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+  } catch (error) {
+    console.error("Erro ao salvar o usuário no armazenamento:", error);
+  }
+};
+
+const removeUserFromStorage = () => {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    console.error("Erro ao remover o usuário do armazenamento:", error);
+  }
+};
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   // Carregar dados do usuário armazenado ao inicializar
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    try {
+      const storedUser = getUserFromStorage();
+      if (storedUser) {
+        setUser(storedUser);
+      }
+    } catch (e) {
+      setError("Erro ao carregar os dados do usuário.");
+    } finally {
+      setIsLoading(false); // Conclui o estado de carregamento
     }
   }, []);
 
   // Função para fazer login
   const login = (user: User) => {
-    localStorage.setItem("user", JSON.stringify(user)); // Armazena no localStorage
-    setUser(user); // Atualiza o estado global
+    try {
+      saveUserToStorage(user); // Armazena no localStorage
+      setUser(user); // Atualiza o estado global
+      setError(null); // Limpa erros anteriores
+    } catch (e) {
+      setError("Erro ao fazer login.");
+    }
   };
 
   // Função para fazer logout
   const logout = () => {
-    localStorage.removeItem("user"); // Remove do localStorage
-    setUser(null); // Limpa o estado global
+    try {
+      removeUserFromStorage(); // Remove do localStorage
+      setUser(null); // Limpa o estado global
+      setError(null); // Limpa erros anteriores
+    } catch (e) {
+      setError("Erro ao fazer logout.");
+    }
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isAuthenticated: !!user,
+        login,
+        logout,
+        isLoading,
+        error,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

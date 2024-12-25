@@ -1,128 +1,160 @@
 "use client";
 
-import { Product_data } from "@/constants";
 import React from "react";
 import { motion } from "framer-motion";
-import { SparklesIcon } from "@heroicons/react/24/solid";
-import { slideInFromTop } from "@/utils/motion";
+import Lottie from "lottie-react";
+import astronautAnimation from "@/animations/astronaut.json"; // Adicione sua animação JSON aqui
+
+const plans = [
+  {
+    name: "Plano Básico",
+    oldPrice: 199.9,
+    newPrice: 150.0,
+    discount: 25,
+    benefits: [
+      "Loja virtual funcional em minutos",
+      "Suporte técnico padrão",
+      "Integração inicial com formas de pagamento",
+    ],
+    isPopular: false,
+  },
+  {
+    name: "Plano Avançado",
+    oldPrice: 399.9,
+    newPrice: 300.0,
+    discount: 25,
+    benefits: [
+      "Customização avançada da loja",
+      "Gestão de produtos ilimitados",
+      "Relatórios detalhados de vendas",
+      "Integração com marketplaces e APIs",
+    ],
+    isPopular: true,
+  },
+  {
+    name: "Plano Pro",
+    oldPrice: 699.9,
+    newPrice: 500.0,
+    discount: 28,
+    benefits: [
+      "Consultoria personalizada para negócios",
+      "Automação de marketing e CRM",
+      "Suporte técnico prioritário 24/7",
+      "Soluções avançadas white label",
+    ],
+    isPopular: false,
+  },
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      duration: 0.6,
       staggerChildren: 0.2,
+      duration: 0.8,
     },
   },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
-const Products = () => {
+const PricingPlans = () => {
   return (
-    <motion.section
-      className="flex flex-col items-center justify-center gap-8 pt-16 pb-12 relative min-h-screen px-4 lg:px-8"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={containerVariants}
+    <section
+      id="products"
+      className="relative flex flex-col items-center justify-center py-16 px-8 overflow-hidden min-h-screen"
     >
-      {/* Título da Seção */}
       <motion.div
-        variants={cardVariants}
-        className="flex flex-col items-center text-center mb-8"
+        className="absolute z-0 top-6 right-4 w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 pointer-events-none"
+        initial={{ x: 100, y: -50, opacity: 0 }}
+        animate={{ x: 0, y: 0, opacity: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
       >
-        <h1
-          id="products"
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400"
-        >
-          Planos para sua Loja Virtual
+        <Lottie animationData={astronautAnimation} loop />
+      </motion.div>
+
+      <motion.div
+        className="relative z-10 text-center mb-12"
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400">
+          Escolha o Melhor Plano para sua Loja Virtual
         </h1>
-        <p className="text-gray-400 text-sm sm:text-base lg:text-lg mt-2 max-w-2xl">
-          Escolha o plano ideal para transformar seu negócio.
+        <p className="text-gray-300 text-md mt-4">
+          Planos desenhados para transformar sua ideia em um e-commerce de sucesso, sem complicações!
         </p>
       </motion.div>
 
       <motion.div
-        className="z-20 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-6xl"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl z-10"
         variants={containerVariants}
+        initial="hidden"
+        animate="visible"
       >
-        {Product_data.map((product, index) => (
+        {plans.map((plan, index) => (
           <motion.div
             key={index}
-            className={`p-6 sm:p-8 rounded-xl flex flex-col items-center text-center backdrop-blur-md transition-all duration-300 ${
-              index === 1
-                ? "bg-gradient-to-r from-purple-600 via-purple-500 to-indigo-600 text-white shadow-xl transform scale-105 border-4 border-yellow-500"
-                : "bg-white/10 hover:bg-white/20 text-gray-50 shadow-lg"
+            className={`relative p-6 rounded-3xl shadow-xl text-center transition-transform duration-500 hover:scale-105 ${
+              plan.isPopular
+                ? "bg-gradient-to-br from-purple-700 via-indigo-800 to-cyan-900 text-white border border-cyan-400"
+                : "bg-gradient-to-br from-[#141414] via-[#202020] to-[#1b1b1b] text-gray-300 hover:bg-gradient-to-br hover:from-cyan-800 hover:to-purple-800 hover:text-white"
             }`}
             variants={cardVariants}
           >
-            {/* Imagem do Produto */}
-            <motion.img
-              src={product.Image}
-              alt={product.skill_name}
-              width={product.width}
-              height={product.height}
-              className="rounded-lg mb-4 sm:mb-6 max-h-40 sm:max-h-48 object-cover w-full"
-              whileHover={{ scale: 1.05 }}
-            />
-            {/* Título */}
-            <h3
-              className={`text-lg sm:text-xl lg:text-2xl font-semibold mb-2 sm:mb-4 ${
-                index === 1 ? "text-yellow-300" : "text-gray-50"
-              }`}
-            >
-              {product.skill_name}
-            </h3>
-            {/* Descrição */}
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
-              {product.description}
-            </p>
-            {/* Benefícios */}
-            <ul className="text-left text-gray-300 text-sm sm:text-base mb-4 sm:mb-6 space-y-2">
-              {product.benefits.map((benefit, idx) => (
-                <li key={idx} className="flex items-center gap-2">
-                  <span className="text-green-400">✔</span>
+            {plan.isPopular && (
+              <span className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-cyan-500 text-xs font-semibold text-black rounded-full shadow-md">
+                MAIS POPULAR
+              </span>
+            )}
+
+            <div className="relative mb-4">
+              <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
+              <span className="text-xs bg-red-500 text-white px-2 py-1 rounded-full absolute top-0 -right-6">
+                {plan.discount}% OFF
+              </span>
+            </div>
+
+            <div className="flex flex-col items-center mb-6">
+              <span className="text-sm text-gray-400 line-through">
+                R$ {plan.oldPrice.toFixed(2)}
+              </span>
+              <span className="text-3xl font-extrabold">
+                R$ {plan.newPrice.toFixed(2)}
+              </span>
+              <span className="text-xs mt-1 text-gray-400">/mês</span>
+            </div>
+
+            <ul className="text-left text-sm mb-6 space-y-3">
+              {plan.benefits.map((benefit, idx) => (
+                <li key={idx} className="flex items-center gap-2 text-cyan-300">
+                  <span>✔</span>
                   {benefit}
                 </li>
               ))}
             </ul>
-            {/* Valor */}
-            <p
-              className={`text-lg font-bold mb-4 ${
-                index === 1 ? "text-yellow-400" : "text-gray-200"
-              }`}
-            >
-              R$ {product.value.toFixed(2)}/mês
-            </p>
-            {/* Botão */}
+
             <motion.button
-              className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base font-medium transition-colors duration-300 ${
-                index === 1
-                  ? "bg-yellow-400 hover:bg-yellow-500 text-black"
-                  : "bg-gradient-to-r from-blue-500 to-indigo-600 text-white hover:from-blue-600 hover:to-indigo-700"
+              className={`w-full px-6 py-3 rounded-full font-semibold tracking-wide shadow-md transition-transform duration-300 ${
+                plan.isPopular
+                  ? "bg-cyan-400 text-black hover:bg-cyan-500"
+                  : "bg-purple-700 hover:bg-purple-800 text-white"
               }`}
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
-              {product.action}
+              {plan.isPopular ? "Contratar Agora" : "Assine Já"}
             </motion.button>
           </motion.div>
         ))}
       </motion.div>
-    </motion.section>
+    </section>
   );
 };
 
-export default Products;
+export default PricingPlans;
