@@ -41,7 +41,7 @@ const BlogFeed = () => {
           title: "Segurança Cibernética no Mundo Hiperconectado",
           content:
             "Entenda os desafios de segurança no mundo digital e como proteger seus dados de ameaças cibernéticas.",
-          image: "/Login.svg",
+          image: "/AppMobile4.svg",
           likes: 230,
           likedByUser: false,
           timestamp: "2024-12-23T14:45:00Z",

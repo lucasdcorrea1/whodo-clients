@@ -1,19 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import HeroContent from "../sub/HeroContent";
-import Lottie from "lottie-react";
-import scrollAnimation from "@/animations/scroll.json"; // Certifique-se de adicionar sua animação JSON aqui
 
 const Hero = () => {
-  const [isScrolling, setIsScrolling] = useState(false);
-
   const handleRedirection = (path: string) => {
     if (path.startsWith("#")) {
       // Se for uma âncora na mesma página
-      const element = document.querySelector(path); 
+      const element = document.querySelector(path);
       if (element) {
-        setIsScrolling(true); // Exibir animação
         const offset = -80; // Ajuste para empurrar o conteúdo para baixo
         const elementPosition =
           element.getBoundingClientRect().top + window.scrollY;
@@ -23,9 +18,6 @@ const Hero = () => {
           top: offsetPosition,
           behavior: "smooth",
         });
-
-        // Remover animação após 1 segundo
-        setTimeout(() => setIsScrolling(false), 1000);
       }
     } else {
       // Se for uma rota para outra página
@@ -64,13 +56,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-
-      {/* Exibição da Animação de Scroll */}
-      {isScrolling && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/50">
-          <Lottie animationData={scrollAnimation} style={{ width: 200, height: 200 }} />
-        </div>
-      )}
 
       {/* Seção de Conteúdo */}
       <div id="news" className="relative">

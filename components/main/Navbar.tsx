@@ -13,14 +13,12 @@ const Navbar = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Redirect to home if on the login page and user is authenticated
   useEffect(() => {
     if (pathname === "/login" && user) {
       router.push("/");
     }
   }, [pathname, user, router]);
 
-  // Handle user logout
   const handleLogout = () => {
     localStorage.clear();
     sessionStorage.clear();
@@ -29,14 +27,13 @@ const Navbar = () => {
     window.location.reload();
   };
 
-  // Scroll smoothly to sections with an offset for the navbar
   const handleNavigation = (hash: string) => {
     if (pathname !== "/") {
       router.push(`/${hash}`);
     } else {
       const element = document.querySelector(hash);
       if (element) {
-        const offset = 120; // Ajuste a altura para garantir visibilidade
+        const offset = 120;
         const elementPosition =
           element.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = elementPosition - offset;
@@ -47,10 +44,9 @@ const Navbar = () => {
         });
       }
     }
-    setMenuOpen(false); // Close the menu after navigation
+    setMenuOpen(false);
   };
 
-  // Close the menu if clicking outside of it
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
@@ -85,11 +81,11 @@ const Navbar = () => {
         className="flex items-center cursor-pointer"
       >
         <Image src="/NavLogo.svg" alt="Logo" width={30} height={30} />
-        <span className="ml-2 text-white text-xl font-semibold hidden sm:block">
+        <span className="ml-2 text-white text-xl font-semibold hidden md:block">
           CodeCrafterrs
         </span>
         {user && (
-          <span className="ml-2 text-gray-300 text-sm sm:text-base hidden sm:block">
+          <span className="ml-2 text-gray-300 text-sm sm:text-base hidden md:block">
             Bem-vindo,{" "}
             <span className="text-white font-semibold">{user.name}</span>!
           </span>
@@ -98,7 +94,7 @@ const Navbar = () => {
 
       {/* Mobile menu button */}
       <button
-        className="menu-button text-white text-2xl sm:hidden"
+        className="menu-button text-white text-2xl md:hidden"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label="Toggle Menu"
       >
@@ -108,7 +104,7 @@ const Navbar = () => {
       {/* Navigation links */}
       <div
         className={`menu-content ${menuOpen ? "flex" : "hidden"
-          } sm:flex flex-col sm:flex-row items-center gap-6 absolute sm:static top-16 sm:top-0 left-0 w-full sm:w-auto bg-[#1a1a2c] sm:bg-transparent p-4 sm:p-0`}
+          } md:flex flex-col md:flex-row items-center gap-6 absolute md:static top-16 md:top-0 left-0 w-full md:w-auto bg-[#1a1a2c] md:bg-transparent p-4 md:p-0`}
       >
         <button
           onClick={() => handleNavigation("#home")}
@@ -139,16 +135,14 @@ const Navbar = () => {
         </button>
 
         {/* User actions */}
-        <div className="mt-4 sm:mt-0 flex flex-col sm:flex-row items-center gap-6">
+        <div className="mt-4 md:mt-0 flex flex-col md:flex-row items-center gap-6">
           {user ? (
-            <>
-              <button
-                onClick={handleLogout}
-                className="text-white bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-3 transition-all hover:bg-gradient-to-r hover:from-red-600 hover:to-yellow-500 hover:scale-105"
-              >
-                <FaSignOutAlt className="text-xl" />
-              </button>
-            </>
+            <button
+              onClick={handleLogout}
+              className="text-white bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-3 transition-all hover:bg-gradient-to-r hover:from-red-600 hover:to-yellow-500 hover:scale-105"
+            >
+              <FaSignOutAlt className="text-xl" />
+            </button>
           ) : (
             <button
               onClick={() => {
