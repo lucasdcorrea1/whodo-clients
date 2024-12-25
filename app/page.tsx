@@ -25,7 +25,7 @@ export default function Home() {
           <Hero />
           <Subscriptions/>
           <Products />
-          <Projects />
+          {/* <Projects /> */}
           <Encryption />
       </div>
     </main>

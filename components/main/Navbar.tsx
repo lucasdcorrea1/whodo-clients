@@ -76,9 +76,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 ${
-        pathname === "/login" ? "bg-transparent" : ""
-      } backdrop-blur-lg shadow-lg z-50`}
+      className={`fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 ${pathname === "/login" ? "bg-transparent" : ""
+        } backdrop-blur-lg shadow-lg z-50`}
     >
       {/* Logo e Bem-vindo */}
       <div
@@ -108,9 +107,8 @@ const Navbar = () => {
 
       {/* Navigation links */}
       <div
-        className={`menu-content ${
-          menuOpen ? "flex" : "hidden"
-        } sm:flex flex-col sm:flex-row items-center gap-6 absolute sm:static top-16 sm:top-0 left-0 w-full sm:w-auto bg-[#1a1a2c] sm:bg-transparent p-4 sm:p-0`}
+        className={`menu-content ${menuOpen ? "flex" : "hidden"
+          } sm:flex flex-col sm:flex-row items-center gap-6 absolute sm:static top-16 sm:top-0 left-0 w-full sm:w-auto bg-[#1a1a2c] sm:bg-transparent p-4 sm:p-0`}
       >
         <button
           onClick={() => handleNavigation("#home")}
@@ -125,16 +123,10 @@ const Navbar = () => {
           News
         </button>
         <button
-          onClick={() => handleNavigation("#products")}
+          onClick={() => router.push("/solutions")}
           className="text-gray-300 hover:text-purple-500 transition"
         >
           Planos
-        </button>
-        <button
-          onClick={() => handleNavigation("#projects")}
-          className="text-gray-300 hover:text-purple-500 transition"
-        >
-          Soluções
         </button>
         <button
           onClick={() => {

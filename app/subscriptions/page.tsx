@@ -87,7 +87,7 @@ const ClientDashboard = () => {
   }
 
   return (
-    <div className="flex flex-col gap-8 p-8 bg-gradient-to-b from-gray-50 to-gray-100 h-full w-full overflow-auto">
+    <div className="flex flex-col gap-8 p-8 bg-gradient-to-b h-full w-full overflow-auto">
       <h1 className="text-2xl font-bold text-gray-800 mt-16 ml-28">Painel do Cliente</h1>
 
       {/* Summary Cards */}

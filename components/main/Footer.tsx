@@ -75,7 +75,11 @@ const Footer = () => {
                 Meios de Pagamento
               </a>
             </li>
-            <li className="cursor-pointer hover:text-purple-400 transition">ERP</li>
+            <li>
+              <Link href="/blog" className="hover:text-purple-400 transition">
+                Blog
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -189,17 +193,17 @@ const Footer = () => {
           </a>
           <span>Parceiro Jurídico:</span>
           <a
-            href="https://signajuris.com.br"  // Link para a página do parceiro, caso necessário
+            href="https://signajuris.com.br"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:opacity-80 transition"
           >
             <Image
-              src="/signa.jpg" // Caminho da imagem local
+              src="/signa.jpg"
               alt="Logo Signa"
-              width={40}  // Logo Signa menor
-              height={40} // Logo Signa menor
-              className="rounded-full"  // Arredondado a logo
+              width={40}
+              height={40}
+              className="rounded-full"
             />
           </a>
         </p>

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
 import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/swiper-bundle.css"; // Importando o CSS do swiper
+import "swiper/swiper-bundle.css";
 
 const newsArray = [
   {
@@ -28,30 +28,9 @@ const newsArray = [
     content2: "Obtenha uma consultoria gratuita ao assinar o plano premium",
     content3: "Descubra como automatizar processos e aumentar sua produtividade com nossa consultoria gratuita.",
   },
-  {
-    title: "Cresça com Eficiência",
-    title2: "Upgrade Grátis",
-    content: "A plataforma perfeita para escalar seu e-commerce",
-    content2: "Faça upgrade para o plano empresarial sem custos adicionais",
-    content3: "Melhore seus recursos e expanda seus negócios sem pagar nada a mais!",
-  },
-  {
-    title: "Insights Avançados",
-    title2: "Análise Grátis",
-    content: "Descubra novas oportunidades com dados inteligentes",
-    content2: "Receba análises gratuitas para otimizar suas vendas",
-    content3: "Tome decisões inteligentes com relatórios detalhados e gratuitos.",
-  },
-  {
-    title: "Suporte Premium",
-    title2: "24/7 Suporte",
-    content: "Acompanhamos você em cada etapa do crescimento",
-    content2: "Suporte dedicado 24/7 para todos os planos premium",
-    content3: "Conte com nossa equipe de especialistas a qualquer hora, todos os dias.",
-  },
 ];
 
-const newsInterval = 3900; // Intervalo entre as notícias em ms
+const newsInterval = 3900;
 
 const HeroContent = () => {
   const [newsIndex, setNewsIndex] = useState(0);
@@ -73,19 +52,15 @@ const HeroContent = () => {
 
   return (
     <div
-      className="relative flex flex-col lg:flex-row items-center justify-between w-full px-4 sm:px-8 lg:px-16 gap-8 lg:gap-12"
+      className="relative flex flex-col lg:flex-row items-center justify-between w-full px-4 sm:px-6 lg:px-16 gap-6 lg:gap-12 overflow-hidden" // overflow-hidden aplicado
       style={{
         zIndex: 20,
         position: "relative",
+        height: "100vh", // Garante que a seção ocupe a tela inteira
       }}
     >
       {/* Texto */}
-      <div
-        className="relative flex flex-col gap-4 lg:gap-6 items-center lg:items-start text-center lg:text-left"
-        style={{
-          minHeight: "450px", // Define uma altura mínima para evitar oscilações
-        }}
-      >
+      <div className="flex flex-col gap-4 lg:gap-6 items-center lg:items-start text-center lg:text-left">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -93,11 +68,11 @@ const HeroContent = () => {
           className="flex items-center py-1 px-3 border border-[#7042f88b] bg-black/50 opacity-90 rounded-lg"
         >
           <SparklesIcon className="text-[#b49bff] mr-2 h-5 w-5" />
-          <div className="text-xs sm:text-sm text-white flex flex-wrap justify-center lg:justify-start">
+          <div className="text-xs sm:text-sm text-white">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 font-semibold mr-2">
               {newsArray[newsIndex].title2}
             </span>
-            <span>{newsArray[newsIndex].content2}</span>
+            {newsArray[newsIndex].content2}
           </div>
         </motion.div>
 
@@ -106,44 +81,41 @@ const HeroContent = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col max-w-md sm:max-w-lg lg:max-w-xl"
+          className="flex flex-col max-w-full sm:max-w-md lg:max-w-lg"
         >
-          <h1 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-white leading-snug">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
               {newsArray[newsIndex].title}
             </span>{" "}
             {newsArray[newsIndex].content}
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed mt-2">
+          <p className="text-sm sm:text-base lg:text-lg text-gray-300 mt-2">
             {newsArray[newsIndex].content3}
           </p>
         </motion.div>
 
         <div className="mt-auto w-full flex justify-center lg:justify-start">
           <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             onClick={scrollToProducts}
-            className="py-2 px-5 sm:px-6 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-center rounded-lg hover:opacity-90 transition-all duration-300 text-sm sm:text-base"
+            className="py-2 px-5 sm:px-6 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-center rounded-lg hover:opacity-90 transition duration-300 text-sm sm:text-base"
           >
             Comece e venda mais!
           </motion.button>
         </div>
       </div>
 
-      {/* Carrossel de Vídeo e Imagens */}
+      {/* Carrossel */}
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8 }}
-        className="relative w-full max-w-xs sm:max-w-sm lg:max-w-lg flex justify-center items-center"
-        style={{
-          margin: "0 auto",
-        }}
+        className="w-full max-w-xs sm:max-w-sm lg:max-w-lg"
       >
         <Swiper
-          spaceBetween={10}
+          spaceBetween={0} // Reduz o espaçamento
           slidesPerView={1}
           autoplay={{
             delay: 4000,
@@ -159,14 +131,14 @@ const HeroContent = () => {
               muted
               loop
               playsInline
-              className="object-cover w-[90%] sm:w-[80%] lg:w-[70%] rounded-lg shadow-lg max-h-[200px] sm:max-h-[300px] lg:max-h-[350px] aspect-video mx-auto"
+              className="object-cover w-full rounded-lg shadow-lg max-h-[300px] sm:max-h-[350px] lg:max-h-[400px] aspect-video"
             />
           </SwiperSlide>
           <SwiperSlide>
             <img
               src="/Product03.png"
-              alt="Produto 2"
-              className="object-cover w-[90%] sm:w-[80%] lg:w-[70%] rounded-lg shadow-lg max-h-[200px] sm:max-h-[300px] lg:max-h-[350px] aspect-video mx-auto"
+              alt="Produto"
+              className="object-cover w-full rounded-lg shadow-lg max-h-[300px] sm:max-h-[350px] lg:max-h-[400px] aspect-video"
             />
           </SwiperSlide>
         </Swiper>

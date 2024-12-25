@@ -15,12 +15,22 @@ import {
 } from "chart.js";
 import { FiDollarSign, FiUserPlus, FiTrendingUp, FiMessageCircle } from "react-icons/fi";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/contexts/AuthProvider"; // Certifique-se de ter o contexto de autenticação configurado
 
 // Registrando os componentes do Chart.js
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, ArcElement, Title, Tooltip, Legend);
 
 const DashboardContent = () => {
   const [data, setData] = useState<any>(null);
+  const { isAuthenticated } = useAuth(); // Usando o estado de autenticação
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push("/login"); // Redireciona para a página de login se não autenticado
+    }
+  }, [isAuthenticated, router]);
 
   const fetchData = async () => {
     const response = await Promise.resolve({
@@ -104,15 +114,21 @@ const DashboardContent = () => {
   };
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    if (isAuthenticated) {
+      fetchData();
+    }
+  }, [isAuthenticated]);
+
+  if (!isAuthenticated) {
+    return <div className="text-center mt-20">Verificando autenticação...</div>;
+  }
 
   if (!data) {
     return <div className="text-center mt-20">Carregando...</div>;
   }
 
   return (
-    <div className="flex flex-col gap-8 p-8 bg-gradient-to-b from-gray-100 to-gray-200 h-full w-full overflow-auto">
+    <div className="flex flex-col gap-8 p-8 bg-gradient-to-b  h-full w-full overflow-auto">
       {/* Informative Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-20 ml-20">
         {data.cards.map((card: any, index: number) => (
