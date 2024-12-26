@@ -15,7 +15,7 @@ const Sidebar = () => {
     { label: "Ajuda", path: "/support", icon: <FiHelpCircle /> },
   ];
 
-  const marginAboveFooter = 350; // Margem para esconder antes do rodapé
+  const marginAboveFooter = 250; // Margem para esconder antes do rodapé
 
   useEffect(() => {
     const handleResize = () => {
