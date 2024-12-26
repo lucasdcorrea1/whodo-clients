@@ -1,15 +1,21 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import HeroContent from "../sub/HeroContent";
 
 const Hero = () => {
+  const router = useRouter();
+
   const handleRedirection = (path: string) => {
+    if (typeof window === "undefined" || typeof document === "undefined") {
+      return; // Garante que o código só será executado no cliente
+    }
+
     if (path.startsWith("#")) {
-      // Se for uma âncora na mesma página
       const element = document.querySelector(path);
       if (element) {
-        const offset = -80; // Ajuste para empurrar o conteúdo para baixo
+        const offset = -80; // Ajuste para âncoras na mesma página
         const elementPosition =
           element.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = elementPosition + offset;
@@ -20,8 +26,7 @@ const Hero = () => {
         });
       }
     } else {
-      // Se for uma rota para outra página
-      window.location.href = path;
+      router.push(path); // Usa o roteador do Next.js para navegação
     }
   };
 
@@ -44,12 +49,14 @@ const Hero = () => {
             <button
               onClick={() => handleRedirection("#news")}
               className="py-3 px-6 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg text-white font-semibold hover:opacity-90 transition-all duration-300 z-20"
+              aria-label="Saiba Mais sobre nossa plataforma"
             >
               Saiba Mais
             </button>
             <button
               onClick={() => handleRedirection("/consultoria")}
               className="py-3 px-6 bg-gray-800 border border-gray-600 rounded-lg text-gray-300 font-semibold hover:bg-gray-700 hover:text-white transition-all duration-300 z-20"
+              aria-label="Entre em contato com um consultor"
             >
               Fale com um Consultor
             </button>
