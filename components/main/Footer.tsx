@@ -185,7 +185,7 @@ const Footer = () => {
             className="hover:opacity-80 transition"
           >
             <Image
-              src="https://cdn-boto.asaas.com/_next/static/media/footer-logo.ece33847.svg"
+              src="/svgasaas.svg"
               alt="Logo Asaas"
               width={80}
               height={24}
