@@ -9,8 +9,10 @@ import * as THREE from "three";
 
 const StarBackground = (props: JSX.IntrinsicElements["group"]) => {
   const ref = useRef<THREE.Points>(null);
-  const [sphere] = useState(() =>
-    random.inSphere(new Float32Array(5000), { radius: 1.2 })
+
+  // Ajustando o tipo para ser explicitamente Float32Array
+  const [sphere] = useState<Float32Array>(() =>
+    random.inSphere(new Float32Array(5000), { radius: 1.2 }) as Float32Array
   );
 
   useFrame((_, delta) => {
