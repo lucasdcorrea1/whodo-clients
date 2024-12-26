@@ -25,8 +25,8 @@ const fetchFAQs = async () => {
 };
 
 const HelpPage = () => {
-  const [faqs, setFaqs] = useState<any[]>([]);
-  const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
+  const [faqs, setFaqs] = useState < any[] > ([]);
+  const [expandedFAQ, setExpandedFAQ] = useState < number | null > (null);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isLoading, setIsLoading] = useState(true);
 
@@ -47,10 +47,9 @@ const HelpPage = () => {
     setFormData({ name: "", email: "", message: "" });
   };
 
-  useState(() => {
+  useEffect(() => {
     loadFAQs();
   }, []);
-
   return (
     <div className="flex flex-col gap-8 p-8 bg-gradient-to-b from-gray-50 to-gray-100 h-full w-full overflow-auto">
       <h1 className="text-3xl font-bold text-gray-800 mt-16 ml-28">Central de Ajuda</h1>
@@ -71,9 +70,8 @@ const HelpPage = () => {
                 <div className="flex justify-between items-center">
                   <h3 className="text-lg font-semibold text-gray-800">{faq.question}</h3>
                   <FiChevronDown
-                    className={`transition-transform ${
-                      expandedFAQ === index ? "rotate-180" : "rotate-0"
-                    }`}
+                    className={`transition-transform ${expandedFAQ === index ? "rotate-180" : "rotate-0"
+                      }`}
                   />
                 </div>
                 {expandedFAQ === index && <p className="text-sm text-gray-600 mt-2">{faq.answer}</p>}
