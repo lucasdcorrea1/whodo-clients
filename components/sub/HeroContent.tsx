@@ -95,7 +95,9 @@ const HeroContent = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             onClick={() => {
-              document.querySelector("#products")?.scrollIntoView({ behavior: "smooth" });
+              if (typeof window !== "undefined") {
+                document.querySelector("#products")?.scrollIntoView({ behavior: "smooth" });
+              }
             }}
             className="py-2 px-4 sm:px-5 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-center rounded-lg hover:opacity-90 transition duration-300 text-xs sm:text-sm break-words"
           >
