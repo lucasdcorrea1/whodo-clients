@@ -2,7 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import AuthenticatedLayout from "@/components/layouts/AuthenticatedLayout";
-import StarsCanvas from "@/components/main/StarBackground";
+import dynamic from 'next/dynamic'
+const StarsCanvas = dynamic(
+  () => import("@/components/main/StarBackground"),
+  { ssr: false }
+)
 import Footer from "@/components/main/Footer";
 import Navbar from "@/components/main/Navbar";
 import { AuthProvider } from "@/contexts/AuthProvider";

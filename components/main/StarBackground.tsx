@@ -7,12 +7,12 @@ import { Points, PointMaterial } from "@react-three/drei";
 import * as random from "maath/random";
 import * as THREE from "three";
 
-const StarBackground = (props: JSX.IntrinsicElements["group"]) => {
+const StarBackground: React.FC<JSX.IntrinsicElements["group"]> = (props) => {
   const ref = useRef<THREE.Points>(null);
 
-  // Ajustando o tipo para ser explicitamente Float32Array
+  // Gerando posições para as estrelas com Float32Array
   const [sphere] = useState<Float32Array>(() =>
-    random.inSphere(new Float32Array(5000), { radius: 1.2 }) as Float32Array
+    random.inSphere(new Float32Array(5000), { radius: 1.2 })
   );
 
   useFrame((_, delta) => {
@@ -37,7 +37,7 @@ const StarBackground = (props: JSX.IntrinsicElements["group"]) => {
   );
 };
 
-const StarsCanvasComponent = () => (
+const StarsCanvasComponent: React.FC = () => (
   <div className="w-full h-auto fixed inset-0 z-[20]">
     <Canvas camera={{ position: [0, 0, 1] }}>
       <Suspense fallback={<div>Loading...</div>}>
@@ -47,7 +47,7 @@ const StarsCanvasComponent = () => (
   </div>
 );
 
-// Carregando apenas no cliente para evitar SSR
+// Evitar SSR (renderizando apenas no cliente)
 const StarsCanvas = dynamic(() => Promise.resolve(StarsCanvasComponent), {
   ssr: false,
 });
