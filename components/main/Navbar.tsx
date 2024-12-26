@@ -30,7 +30,7 @@ const Navbar = () => {
   const handleNavigation = (hash: string) => {
     if (pathname !== "/") {
       router.push(`/${hash}`);
-    } else {
+    } else if (typeof document !== "undefined") {
       const element = document.querySelector(hash);
       if (element) {
         const offset = 120;
@@ -48,32 +48,35 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as HTMLElement;
-      const menuElement = document.querySelector(".menu-content");
-      const buttonElement = document.querySelector(".menu-button");
+    if (typeof document !== "undefined") {
+      const handleClickOutside = (event: MouseEvent) => {
+        const target = event.target as HTMLElement;
+        const menuElement = document.querySelector(".menu-content");
+        const buttonElement = document.querySelector(".menu-button");
 
-      if (
-        menuOpen &&
-        menuElement &&
-        buttonElement &&
-        !menuElement.contains(target) &&
-        !buttonElement.contains(target)
-      ) {
-        setMenuOpen(false);
-      }
-    };
+        if (
+          menuOpen &&
+          menuElement &&
+          buttonElement &&
+          !menuElement.contains(target) &&
+          !buttonElement.contains(target)
+        ) {
+          setMenuOpen(false);
+        }
+      };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+      };
+    }
   }, [menuOpen]);
 
   return (
     <nav
-      className={`fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 ${pathname === "/login" ? "bg-transparent" : ""
-        } backdrop-blur-lg shadow-lg z-50`}
+      className={`fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 ${
+        pathname === "/login" ? "bg-transparent" : ""
+      } backdrop-blur-lg shadow-lg z-50`}
     >
       {/* Logo e Bem-vindo */}
       <div
@@ -103,8 +106,9 @@ const Navbar = () => {
 
       {/* Navigation links */}
       <div
-        className={`menu-content ${menuOpen ? "flex" : "hidden"
-          } md:flex flex-col md:flex-row items-center gap-6 absolute md:static top-16 md:top-0 left-0 w-full md:w-auto bg-[#1a1a2c] md:bg-transparent p-4 md:p-0`}
+        className={`menu-content ${
+          menuOpen ? "flex" : "hidden"
+        } md:flex flex-col md:flex-row items-center gap-6 absolute md:static top-16 md:top-0 left-0 w-full md:w-auto bg-[#1a1a2c] md:bg-transparent p-4 md:p-0`}
       >
         <button
           onClick={() => handleNavigation("#home")}
