@@ -18,38 +18,36 @@ const Sidebar = () => {
   const marginAboveFooter = 250; // Margem para esconder antes do rodapé
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
+    if (typeof window !== "undefined") {
+      const handleResize = () => {
+        setIsMobile(window.innerWidth <= 768);
+      };
 
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight;
-      const documentHeight = document.body.offsetHeight;
+      const handleScroll = () => {
+        const scrollPosition = window.scrollY + window.innerHeight;
+        const documentHeight = document.body.offsetHeight;
 
-      // Esconde o menu próximo ao rodapé
-      if (scrollPosition >= documentHeight - marginAboveFooter) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-    };
+        // Esconde o menu próximo ao rodapé
+        setIsVisible(scrollPosition < documentHeight - marginAboveFooter);
+      };
 
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("scroll", handleScroll);
+      window.addEventListener("resize", handleResize);
+      window.addEventListener("scroll", handleScroll);
 
-    handleResize(); // Verifica no carregamento inicial
+      handleResize(); // Verifica no carregamento inicial
 
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("scroll", handleScroll);
-    };
+      return () => {
+        window.removeEventListener("resize", handleResize);
+        window.removeEventListener("scroll", handleScroll);
+      };
+    }
   }, [marginAboveFooter]);
 
   return (
     <motion.aside
       animate={{
-        width: isMobile ? 64 : 64, // Sempre mantém a largura fixa
-        opacity: isVisible ? 1 : 0, // Esconde o menu perto do rodapé
+        width: isMobile ? 56 : 64,
+        opacity: isVisible ? 1 : 0,
         pointerEvents: isVisible ? "auto" : "none",
       }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
@@ -71,7 +69,7 @@ const Sidebar = () => {
           >
             {/* Ícone */}
             <motion.div
-              className={`text-xl w-12 h-12 flex items-center justify-center text-white bg-gradient-to-b from-blue-500 to-indigo-600 rounded-full shadow-md hover:bg-gradient-to-b hover:from-indigo-500 hover:to-blue-500 hover:shadow-lg transition-all duration-300`}
+              className="text-xl w-12 h-12 flex items-center justify-center text-white bg-gradient-to-b from-blue-500 to-indigo-600 rounded-full shadow-md hover:bg-gradient-to-b hover:from-indigo-500 hover:to-blue-500 hover:shadow-lg transition-all duration-300"
               whileHover={{ scale: 1.1 }}
             >
               {item.icon}
