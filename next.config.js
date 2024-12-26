@@ -1,18 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
-    incrementalCacheHandlerPath: 'next/dist/server/incremental-cache',
+    // Verifique se o caminho existe na sua versão do Next.js
+    incrementalCacheHandlerPath: 'next/dist/server/lib/incremental-cache',
   },
   webpack: (config, { isServer }) => {
-    // Configurações específicas para evitar problemas no lado do cliente
     if (!isServer) {
       config.resolve.fallback = {
         ...config.resolve.fallback,
-        fs: false, // Evita erros ao usar o módulo 'fs' do Node.js no cliente
+        fs: false,
       };
     }
-
-    // Retorna a configuração final ajustada
     return config;
   },
 };
