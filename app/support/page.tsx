@@ -1,9 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FiMail, FiHelpCircle, FiSend, FiChevronDown } from "react-icons/fi";
 
-const fetchFAQs = async () => {
+interface FAQ {
+  question: string;
+  answer: string;
+}
+
+interface FormData {
+  name: string;
+  email: string;
+  message: string;
+}
+
+const fetchFAQs = async (): Promise<FAQ[]> => {
   return await Promise.resolve([
     {
       question: "Como posso atualizar minha assinatura?",
@@ -25,31 +36,37 @@ const fetchFAQs = async () => {
 };
 
 const HelpPage = () => {
-  const [faqs, setFaqs] = useState < any[] > ([]);
-  const [expandedFAQ, setExpandedFAQ] = useState < number | null > (null);
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [faqs, setFaqs] = useState<FAQ[]>([]);
+  const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
+  const [formData, setFormData] = useState<FormData>({ name: "", email: "", message: "" });
   const [isLoading, setIsLoading] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const loadFAQs = async () => {
-    const fetchedFAQs = await fetchFAQs();
-    setFaqs(fetchedFAQs);
-    setIsLoading(false);
-  };
+  useEffect(() => {
+    const loadFAQs = async () => {
+      const fetchedFAQs = await fetchFAQs();
+      setFaqs(fetchedFAQs);
+      setIsLoading(false);
+    };
+    loadFAQs();
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert("Mensagem enviada! Nossa equipe retornará em breve.");
-    setFormData({ name: "", email: "", message: "" });
+    setIsSubmitting(true);
+    // Simulando envio
+    setTimeout(() => {
+      alert("Mensagem enviada! Nossa equipe retornará em breve.");
+      setFormData({ name: "", email: "", message: "" });
+      setIsSubmitting(false);
+    }, 2000);
   };
 
-  useEffect(() => {
-    loadFAQs();
-  }, []);
   return (
     <div className="flex flex-col gap-8 p-8 bg-gradient-to-b from-gray-50 to-gray-100 h-full w-full overflow-auto">
       <h1 className="text-3xl font-bold text-gray-800 mt-16 ml-28">Central de Ajuda</h1>
@@ -63,15 +80,16 @@ const HelpPage = () => {
           <ul className="divide-y divide-gray-200">
             {faqs.map((faq, index) => (
               <li
-                key={index}
+                key={faq.question}
                 className="py-4 cursor-pointer"
                 onClick={() => setExpandedFAQ(expandedFAQ === index ? null : index)}
               >
                 <div className="flex justify-between items-center">
                   <h3 className="text-lg font-semibold text-gray-800">{faq.question}</h3>
                   <FiChevronDown
-                    className={`transition-transform ${expandedFAQ === index ? "rotate-180" : "rotate-0"
-                      }`}
+                    className={`transition-transform ${
+                      expandedFAQ === index ? "rotate-180" : "rotate-0"
+                    }`}
                   />
                 </div>
                 {expandedFAQ === index && <p className="text-sm text-gray-600 mt-2">{faq.answer}</p>}
@@ -129,9 +147,12 @@ const HelpPage = () => {
           </div>
           <button
             type="submit"
-            className="mt-4 bg-gradient-to-r from-green-400 to-green-600 text-white font-medium py-2 px-6 rounded-lg shadow hover:opacity-90 transition"
+            disabled={isSubmitting}
+            className={`mt-4 bg-gradient-to-r from-green-400 to-green-600 text-white font-medium py-2 px-6 rounded-lg shadow hover:opacity-90 transition ${
+              isSubmitting ? "opacity-50 cursor-not-allowed" : ""
+            }`}
           >
-            Enviar Mensagem <FiSend className="inline ml-2" />
+            {isSubmitting ? "Enviando..." : "Enviar Mensagem"} <FiSend className="inline ml-2" />
           </button>
         </form>
       </section>
