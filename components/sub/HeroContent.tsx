@@ -4,13 +4,10 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
 import { Swiper, SwiperSlide } from "swiper/react";
-import SwiperCore, { Autoplay, Pagination } from "swiper";
+import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/swiper-bundle.css";
 import Lottie from "lottie-react";
 import astronautAnimation from "@/animations/astronaut.json";
-
-// Inicializando módulos do Swiper
-SwiperCore.use([Autoplay, Pagination]);
 
 const newsArray = [
   {
@@ -115,6 +112,7 @@ const HeroContent = () => {
         className="relative w-full lg:w-1/2 max-w-xs sm:max-w-sm lg:max-w-lg mt-8 lg:mt-0"
       >
         <Swiper
+          modules={[Autoplay, Pagination]}
           spaceBetween={10}
           slidesPerView={1}
           autoplay={{
