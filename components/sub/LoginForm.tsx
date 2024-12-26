@@ -50,26 +50,35 @@ const LoginForm = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (state === "login" && (!formData.email || !formData.password)) {
+      showNotification("Por favor, preencha todos os campos.", "warning");
+      return;
+    }
+
+    if (state === "register" && currentStep === 2 && (!formData.password || !formData.cpfCnpj)) {
+      showNotification("Por favor, preencha todos os campos.", "warning");
+      return;
+    }
+
+    if (state === "recovery" && !formData.email) {
+      showNotification("Por favor, preencha o e-mail.", "warning");
+      return;
+    }
+
     setLoading(true);
 
-    // Adiciona um timeout antes de executar os métodos principais
-    setTimeout(async () => {
-      try {
-        if (state === "login") {
-          if (!formData.email || !formData.password) {
-            showNotification("Por favor, preencha todos os campos.", "warning");
-            setLoading(false);
-            return;
-          }
+    try {
+      if (state === "login") {
+        setTimeout(async () => {
           const data = await loginUser(formData.email, formData.password);
           login(data.data.user);
           showNotification("Login realizado com sucesso!", "success");
-        } else if (state === "register" && currentStep === 2) {
-          if (!formData.password || !formData.cpfCnpj) {
-            showNotification("Por favor, preencha todos os campos.", "warning");
-            setLoading(false);
-            return;
-          }
+          setLoading(false);
+          router.push("/");
+        }, 2000);
+      } else if (state === "register" && currentStep === 2) {
+        setTimeout(async () => {
           await registerUser(
             formData.name,
             formData.email,
@@ -77,31 +86,25 @@ const LoginForm = () => {
             formData.cpfCnpj
           );
           showNotification("Registro realizado com sucesso!", "success");
+          setLoading(false);
           handleState("login");
-        } else if (state === "recovery") {
-          if (!formData.email) {
-            showNotification("Por favor, preencha o e-mail.", "warning");
-            setLoading(false);
-            return;
-          }
+        }, 2000);
+      } else if (state === "recovery") {
+        setTimeout(() => {
           showNotification(
             `Instruções de recuperação enviadas para: ${formData.email}`,
             "success"
           );
-          handleState("login");
-        }
-
-        setTimeout(() => {
           setLoading(false);
-          router.push("/");
-        }, 5000); // Tempo para o redirecionamento após a execução principal
-      } catch (error: any) {
-        const errorMessage =
-          error.response?.data?.message || "Erro inesperado. Tente novamente.";
-        showNotification(`Erro: ${errorMessage}`, "error");
-        setLoading(false);
+          handleState("login");
+        }, 2000);
       }
-    }, 3000); // Aguarda 2 segundos antes de executar a lógica principal
+    } catch (error: any) {
+      const errorMessage =
+        error.response?.data?.message || "Erro inesperado. Tente novamente.";
+      showNotification(`Erro: ${errorMessage}`, "error");
+      setLoading(false);
+    }
   };
 
   return (

@@ -16,14 +16,42 @@ import {
   FiDollarSign,
   FiPackage,
   FiCalendar,
-  FiAlertCircle,
   FiTrendingUp,
-  FiCreditCard,
 } from "react-icons/fi";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
 
-const fetchClientData = async () => {
+// Tipos
+interface Summary {
+  totalSpent: string;
+  activeSubscriptions: number;
+  nextRenewal: string;
+}
+
+interface Notification {
+  id: number;
+  message: string;
+  type: "alert" | "warning";
+}
+
+interface Transaction {
+  id: number;
+  description: string;
+  date: string;
+  amount: string;
+  status: string;
+}
+
+interface Data {
+  summary: Summary;
+  subscriptions: any[];
+  expenses: any;
+  planBreakdown: any;
+  transactions: Transaction[];
+  notifications: Notification[];
+}
+
+const fetchClientData = async (): Promise<Data> => {
   return await Promise.resolve({
     summary: {
       totalSpent: "R$ 3.798,90",
@@ -72,7 +100,7 @@ const fetchClientData = async () => {
 };
 
 const ClientDashboard = () => {
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<Data | null>(null);
 
   useEffect(() => {
     const loadData = async () => {
@@ -118,11 +146,11 @@ const ClientDashboard = () => {
       <section className="bg-white shadow-lg rounded-lg p-6 mx-28 mt-6">
         <h2 className="text-lg font-medium text-gray-800 mb-4">Avisos Importantes</h2>
         <ul className="list-disc ml-5">
-          {data.notifications.map((notification: { id: string; message: string }) => (
+          {data.notifications.map((notification) => (
             <li
               key={notification.id}
               className={`text-sm font-medium mb-2 ${
-                notification.id === "alert" ? "text-red-600" : "text-yellow-600"
+                notification.type === "alert" ? "text-red-600" : "text-yellow-600"
               }`}
             >
               {notification.message}
