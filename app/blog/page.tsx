@@ -4,12 +4,26 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FiHeart } from "react-icons/fi";
 
+interface Post {
+  id: string;
+  author: string;
+  avatar: string;
+  title: string;
+  content: string;
+  image: string;
+  likes: number;
+  likedByUser: boolean;
+  timestamp: string;
+}
+
 const BlogFeed = () => {
-  const [posts, setPosts] = useState<any[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const response = await Promise.resolve([
+      // Simulação de dados de uma API
+      const response: Post[] = await Promise.resolve([
         {
           id: "1",
           author: "João Silva",
@@ -49,6 +63,7 @@ const BlogFeed = () => {
       ]);
 
       setPosts(response);
+      setLoading(false);
     };
 
     fetchPosts();
@@ -67,6 +82,14 @@ const BlogFeed = () => {
       )
     );
   };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <p className="text-gray-200">Carregando posts...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col items-center min-h-screen py-8 px-4 bg-transparent">
@@ -90,11 +113,11 @@ const BlogFeed = () => {
               <div>
                 <h2 className="font-semibold text-gray-800">{post.author}</h2>
                 <span className="text-sm text-gray-500">
-                  {new Date(post.timestamp).toLocaleDateString("pt-BR", {
+                  {new Intl.DateTimeFormat("pt-BR", {
                     day: "2-digit",
                     month: "short",
                     year: "numeric",
-                  })}
+                  }).format(new Date(post.timestamp))}
                 </span>
               </div>
             </div>
@@ -118,6 +141,7 @@ const BlogFeed = () => {
                 <button
                   className="flex items-center text-gray-500 hover:text-red-500 focus:outline-none"
                   onClick={() => toggleLike(post.id)}
+                  aria-label={post.likedByUser ? "Descurtir post" : "Curtir post"}
                 >
                   <FiHeart
                     className={`w-6 h-6 mr-2 ${
