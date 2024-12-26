@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useRef, Suspense } from "react";
+import dynamic from "next/dynamic";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial } from "@react-three/drei";
-// @ts-ignore
-import * as random from "maath/random/dist/maath-random.esm";
+import * as random from "maath/random";
 import * as THREE from "three";
 
 const StarBackground = (props: JSX.IntrinsicElements["group"]) => {
@@ -13,7 +13,7 @@ const StarBackground = (props: JSX.IntrinsicElements["group"]) => {
     random.inSphere(new Float32Array(5000), { radius: 1.2 })
   );
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (ref.current) {
       ref.current.rotation.x -= delta / 10;
       ref.current.rotation.y -= delta / 15;
@@ -35,15 +35,19 @@ const StarBackground = (props: JSX.IntrinsicElements["group"]) => {
   );
 };
 
-const StarsCanvas = () => (
+const StarsCanvasComponent = () => (
   <div className="w-full h-auto fixed inset-0 z-[20]">
     <Canvas camera={{ position: [0, 0, 1] }}>
-      <Suspense fallback={null}>
+      <Suspense fallback={<div>Loading...</div>}>
         <StarBackground />
       </Suspense>
     </Canvas>
   </div>
 );
 
-export default StarsCanvas;
+// Carregando apenas no cliente para evitar SSR
+const StarsCanvas = dynamic(() => Promise.resolve(StarsCanvasComponent), {
+  ssr: false,
+});
 
+export default StarsCanvas;
