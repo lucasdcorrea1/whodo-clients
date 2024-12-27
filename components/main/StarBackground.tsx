@@ -11,8 +11,8 @@ const StarBackground: React.FC<JSX.IntrinsicElements["group"]> = (props) => {
   const ref = useRef<THREE.Points>(null);
 
   // Gerando posições para as estrelas com Float32Array
-  const [sphere] = useState<Float32Array>(() =>
-    random.inSphere(new Float32Array(5000), { radius: 1.2 })
+  const [sphere] = useState<Float32Array>(
+    () => new Float32Array(random.inSphere(new Float32Array(5000), { radius: 1.2 }))
   );
 
   useFrame((_, delta) => {
