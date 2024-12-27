@@ -19,11 +19,10 @@
     "isolatedModules": true, // Garante que cada arquivo seja tratado como um módulo isolado
     "jsx": "preserve", // Preserve JSX para ser transformado pelo Next.js
     "incremental": true, // Habilita compilações incrementais para desempenho
-    "baseUrl": ".", // Base para caminhos relativos
+    "baseUrl": ".", 
+    // Base para caminhos relativos
     "paths": {
-      "@/*": [
-        "./*"
-      ] // Atalho para importar arquivos do projeto
+      "@/*": ["./*"] // Configuração para o alias "@/"
     },// Inclui tipos básicos para Node.js, Jest e React
     "forceConsistentCasingInFileNames": true // Garante consistência no uso de maiúsculas/minúsculas nos caminhos
     ,

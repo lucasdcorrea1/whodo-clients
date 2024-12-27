@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Encryption from "@/components/main/Encryption";
-import Hero from "@/components/main/Hero";
-import Projects from "@/components/main/Projects";
-import Products from "@/components/main/Products";
-import Subscriptions from "@/components/main/Subscriptions";
+import Encryption from "../components/main/Encryption";
+import Hero from "../components/main/Hero";
+import Projects from "../components/main/Projects";
+import Products from "../components/main/Products";
+import Subscriptions from "../components/main/Subscriptions";
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
