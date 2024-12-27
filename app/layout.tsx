@@ -21,7 +21,7 @@ export default function RootLayout({
   useEffect(() => {
     const timeout = setTimeout(() => {
       setIsLoading(false);
-    }, 2000); // Ajuste o tempo conforme necessário
+    }, 2000);
 
     return () => clearTimeout(timeout);
   }, []);
@@ -35,7 +35,12 @@ export default function RootLayout({
             <Navbar />
             {isLoading ? (
               <div className="flex items-center justify-center min-h-screen">
-                <Lottie animationData={loadingAnimation} loop autoPlay className="w-64 h-64" />
+                <Lottie
+                  animationData={loadingAnimation}
+                  loop
+                  autoPlay
+                  className="w-64 h-64"
+                />
               </div>
             ) : (
               <>

@@ -7,10 +7,11 @@ import { Points, PointMaterial } from "@react-three/drei";
 import * as random from "maath/random";
 import * as THREE from "three";
 
+// Componente para as estrelas
 const StarBackground: React.FC<JSX.IntrinsicElements["group"]> = (props) => {
   const ref = useRef<THREE.Points>(null);
 
-  // Gerando posições para as estrelas com Float32Array
+  // Gerando posições para as estrelas
   const [sphere] = useState<Float32Array>(
     () => new Float32Array(random.inSphere(new Float32Array(5000), { radius: 1.2 }))
   );
@@ -37,6 +38,7 @@ const StarBackground: React.FC<JSX.IntrinsicElements["group"]> = (props) => {
   );
 };
 
+// Canvas para renderizar as estrelas
 const StarsCanvasComponent: React.FC = () => (
   <div className="w-full h-auto fixed inset-0 z-[20]">
     <Canvas camera={{ position: [0, 0, 1] }}>
@@ -47,7 +49,7 @@ const StarsCanvasComponent: React.FC = () => (
   </div>
 );
 
-// Evitar SSR (renderizando apenas no cliente)
+// Evitar SSR para o componente
 const StarsCanvas = dynamic(() => Promise.resolve(StarsCanvasComponent), {
   ssr: false,
 });

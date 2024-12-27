@@ -9,8 +9,8 @@
     "lint": "next lint"
   },
   "engines": {
-    "node": ">=18.x",
-    "npm": ">=10.7.0"
+    "node": "18.17.0",
+    "npm": "10.7.0"
   },
   "dependencies": {
     "@emotion/react": "^11.11.3",
@@ -25,7 +25,7 @@
     "chart.js": "^4.4.7",
     "lottie-react": "^2.4.0",
     "maath": "^0.10.8",
-    "next": "13.0.0",
+    "next": "^13.5.8",
     "picocolors": "^1.1.1",
     "react": "^18.2.0",
     "react-chartjs-2": "^5.2.0",
