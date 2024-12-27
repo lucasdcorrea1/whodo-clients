@@ -1,6 +1,5 @@
 import React from "react";
 import LoginForm from "../sub/LoginForm";
-import '../../app/globals.css';
 
 const HeroLogin = () => {
   return (

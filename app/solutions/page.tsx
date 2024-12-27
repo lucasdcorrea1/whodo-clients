@@ -75,7 +75,7 @@ const plans = [
   },
 ];
 
-const PricingPlans = () => {
+const SolutionsPage = () => {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const { showNotification } = useNotification();
   const router = useRouter();
@@ -234,4 +234,4 @@ const PricingPlans = () => {
   );
 };
 
-export default PricingPlans;
+export default SolutionsPage;

@@ -35,7 +35,7 @@ const fetchFAQs = async (): Promise<FAQ[]> => {
   ]);
 };
 
-const HelpPage = () => {
+const SupportPage = () => {
   const [faqs, setFaqs] = useState<FAQ[]>([]);
   const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
   const [formData, setFormData] = useState<FormData>({ name: "", email: "", message: "" });
@@ -179,4 +179,4 @@ const HelpPage = () => {
   );
 };
 
-export default HelpPage;
+export default SupportPage;

@@ -16,7 +16,7 @@ interface Post {
   timestamp: string;
 }
 
-const BlogFeed = () => {
+const BlogPage = () => {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -161,4 +161,4 @@ const BlogFeed = () => {
   );
 };
 
-export default BlogFeed;
+export default BlogPage;

@@ -110,7 +110,7 @@ const fetchClientData = async (): Promise<Data> => {
   });
 };
 
-const ClientDashboard = () => {
+const SubscriptionsPage = () => {
   const [data, setData] = useState<Data | null>(null);
 
   useEffect(() => {
@@ -208,4 +208,4 @@ const ClientDashboard = () => {
   );
 };
 
-export default ClientDashboard;
+export default SubscriptionsPage;

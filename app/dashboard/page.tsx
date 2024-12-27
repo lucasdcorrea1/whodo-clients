@@ -56,7 +56,7 @@ interface DashboardData {
   table: TableData[];
 }
 
-const DashboardContent = () => {
+const DashboardPage = () => {
   const [data, setData] = useState<DashboardData | null>(null);
   const { isAuthenticated } = useAuth();
   const router = useRouter();
@@ -235,4 +235,4 @@ const DashboardContent = () => {
   );
 };
 
-export default DashboardContent;
+export default DashboardPage;
