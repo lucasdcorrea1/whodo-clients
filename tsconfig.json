@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "typeRoots": ["node_modules/@types", "src/@types"],
     "types": ["node"],
     "target": "es6", // Define o padrão ES6 para compilação
     "lib": [
