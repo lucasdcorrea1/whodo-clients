@@ -33,30 +33,100 @@ type Plan = {
   reviews: Review[];
 };
 
-const plans: Plan[] = [
+const plans = [
   {
     id: "basic",
     name: "Ignite",
     oldPrice: 199.9,
     newPrice: 150.0,
-    description: "Ideal para iniciantes no mercado de e-commerce.",
-    advancedDescription: "Ferramentas básicas para começar sua loja.",
-    details: ["Inclui até 50 produtos", "Templates básicos"],
-    images: ["/product05.png"],
-    benefits: "Frete grátis e suporte padrão.",
+    description:
+      "Ideal para iniciantes no mercado de e-commerce, oferecendo recursos básicos para começar.",
+    advancedDescription:
+      "Este plano inclui suporte técnico padrão e ferramentas básicas para você iniciar sua loja virtual sem complicações.",
+    details: [
+      "Inclui até 50 produtos",
+      "Templates básicos de personalização",
+      "Suporte técnico padrão",
+      "Relatórios básicos de desempenho",
+    ],
+    images: ["/product05.png", "/product05_alt1.png", "/product05_alt2.png"],
+    benefits: "Frete grátis e suporte técnico padrão.",
     discount: 25,
     gradient: "from-indigo-300 to-indigo-500",
     buttonGradient: "from-indigo-600 to-indigo-800",
     specifications: [
       { label: "Compatibilidade", value: "Windows, Mac, Linux" },
       { label: "Suporte", value: "Padrão (9h às 18h)" },
+      { label: "Garantia", value: "30 dias de devolução" },
     ],
     reviews: [
-      { user: "Ana Clara", rating: 5, comment: "Ótimo para começar!" },
+      { user: "Ana Clara", rating: 5, comment: "Ótimo para começar no e-commerce!" },
+      { user: "João Pedro", rating: 4, comment: "Funcionalidades úteis, mas poderia ter mais templates." },
     ],
   },
-  // Adicionar outros planos aqui
+  {
+    id: "advanced",
+    name: "Advanced",
+    oldPrice: 399.9,
+    newPrice: 300.0,
+    description:
+      "Para quem busca mais funcionalidades e personalização para sua loja.",
+    advancedDescription:
+      "Este plano oferece integração com marketplaces, SEO avançado, e suporte técnico especializado, ideal para escalar suas vendas.",
+    details: [
+      "Produtos ilimitados",
+      "SEO avançado",
+      "Integração com marketplaces",
+      "Relatórios detalhados de vendas",
+      "Suporte técnico especializado",
+    ],
+    images: ["/product03.png", "/product03_alt1.png", "/product03_alt2.png"],
+    benefits: "Suporte prioritário e consultoria personalizada.",
+    discount: 30,
+    gradient: "from-purple-400 to-purple-600",
+    buttonGradient: "from-purple-700 to-purple-900",
+    specifications: [
+      { label: "SEO", value: "Avançado" },
+      { label: "Suporte", value: "Prioritário" },
+      { label: "Marketplace", value: "Integração completa" },
+    ],
+    reviews: [
+      { user: "Carlos Silva", rating: 5, comment: "Muito completo para escalar o negócio!" },
+      { user: "Mariana Costa", rating: 4, comment: "Vale o preço, mas poderia ser mais acessível." },
+    ],
+  },
+  {
+    id: "pro",
+    name: "Infinity",
+    oldPrice: 699.9,
+    newPrice: 500.0,
+    description:
+      "Plano completo para grandes empresas que precisam de escalabilidade e automação avançada.",
+    advancedDescription:
+      "Este plano inclui automação de marketing avançada, relatórios preditivos, e consultoria estratégica personalizada para grandes negócios.",
+    details: [
+      "Automação de marketing avançada",
+      "Consultoria estratégica personalizada",
+      "Relatórios analíticos preditivos",
+      "Customização white-label completa",
+    ],
+    images: ["/product03.png", "/product03_alt1.png", "/product03_alt2.png"],
+    benefits: "Automação avançada e relatórios preditivos.",
+    discount: 35,
+    gradient: "from-teal-300 to-teal-500",
+    buttonGradient: "from-teal-600 to-teal-800",
+    specifications: [
+      { label: "Automação", value: "Marketing avançado" },
+      { label: "Consultoria", value: "Personalizada" },
+      { label: "Relatórios", value: "Analíticos preditivos" },
+    ],
+    reviews: [
+      { user: "Paulo Henrique", rating: 5, comment: "A melhor escolha para grandes empresas!" },
+      { user: "Fernanda Lima", rating: 5, comment: "Automação incrível, vale cada centavo." },
+    ],
+  },
 ];
+
 
 const PlanCard: React.FC<{ plan: Plan; onSelect: (id: string) => void }> = ({
   plan,
