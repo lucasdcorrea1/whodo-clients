@@ -12,11 +12,51 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
-import { FiDollarSign, FiPackage, FiCalendar, FiTrendingUp, FiBarChart } from "react-icons/fi";
+import {
+  FiDollarSign,
+  FiPackage,
+  FiCalendar,
+  FiTrendingUp,
+  FiBarChart,
+} from "react-icons/fi";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
 
-const fetchClientData = async () => {
+// Tipagem para os dados do cliente
+interface ClientData {
+  summary: {
+    totalSpent: string;
+    activeSubscriptions: number;
+    nextRenewal: string;
+    totalRevenue: string;
+    totalTransactions: number;
+  };
+  expenses: {
+    labels: string[];
+    datasets: {
+      label: string;
+      data: number[];
+      backgroundColor: string;
+    }[];
+  };
+  revenueByCategory: {
+    labels: string[];
+    datasets: {
+      label: string;
+      data: number[];
+      backgroundColor: string[];
+    }[];
+  };
+  transactions: {
+    id: number;
+    description: string;
+    date: string;
+    amount: string;
+    status: string;
+  }[];
+}
+
+const fetchClientData = async (): Promise<ClientData> => {
   return await Promise.resolve({
     summary: {
       totalSpent: "R$ 3.798,90",
@@ -55,7 +95,7 @@ const fetchClientData = async () => {
 };
 
 const SubscriptionsPage = () => {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<ClientData | null>(null);
 
   useEffect(() => {
     const loadData = async () => {
@@ -75,36 +115,27 @@ const SubscriptionsPage = () => {
         Painel do Cliente
       </h1>
 
-      {/* Summary Cards */}
+      {/* Resumo dos Dados */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
-        <div className="bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-lg rounded-lg p-4 flex flex-col items-center">
-          <FiDollarSign className="text-4xl mb-2" />
-          <h2 className="text-lg font-semibold">Total Gasto</h2>
-          <p className="text-2xl font-bold mt-2">{data.summary.totalSpent}</p>
-        </div>
-        <div className="bg-gradient-to-br from-green-500 to-green-700 text-white shadow-lg rounded-lg p-4 flex flex-col items-center">
-          <FiPackage className="text-4xl mb-2" />
-          <h2 className="text-lg font-semibold">Assinaturas Ativas</h2>
-          <p className="text-2xl font-bold mt-2">{data.summary.activeSubscriptions}</p>
-        </div>
-        <div className="bg-gradient-to-br from-purple-500 to-purple-700 text-white shadow-lg rounded-lg p-4 flex flex-col items-center">
-          <FiCalendar className="text-4xl mb-2" />
-          <h2 className="text-lg font-semibold">Próxima Renovação</h2>
-          <p className="text-lg font-bold mt-2">{data.summary.nextRenewal}</p>
-        </div>
-        <div className="bg-gradient-to-br from-yellow-500 to-yellow-700 text-white shadow-lg rounded-lg p-4 flex flex-col items-center">
-          <FiTrendingUp className="text-4xl mb-2" />
-          <h2 className="text-lg font-semibold">Receita Total</h2>
-          <p className="text-2xl font-bold mt-2">{data.summary.totalRevenue}</p>
-        </div>
-        <div className="bg-gradient-to-br from-red-500 to-red-700 text-white shadow-lg rounded-lg p-4 flex flex-col items-center">
-          <FiBarChart className="text-4xl mb-2" />
-          <h2 className="text-lg font-semibold">Total de Transações</h2>
-          <p className="text-2xl font-bold mt-2">{data.summary.totalTransactions}</p>
-        </div>
+        {[
+          { label: "Total Gasto", value: data.summary.totalSpent, icon: FiDollarSign, color: "blue" },
+          { label: "Assinaturas Ativas", value: data.summary.activeSubscriptions, icon: FiPackage, color: "green" },
+          { label: "Próxima Renovação", value: data.summary.nextRenewal, icon: FiCalendar, color: "purple" },
+          { label: "Receita Total", value: data.summary.totalRevenue, icon: FiTrendingUp, color: "yellow" },
+          { label: "Total de Transações", value: data.summary.totalTransactions, icon: FiBarChart, color: "red" },
+        ].map((item, index) => (
+          <div
+            key={index}
+            className={`bg-gradient-to-br from-${item.color}-500 to-${item.color}-700 text-white shadow-lg rounded-lg p-4 flex flex-col items-center`}
+          >
+            <item.icon className="text-4xl mb-2" />
+            <h2 className="text-lg font-semibold">{item.label}</h2>
+            <p className="text-2xl font-bold mt-2">{item.value}</p>
+          </div>
+        ))}
       </section>
 
-      {/* Expense and Revenue Charts */}
+      {/* Gráficos */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         <div className="bg-white shadow-lg rounded-lg p-6">
           <h2 className="text-lg font-medium text-gray-800 mb-4">Gastos Mensais</h2>
@@ -116,7 +147,7 @@ const SubscriptionsPage = () => {
         </div>
       </section>
 
-      {/* Transactions Table */}
+      {/* Tabela de Transações */}
       <section className="bg-white shadow-lg rounded-lg p-6 mt-6">
         <h2 className="text-lg font-medium text-gray-800 mb-4">Transações Recentes</h2>
         <table className="w-full table-auto border-separate border-spacing-y-2">
