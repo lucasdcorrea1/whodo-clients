@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const withPWA = require('next-pwa')({
+  dest: 'public', // Diretório onde o Service Worker será salvo
+  register: true, // Registra automaticamente o Service Worker
+  skipWaiting: true, // Atualiza o SW assim que detecta uma nova versão
+});
+
+const nextConfig = withPWA({
   output: "standalone",
   webpack: (config, { isServer }) => {
     if (!isServer) {
@@ -10,6 +16,6 @@ const nextConfig = {
     }
     return config;
   },
-};
+});
 
 module.exports = nextConfig;
