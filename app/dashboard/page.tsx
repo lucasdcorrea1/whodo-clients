@@ -20,46 +20,24 @@ import { useAuth } from "@/contexts/AuthProvider";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, ArcElement, Title, Tooltip, Legend);
 
-interface Card {
-  label: string;
-  value: string;
-  change: string;
-  color: string;
-  icon: JSX.Element;
-}
-
-interface ChartData {
-  labels: string[];
-  datasets: {
-    label: string;
-    data: number[];
-    backgroundColor: string | string[];
-    borderColor: string | string[];
-    borderWidth: number;
-  }[];
-}
-
-interface TableData {
-  id: number;
-  name: string;
-  amount: string;
-  status: string;
-}
-
-interface DashboardData {
-  cards: Card[];
-  charts: {
-    sales: ChartData;
-    users: ChartData;
-    pie: ChartData;
-  };
-  table: TableData[];
-}
-
 const DashboardPage = () => {
-  const [data, setData] = useState<DashboardData | null>(null);
+  const [data, setData] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
   const { isAuthenticated } = useAuth();
   const router = useRouter();
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -182,54 +160,26 @@ const DashboardPage = () => {
   }
 
   return (
-    <div className="flex flex-col gap-8 p-8 bg-gradient-to-b h-full w-full overflow-auto">
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-20 ml-20">
+    <div
+      className={`flex flex-col gap-8 p-8 h-full w-full overflow-auto ${
+        isMobile ? "items-center justify-center text-center" : "pl-24 pr-8"
+      }`}
+    >
+      <section className={`grid gap-8 ${isMobile ? "grid-cols-1 w-full" : "grid-cols-4"} mt-12`}>
         {cardComponents}
       </section>
 
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12 ml-20">
-        <div className="bg-white shadow-lg rounded-lg p-6 h-80 transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 text-center">Gráfico de Vendas</h2>
-          <div className="flex-grow">
-            <Bar data={data.charts.sales} />
-          </div>
+      <section className={`grid gap-8 ${isMobile ? "grid-cols-1 w-full" : "grid-cols-3"} mt-12`}>
+        {/* Gráficos */}
+        <div className="bg-white shadow-lg rounded-lg p-6 h-80 w-full">
+          <Bar data={data.charts.sales} />
         </div>
-        <div className="bg-white shadow-lg rounded-lg p-6 h-80 transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 text-center">Gráfico de Usuários</h2>
-          <div className="flex-grow">
-            <Line data={data.charts.users} />
-          </div>
+        <div className="bg-white shadow-lg rounded-lg p-6 h-80 w-full">
+          <Line data={data.charts.users} />
         </div>
-        <div className="bg-white shadow-lg rounded-lg p-6 h-80 transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 text-center">Vendas por Produto</h2>
-          <div className="w-60 h-60 mx-auto">
-            <Pie data={data.charts.pie} />
-          </div>
+        <div className="bg-white shadow-lg rounded-lg p-6 h-80 w-full flex items-center justify-center">
+          <Pie data={data.charts.pie} />
         </div>
-      </section>
-
-      <section className="bg-white shadow-lg rounded-lg p-6 mt-12 ml-20">
-        <h2 className="text-lg font-medium text-gray-800 mb-4">Transações Recentes</h2>
-        <table className="w-full table-auto">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-600">ID</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-600">Nome</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-600">Valor</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-600">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.table.map((row) => (
-              <tr key={row.id} className="border-t">
-                <td className="px-4 py-2 text-sm">{row.id}</td>
-                <td className="px-4 py-2 text-sm">{row.name}</td>
-                <td className="px-4 py-2 text-sm">{row.amount}</td>
-                <td className="px-4 py-2 text-sm">{row.status}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </section>
     </div>
   );

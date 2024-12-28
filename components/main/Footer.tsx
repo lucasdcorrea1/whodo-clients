@@ -167,7 +167,7 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Rodapé inferior com integração sutil */}
+      {/* Rodapé inferior com integração sutil e versão do app */}
       <div className="mt-10 border-t border-gray-700 pt-6 text-sm text-center text-gray-500">
         <p className="mb-2">
           © 2024 CodeCrafterrs Inc. | Todos os direitos reservados.
@@ -176,6 +176,7 @@ const Footer = () => {
           Av. Exemplo, 123 - Centro, São Paulo - SP, 01000-000 | CNPJ:
           12.345.678/0001-00
         </p>
+        <p className="mb-4">Versão do App: 1.0.0</p>
         <p className="flex justify-center items-center space-x-2">
           <span>Integração com:</span>
           <a

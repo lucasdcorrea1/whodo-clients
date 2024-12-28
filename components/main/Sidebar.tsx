@@ -3,10 +3,11 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { FiGrid, FiPackage, FiCreditCard, FiHelpCircle } from "react-icons/fi";
+import Link from "next/link";
 
 const Sidebar = () => {
-  const [isVisible, setIsVisible] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
   const menuItems = [
     { label: "Home", path: "/dashboard", icon: <FiGrid /> },
@@ -15,69 +16,61 @@ const Sidebar = () => {
     { label: "Ajuda", path: "/support", icon: <FiHelpCircle /> },
   ];
 
-  const marginAboveFooter = 250; // Margem para esconder antes do rodapé
-
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const handleResize = () => {
-        setIsMobile(window.innerWidth <= 768);
-      };
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
 
-      const handleScroll = () => {
-        const scrollPosition = window.scrollY + window.innerHeight;
-        const documentHeight = document.body.offsetHeight;
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + window.innerHeight;
+      const documentHeight = document.body.offsetHeight;
+      const marginAboveFooter = 200; // Margem para esconder antes do rodapé
+      setIsVisible(scrollPosition < documentHeight - marginAboveFooter);
+    };
 
-        // Esconde o menu próximo ao rodapé
-        setIsVisible(scrollPosition < documentHeight - marginAboveFooter);
-      };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll);
 
-      window.addEventListener("resize", handleResize);
-      window.addEventListener("scroll", handleScroll);
-
-      handleResize(); // Verifica no carregamento inicial
-
-      return () => {
-        window.removeEventListener("resize", handleResize);
-        window.removeEventListener("scroll", handleScroll);
-      };
-    }
-  }, [marginAboveFooter]);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
-    <motion.aside
+    <motion.div
       animate={{
-        width: isMobile ? 56 : 64,
+        width: isMobile ? "100%" : "auto",
+        height: isMobile ? "70px" : "calc(100vh - 80px)",
+        bottom: isMobile ? "0" : "auto",
+        left: isMobile ? "0" : "16px",
+        top: isMobile ? "auto" : "80px",
         opacity: isVisible ? 1 : 0,
         pointerEvents: isVisible ? "auto" : "none",
+        backgroundColor: isMobile ? "rgba(13, 13, 37, 0.9)" : "transparent",
+        borderRadius: isMobile ? "16px 16px 0 0" : "12px",
+        boxShadow: isMobile ? "0 -4px 10px rgba(0,0,0,0.2)" : "none",
       }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className={`fixed top-24 left-4 ${
-        isMobile ? "h-auto" : "h-[75vh]"
-      } z-30 flex flex-col justify-between p-2`}
+      className={`fixed z-50 ${
+        isMobile
+          ? "flex items-center justify-around px-6 py-4"
+          : "flex flex-col items-center gap-6 p-4"
+      }`}
     >
-      {/* Menu */}
-      <nav
-        className={`flex flex-col ${
-          isMobile ? "gap-3" : "gap-4"
-        } items-center mt-6`}
-      >
-        {menuItems.map((item) => (
-          <a
-            key={item.path}
-            href={item.path}
-            className="relative flex items-center justify-center group"
+      {menuItems.map((item) => (
+        <Link key={item.path} href={item.path}>
+          <motion.div
+            className={`text-white flex items-center justify-center bg-gradient-to-br from-blue-600 to-cyan-500 rounded-full shadow-md ${
+              isMobile ? "w-14 h-14" : "w-12 h-12"
+            } hover:scale-110 transition-all duration-300`}
           >
-            {/* Ícone */}
-            <motion.div
-              className="text-xl w-12 h-12 flex items-center justify-center text-white bg-gradient-to-b from-blue-500 to-indigo-600 rounded-full shadow-md hover:bg-gradient-to-b hover:from-indigo-500 hover:to-blue-500 hover:shadow-lg transition-all duration-300"
-              whileHover={{ scale: 1.1 }}
-            >
-              {item.icon}
-            </motion.div>
-          </a>
-        ))}
-      </nav>
-    </motion.aside>
+            {item.icon}
+          </motion.div>
+        </Link>
+      ))}
+    </motion.div>
   );
 };
 
