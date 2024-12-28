@@ -20,144 +20,133 @@ import { useAuth } from "@/contexts/AuthProvider";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, ArcElement, Title, Tooltip, Legend);
 
+type DashboardData = {
+  cards: {
+    label: string;
+    value: string;
+    change: string;
+    color: string;
+    icon: JSX.Element;
+  }[];
+  charts: {
+    sales: any;
+    users: any;
+    pie: any;
+  };
+  table: { id: number; name: string; amount: string; status: string }[];
+};
+
+const mockData: DashboardData = {
+  cards: [
+    {
+      label: "Total de Vendas",
+      value: "$50,000",
+      change: "+10%",
+      color: "from-blue-500 to-blue-700",
+      icon: <FiDollarSign />,
+    },
+    {
+      label: "Novos Usuários",
+      value: "1,200",
+      change: "+5%",
+      color: "from-green-500 to-green-700",
+      icon: <FiUserPlus />,
+    },
+    {
+      label: "Taxa de Retenção",
+      value: "85%",
+      change: "-2%",
+      color: "from-yellow-500 to-yellow-700",
+      icon: <FiTrendingUp />,
+    },
+    {
+      label: "Feedbacks Recebidos",
+      value: "320",
+      change: "+20%",
+      color: "from-purple-500 to-purple-700",
+      icon: <FiMessageCircle />,
+    },
+  ],
+  charts: {
+    sales: {
+      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+      datasets: [
+        {
+          label: "Vendas",
+          data: [5000, 10000, 7500, 12000, 9000, 15000],
+          backgroundColor: "rgba(59, 130, 246, 0.5)",
+          borderColor: "rgba(59, 130, 246, 1)",
+          borderWidth: 1,
+        },
+      ],
+    },
+    users: {
+      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+      datasets: [
+        {
+          label: "Usuários Ativos",
+          data: [200, 300, 400, 500, 600, 800],
+          backgroundColor: "rgba(34, 197, 94, 0.5)",
+          borderColor: "rgba(34, 197, 94, 1)",
+          borderWidth: 1,
+        },
+      ],
+    },
+    pie: {
+      labels: ["Produto A", "Produto B", "Produto C"],
+      datasets: [
+        {
+          label: "Vendas por Produto",
+          data: [30, 50, 20],
+          backgroundColor: ["#3b82f6", "#10b981", "#f59e0b"],
+          borderColor: ["#ffffff"],
+          borderWidth: 2,
+        },
+      ],
+    },
+  },
+  table: [
+    { id: 1, name: "Transação 1", amount: "$200", status: "Concluído" },
+    { id: 2, name: "Transação 2", amount: "$150", status: "Pendente" },
+    { id: 3, name: "Transação 3", amount: "$400", status: "Concluído" },
+    { id: 4, name: "Transação 4", amount: "$100", status: "Cancelado" },
+  ],
+};
+
+const Card = ({ label, value, change, color, icon }: DashboardData["cards"][0]) => (
+  <div
+    className={`bg-gradient-to-br ${color} text-white shadow-lg rounded-lg p-6 flex flex-col items-start transition-transform duration-300 hover:scale-105 hover:shadow-2xl`}
+  >
+    <div className="text-3xl p-4 bg-opacity-50 rounded-full mb-4 shadow-lg">{icon}</div>
+    <h2 className="text-sm font-medium">{label}</h2>
+    <p className="text-4xl font-bold mt-2">{value}</p>
+    <span className="text-sm text-green-300 mt-1">{change}</span>
+  </div>
+);
+
 const DashboardPage = () => {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<DashboardData | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const { isAuthenticated } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
     handleResize();
     window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   useEffect(() => {
     if (!isAuthenticated) {
       router.push("/login");
+    } else {
+      setData(mockData);
     }
   }, [isAuthenticated, router]);
 
-  const fetchData = async () => {
-    try {
-      const response = await Promise.resolve({
-        cards: [
-          {
-            label: "Total de Vendas",
-            value: "$50,000",
-            change: "+10%",
-            color: "from-blue-500 to-blue-700",
-            icon: <FiDollarSign />,
-          },
-          {
-            label: "Novos Usuários",
-            value: "1,200",
-            change: "+5%",
-            color: "from-green-500 to-green-700",
-            icon: <FiUserPlus />,
-          },
-          {
-            label: "Taxa de Retenção",
-            value: "85%",
-            change: "-2%",
-            color: "from-yellow-500 to-yellow-700",
-            icon: <FiTrendingUp />,
-          },
-          {
-            label: "Feedbacks Recebidos",
-            value: "320",
-            change: "+20%",
-            color: "from-purple-500 to-purple-700",
-            icon: <FiMessageCircle />,
-          },
-        ],
-        charts: {
-          sales: {
-            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-            datasets: [
-              {
-                label: "Vendas",
-                data: [5000, 10000, 7500, 12000, 9000, 15000],
-                backgroundColor: "rgba(59, 130, 246, 0.5)",
-                borderColor: "rgba(59, 130, 246, 1)",
-                borderWidth: 1,
-              },
-            ],
-          },
-          users: {
-            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-            datasets: [
-              {
-                label: "Usuários Ativos",
-                data: [200, 300, 400, 500, 600, 800],
-                backgroundColor: "rgba(34, 197, 94, 0.5)",
-                borderColor: "rgba(34, 197, 94, 1)",
-                borderWidth: 1,
-              },
-            ],
-          },
-          pie: {
-            labels: ["Produto A", "Produto B", "Produto C"],
-            datasets: [
-              {
-                label: "Vendas por Produto",
-                data: [30, 50, 20],
-                backgroundColor: ["#3b82f6", "#10b981", "#f59e0b"],
-                borderColor: ["#ffffff"],
-                borderWidth: 2,
-              },
-            ],
-          },
-        },
-        table: [
-          { id: 1, name: "Transação 1", amount: "$200", status: "Concluído" },
-          { id: 2, name: "Transação 2", amount: "$150", status: "Pendente" },
-          { id: 3, name: "Transação 3", amount: "$400", status: "Concluído" },
-          { id: 4, name: "Transação 4", amount: "$100", status: "Cancelado" },
-        ],
-      });
-      setData(response);
-    } catch (error) {
-      console.error("Erro ao buscar dados:", error);
-    }
-  };
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      fetchData();
-    }
-  }, [isAuthenticated]);
-
-  const cardComponents = useMemo(() => {
-    return data?.cards.map((card, index) => (
-      <div
-        key={index}
-        className={`bg-gradient-to-br ${card.color} text-white shadow-lg rounded-lg p-6 flex flex-col items-start transition-transform duration-300 hover:scale-105 hover:shadow-2xl`}
-      >
-        <div className="text-3xl p-4 bg-opacity-50 rounded-full mb-4 shadow-lg" role="img" aria-label={card.label}>
-          {card.icon}
-        </div>
-        <h2 className="text-sm font-medium">{card.label}</h2>
-        <p className="text-4xl font-bold mt-2">{card.value}</p>
-        <span className="text-sm text-green-300 mt-1">{card.change}</span>
-      </div>
-    ));
-  }, [data?.cards]);
-
-  if (!isAuthenticated) {
-    return <div className="text-center mt-20">Verificando autenticação...</div>;
-  }
-
-  if (!data) {
-    return <div className="text-center mt-20">Carregando...</div>;
-  }
+  if (!isAuthenticated) return <div className="text-center mt-20">Verificando autenticação...</div>;
+  if (!data) return <div className="text-center mt-20">Carregando...</div>;
 
   return (
     <div
@@ -166,11 +155,11 @@ const DashboardPage = () => {
       }`}
     >
       <section className={`grid gap-8 ${isMobile ? "grid-cols-1 w-full" : "grid-cols-4"} mt-12`}>
-        {cardComponents}
+        {data.cards.map((card, index) => (
+          <Card key={index} {...card} />
+        ))}
       </section>
-
       <section className={`grid gap-8 ${isMobile ? "grid-cols-1 w-full" : "grid-cols-3"} mt-12`}>
-        {/* Gráficos */}
         <div className="bg-white shadow-lg rounded-lg p-6 h-80 w-full">
           <Bar data={data.charts.sales} />
         </div>
