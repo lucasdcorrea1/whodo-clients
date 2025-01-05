@@ -67,7 +67,7 @@ const SubscriptionsPage = () => {
     loadData();
   }, []);
 
-  const handleViewMoreClick = (id: number) => {
+  const handleViewMoreClick = (id: string) => {
     router.push(`/subscription?id=${id}`);
   };
 
