@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
 interface SubscriptionData {
-  id: string;
+  id: string; // Mantido como string para compatibilidade
   description: string;
   date: string;
   amount: string;
@@ -74,6 +74,11 @@ const SubscriptionPage = () => {
     return <div className="text-center mt-20">Carregando dados da assinatura...</div>;
   }
 
+  const handleViewMoreClick = (transactionId: string) => {
+    console.log("Visualizar mais detalhes para o ID:", transactionId);
+    // Lógica adicional aqui
+  };
+
   return (
     <div className="p-6 lg:pl-36 relative" style={{ marginTop: "70px" }}>
       {/* Botão Voltar */}
@@ -119,6 +124,7 @@ const SubscriptionPage = () => {
                 <th className="text-left px-4 py-2">Data</th>
                 <th className="text-left px-4 py-2">Valor</th>
                 <th className="text-left px-4 py-2">Método</th>
+                <th className="text-left px-4 py-2">Ação</th>
               </tr>
             </thead>
             <tbody>
@@ -127,6 +133,14 @@ const SubscriptionPage = () => {
                   <td className="px-4 py-2 text-gray-700">{payment.date}</td>
                   <td className="px-4 py-2 text-gray-700">{payment.amount}</td>
                   <td className="px-4 py-2 text-gray-700">{payment.method}</td>
+                  <td className="px-4 py-2 text-gray-700">
+                    <button
+                      onClick={() => handleViewMoreClick(subscription.id)}
+                      className="bg-blue-500 text-white px-4 py-2 rounded-md"
+                    >
+                      Ver Mais
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
