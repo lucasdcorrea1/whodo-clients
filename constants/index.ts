@@ -4,7 +4,7 @@ export const Product_data = [
     description:
       "Tudo o que você precisa para iniciar sua loja online. Ideal para quem está começando.",
     value: 149.90,
-    Image: "/Product04.png",
+    Image: "/team/Product04.png",
     width: 200,
     height: 200,
     action: "Assine Agora",
@@ -19,7 +19,7 @@ export const Product_data = [
     description:
       "Soluções completas para empresas que buscam escalabilidade e resultados.",
     value: 299.90,
-    Image: "/Product05.png",
+    Image: "/team/Product05.png",
     width: 220,
     height: 220,
     action: "Assine Agora",
@@ -35,7 +35,7 @@ export const Product_data = [
     description:
       "Recursos avançados para alavancar suas vendas e expandir seu negócio online.",
     value: 399.90,
-    Image: "/Product06.png",
+    Image: "/team/Product06.png",
     width: 250,
     height: 250,
     action: "Contratar Agora",
