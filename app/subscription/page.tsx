@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
 interface SubscriptionData {
-  id: number;
+  id: string;
   description: string;
   date: string;
   amount: string;
@@ -12,7 +12,7 @@ interface SubscriptionData {
   payments?: { date: string; amount: string; method: string }[];
 }
 
-const fetchSubscriptionById = async (id: number): Promise<SubscriptionData | null> => {
+const fetchSubscriptionById = async (id: string): Promise<SubscriptionData | null> => {
   const mockData: SubscriptionData[] = [
     {
       id: "basic",
