@@ -22,7 +22,6 @@ const BlogPage = () => {
 
   useEffect(() => {
     const fetchPosts = async () => {
-      // Simulação de dados de uma API
       const response: Post[] = await Promise.resolve([
         {
           id: "1",
@@ -92,13 +91,13 @@ const BlogPage = () => {
   }
 
   return (
-    <div className="flex flex-col items-center min-h-screen py-8 px-4 bg-transparent">
-      <h1 className="text-3xl font-bold mb-8 text-gray-200">Feed de Artigos</h1>
-      <div className="w-full max-w-3xl space-y-8">
+    <div className="flex flex-col items-center min-h-screen py-20 px-4 z-20">
+      <h1 className="text-4xl font-extrabold mb-12 text-gray-200">Feed de Artigos</h1>
+      <div className="w-full max-w-4xl space-y-8">
         {posts.map((post) => (
           <motion.div
             key={post.id}
-            className="bg-white shadow-md rounded-lg overflow-hidden"
+            className="bg-gray-800 shadow-lg rounded-lg overflow-hidden"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -108,11 +107,13 @@ const BlogPage = () => {
               <img
                 src={post.avatar}
                 alt={post.author}
-                className="w-12 h-12 rounded-full mr-4"
+                className="w-12 h-12 rounded-full mr-4 border-2 border-indigo-400"
               />
               <div>
-                <h2 className="font-semibold text-gray-800">{post.author}</h2>
-                <span className="text-sm text-gray-500">
+                <h2 className="font-semibold text-gray-200 text-lg">
+                  {post.author}
+                </h2>
+                <span className="text-sm text-gray-400">
                   {new Intl.DateTimeFormat("pt-BR", {
                     day: "2-digit",
                     month: "short",
@@ -133,19 +134,23 @@ const BlogPage = () => {
 
             {/* Conteúdo do post */}
             <div className="p-4">
-              <h3 className="text-lg font-bold text-gray-800 mb-2">{post.title}</h3>
-              <p className="text-gray-600 text-sm mb-4">{post.content}</p>
+              <h3 className="text-xl font-bold text-gray-200 mb-2">
+                {post.title}
+              </h3>
+              <p className="text-gray-400 text-sm mb-4 leading-relaxed">
+                {post.content}
+              </p>
 
               {/* Likes */}
               <div className="flex items-center">
                 <button
-                  className="flex items-center text-gray-500 hover:text-red-500 focus:outline-none"
+                  className="flex items-center text-gray-400 hover:text-red-500 focus:outline-none"
                   onClick={() => toggleLike(post.id)}
                   aria-label={post.likedByUser ? "Descurtir post" : "Curtir post"}
                 >
                   <FiHeart
-                    className={`w-6 h-6 mr-2 ${
-                      post.likedByUser ? "text-red-500" : "text-gray-500"
+                    className={`w-6 h-6 mr-2 transition-colors duration-300 ${
+                      post.likedByUser ? "text-red-500" : "text-gray-400"
                     }`}
                   />
                   <span className="text-sm">

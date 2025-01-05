@@ -1,28 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bar, Pie } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  ArcElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-import {
-  FiDollarSign,
-  FiPackage,
-  FiCalendar,
-  FiTrendingUp,
-  FiBarChart,
-} from "react-icons/fi";
+import { useRouter } from "next/navigation";
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
-
-// Tipagem para os dados do cliente
 interface ClientData {
   summary: {
     totalSpent: string;
@@ -31,24 +11,8 @@ interface ClientData {
     totalRevenue: string;
     totalTransactions: number;
   };
-  expenses: {
-    labels: string[];
-    datasets: {
-      label: string;
-      data: number[];
-      backgroundColor: string;
-    }[];
-  };
-  revenueByCategory: {
-    labels: string[];
-    datasets: {
-      label: string;
-      data: number[];
-      backgroundColor: string[];
-    }[];
-  };
   transactions: {
-    id: number;
+    id: string;
     description: string;
     date: string;
     amount: string;
@@ -57,7 +21,7 @@ interface ClientData {
 }
 
 const fetchClientData = async (): Promise<ClientData> => {
-  return await Promise.resolve({
+  return {
     summary: {
       totalSpent: "R$ 3.798,90",
       activeSubscriptions: 4,
@@ -65,37 +29,35 @@ const fetchClientData = async (): Promise<ClientData> => {
       totalRevenue: "R$ 15.890,20",
       totalTransactions: 24,
     },
-    expenses: {
-      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-      datasets: [
-        {
-          label: "Gastos Mensais",
-          data: [300, 500, 700, 900, 1100, 1500],
-          backgroundColor: "rgba(79, 70, 229, 0.8)",
-        },
-      ],
-    },
-    revenueByCategory: {
-      labels: ["Assinaturas", "Produtos", "Serviços"],
-      datasets: [
-        {
-          label: "Receita por Categoria",
-          data: [9000, 3500, 4390],
-          backgroundColor: ["#10b981", "#3b82f6", "#f59e0b"],
-        },
-      ],
-    },
     transactions: [
-      { id: 1, description: "Renovação Plano Básico", date: "01/12/2024", amount: "R$ 29,90", status: "Concluído" },
-      { id: 2, description: "Assinatura Plano Empresarial", date: "15/01/2025", amount: "R$ 199,90", status: "Pendente" },
-      { id: 3, description: "Cancelamento Plano Premium", date: "30/11/2024", amount: "-R$ 79,90", status: "Cancelado" },
-      { id: 4, description: "Compra de Produto X", date: "10/10/2024", amount: "R$ 500,00", status: "Concluído" },
+      {
+        id: "basic",
+        description: "Renovação Plano Básico",
+        date: "01/12/2024",
+        amount: "R$ 29,90",
+        status: "Concluído",
+      },      
+      {
+        id: "advanced",
+        description: "Renovação Plano advanced",
+        date: "01/12/2024",
+        amount: "R$ 29,90",
+        status: "Concluído",
+      },
+      {
+        id: "pro",
+        description: "Assinatura Plano Empresarial",
+        date: "15/01/2025",
+        amount: "R$ 199,90",
+        status: "Pendente",
+      },
     ],
-  });
+  };
 };
 
 const SubscriptionsPage = () => {
   const [data, setData] = useState<ClientData | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const loadData = async () => {
@@ -105,81 +67,74 @@ const SubscriptionsPage = () => {
     loadData();
   }, []);
 
+  const handleViewMoreClick = (id: number) => {
+    router.push(`/subscription?id=${id}`);
+  };
+
   if (!data) {
-    return <div className="text-center mt-20">Carregando...</div>;
+    return <div className="text-center mt-20 text-white">Carregando...</div>;
   }
 
   return (
-    <div className="flex flex-col gap-6 p-4 sm:p-6 md:p-8 lg:pl-28 lg:pr-8 bg-gradient-to-b h-full w-full overflow-auto">
-      <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mt-8 sm:mt-12 lg:mt-16 text-center lg:text-left">
+    <div className="flex flex-col gap-6 p-4 sm:p-6 md:p-8 lg:pl-36 bg-gradient-to-b  h-full w-full overflow-auto relative">
+      <h1 className="text-4xl font-bold text-white mt-8 text-center lg:text-left">
         Painel do Cliente
       </h1>
 
       {/* Resumo dos Dados */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-6">
         {[
-          { label: "Total Gasto", value: data.summary.totalSpent, icon: FiDollarSign, color: "blue" },
-          { label: "Assinaturas Ativas", value: data.summary.activeSubscriptions, icon: FiPackage, color: "green" },
-          { label: "Próxima Renovação", value: data.summary.nextRenewal, icon: FiCalendar, color: "purple" },
-          { label: "Receita Total", value: data.summary.totalRevenue, icon: FiTrendingUp, color: "yellow" },
-          { label: "Total de Transações", value: data.summary.totalTransactions, icon: FiBarChart, color: "red" },
+          { label: "Total Gasto", value: data.summary.totalSpent, gradient: "from-indigo-400 to-indigo-600" },
+          { label: "Assinaturas Ativas", value: data.summary.activeSubscriptions, gradient: "from-blue-400 to-blue-600" },
+          { label: "Próxima Renovação", value: data.summary.nextRenewal, gradient: "from-teal-400 to-teal-600" },
+          { label: "Receita Total", value: data.summary.totalRevenue, gradient: "from-purple-400 to-purple-600" },
+          { label: "Total de Transações", value: data.summary.totalTransactions, gradient: "from-pink-400 to-pink-600" },
         ].map((item, index) => (
           <div
             key={index}
-            className={`bg-gradient-to-br from-${item.color}-500 to-${item.color}-700 text-white shadow-lg rounded-lg p-4 flex flex-col items-center`}
+            className={`bg-gradient-to-br ${item.gradient} text-white shadow-lg rounded-lg p-6 text-center hover:scale-105 transition-transform`}
           >
-            <item.icon className="text-4xl mb-2" />
-            <h2 className="text-lg font-semibold">{item.label}</h2>
-            <p className="text-2xl font-bold mt-2">{item.value}</p>
+            <h2 className="text-lg font-medium">{item.label}</h2>
+            <p className="text-3xl font-bold mt-2">{item.value}</p>
           </div>
         ))}
       </section>
 
-      {/* Gráficos */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-        <div className="bg-white shadow-lg rounded-lg p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">Gastos Mensais</h2>
-          <Bar data={data.expenses} />
+      {/* Listagem de Assinaturas */}
+      <section className="mt-8">
+        <h2 className="text-2xl font-semibold text-white mb-6">Assinaturas</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative">
+          {data.transactions.map((transaction) => (
+            <div
+              key={transaction.id}
+              className={`p-6 rounded-lg shadow-xl ${
+                transaction.status === "Concluído"
+                  ? "bg-gradient-to-br from-green-400 to-green-600"
+                  : "bg-gradient-to-br from-cyan-400 to-cyan-600"
+              } text-white hover:scale-105 transition-transform`}
+              style={{ zIndex: 20 }}
+            >
+              <h3 className="text-xl font-bold">{transaction.description}</h3>
+              <p className="mt-2">
+                <strong>Data:</strong> {transaction.date}
+              </p>
+              <p>
+                <strong>Valor:</strong> {transaction.amount}
+              </p>
+              <p className="mt-2">
+                <strong>Status:</strong>{" "}
+                <span className="font-bold capitalize">{transaction.status}</span>
+              </p>
+              <button
+                onClick={() => handleViewMoreClick(transaction.id)}
+                className="mt-4 bg-gradient-to-r from-blue-500 to-blue-700 hover:opacity-90 text-white py-2 px-4 rounded-md shadow-lg transition duration-150 ease-in-out focus:outline-none"
+                style={{ zIndex: 50 }}
+              >
+                Ver Mais
+              </button>
+            </div>
+          ))}
         </div>
-        <div className="bg-white shadow-lg rounded-lg p-6">
-          <h2 className="text-lg font-medium text-gray-800 mb-4">Receita por Categoria</h2>
-          <Pie data={data.revenueByCategory} />
-        </div>
-      </section>
-
-      {/* Tabela de Transações */}
-      <section className="bg-white shadow-lg rounded-lg p-6 mt-6">
-        <h2 className="text-lg font-medium text-gray-800 mb-4">Transações Recentes</h2>
-        <table className="w-full table-auto border-separate border-spacing-y-2">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-600">Descrição</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-600">Data</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-600">Valor</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-600">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.transactions.map((transaction) => (
-              <tr key={transaction.id} className="hover:bg-gray-50">
-                <td className="px-4 py-2 text-sm">{transaction.description}</td>
-                <td className="px-4 py-2 text-sm">{transaction.date}</td>
-                <td className="px-4 py-2 text-sm">{transaction.amount}</td>
-                <td
-                  className={`px-4 py-2 text-sm font-medium ${
-                    transaction.status === "Concluído"
-                      ? "text-green-500"
-                      : transaction.status === "Cancelado"
-                      ? "text-red-500"
-                      : "text-yellow-500"
-                  }`}
-                >
-                  {transaction.status}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </section>
     </div>
   );

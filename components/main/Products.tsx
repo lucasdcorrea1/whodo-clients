@@ -52,7 +52,7 @@ const PricingPlans = () => {
   const router = useRouter();
 
   const handlePlanSelect = (planId: string) => {
-    router.push(`/solutions?plan=${planId}`);
+    router.push(`/solutions?id=${planId}`);
   };
 
   return (

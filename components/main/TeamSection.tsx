@@ -14,6 +14,11 @@ const teamMembers = [
     image: "/team/kaio.png",
   },
   {
+    name: "Rene Figueiredo",
+    role: "CCO",
+    image: "/team/rene.png",
+  },
+  {
     name: "Gabriel Rui",
     role: "CMO",
     image: "/team/gabriel.png",
