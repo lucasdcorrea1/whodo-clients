@@ -13,12 +13,6 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
 
-declare global {
-  interface Window {
-    BeforeInstallPromptEvent?: BeforeInstallPromptEvent;
-  }
-}
-
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -28,9 +22,9 @@ export default function Home() {
 
     // Adiciona o listener para o evento `beforeinstallprompt`
     const handleBeforeInstallPrompt = (e: Event) => {
-      if (e instanceof BeforeInstallPromptEvent) {
+      if ("prompt" in e && typeof (e as BeforeInstallPromptEvent).prompt === "function") {
         e.preventDefault(); // Previne o comportamento padrão do navegador
-        setDeferredPrompt(e); // Armazena o evento para uso posterior
+        setDeferredPrompt(e as BeforeInstallPromptEvent); // Armazena o evento para uso posterior
       }
     };
 
