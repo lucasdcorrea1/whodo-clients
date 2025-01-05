@@ -7,8 +7,7 @@ import { useNotification } from "@/contexts/NotificationContext";
 import PlanCard from "@/components/main/PlanCard";
 import PlanDetails from "@/components/main/PlanDetails";
 
-
-// Dados dos planos (importados ou declarados localmente)
+// Dados dos planos
 const plans = [
   {
     id: "basic",
@@ -18,15 +17,9 @@ const plans = [
     description:
       "Ideal para iniciantes no mercado de e-commerce, oferecendo recursos básicos para começar.",
     advancedDescription:
-      "Este plano inclui suporte técnico padrão e ferramentas básicas para você iniciar sua loja virtual sem complicações.",
-    details: [
-      "Inclui até 50 produtos",
-      "Templates básicos de personalização",
-      "Suporte técnico padrão",
-      "Relatórios básicos de desempenho",
-    ],
-    images: ["/product05.png", "/product05.png", "/product05.png"],
-    benefits: "Frete grátis e suporte técnico padrão.",
+      "Inclui suporte técnico padrão e ferramentas básicas para iniciar sua loja virtual.",
+    details: ["Inclui até 50 produtos", "Templates básicos", "Suporte técnico padrão"],
+    images: ["/product05.png"],
     discount: 25,
     gradient: "from-indigo-300 to-indigo-500",
     buttonGradient: "from-indigo-600 to-indigo-800",
@@ -39,16 +32,9 @@ const plans = [
     description:
       "Para quem busca mais funcionalidades e personalização para sua loja.",
     advancedDescription:
-      "Este plano oferece integração com marketplaces, SEO avançado, e suporte técnico especializado, ideal para escalar suas vendas.",
-    details: [
-      "Produtos ilimitados",
-      "SEO avançado",
-      "Integração com marketplaces",
-      "Relatórios detalhados de vendas",
-      "Suporte técnico especializado",
-    ],
-    images: ["/product03.png", "/product03.png", "/product03.png"],
-    benefits: "Suporte prioritário e consultoria personalizada.",
+      "Oferece integração com marketplaces, SEO avançado, e suporte técnico especializado.",
+    details: ["SEO avançado", "Produtos ilimitados", "Suporte especializado"],
+    images: ["/product03.png"],
     discount: 30,
     gradient: "from-purple-400 to-purple-600",
     buttonGradient: "from-purple-700 to-purple-900",
@@ -59,17 +45,11 @@ const plans = [
     oldPrice: 699.9,
     newPrice: 500.0,
     description:
-      "Plano completo para grandes empresas que precisam de escalabilidade e automação avançada.",
+      "Plano completo para grandes empresas que precisam de escalabilidade.",
     advancedDescription:
-      "Este plano inclui automação de marketing avançada, relatórios preditivos, e consultoria estratégica personalizada para grandes negócios.",
-    details: [
-      "Automação de marketing avançada",
-      "Consultoria estratégica personalizada",
-      "Relatórios analíticos preditivos",
-      "Customização white-label completa",
-    ],
-    images: ["/product03.png", "/product03.png", "/product03.png"],
-    benefits: "Automação avançada e relatórios preditivos.",
+      "Inclui automação de marketing avançada, relatórios preditivos e consultoria estratégica.",
+    details: ["Marketing avançado", "Relatórios preditivos", "Consultoria estratégica"],
+    images: ["/product03.png"],
     discount: 35,
     gradient: "from-teal-300 to-teal-500",
     buttonGradient: "from-teal-600 to-teal-800",
@@ -78,7 +58,7 @@ const plans = [
 
 const SolutionsPage = () => {
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
-  const notify = useNotification();
+  const { showNotification } = useNotification(); // Usando a função corretamente
   const router = useRouter();
 
   const selectedPlan = plans.find((plan) => plan.id === selectedPlanId);
@@ -91,9 +71,9 @@ const SolutionsPage = () => {
     setSelectedPlanId(null);
   };
 
-  const handleSubscribe = (name: string) => {
-    notify(`Você selecionou o plano: ${name}`);
-    router.push(`/subscription?id=${name}`);
+  const handleSubscribe = (id: string) => {
+    showNotification(`Você selecionou o plano: ${id}`, "success");
+    router.push(`/subscription?id=${id}`);
   };
 
   return (
