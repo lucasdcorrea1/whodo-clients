@@ -176,7 +176,7 @@ const Footer = () => {
           Av. Exemplo, 123 - Centro, São Paulo - SP, 01000-000 | CNPJ:
           12.345.678/0001-00
         </p>
-        <p className="mb-4">Versão do App: 1.0.1</p>
+        <p className="mb-4">Versão do App: 1.0.2</p>
         <p className="flex justify-center items-center space-x-2">
           <span>Integração com:</span>
           <a
