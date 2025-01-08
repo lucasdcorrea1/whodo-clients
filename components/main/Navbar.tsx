@@ -6,15 +6,15 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { FaSignInAlt, FaSignOutAlt } from "react-icons/fa";
-import Lottie from "react-lottie"; // Importa o Lottie
-import loadingAnimation from "@/animations/Animation03.json"; // Caminho da animação JSON
+import Lottie from "react-lottie";
+import loadingAnimation from "@/animations/Animation03.json";
 
-const Navbar = () => {
+const Navbar = ({ children }: { children: React.ReactNode }) => {
   const { user, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false); // Estado de carregamento
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (pathname === "/login" && user) {
@@ -23,18 +23,18 @@ const Navbar = () => {
   }, [pathname, user, router]);
 
   const handleLogout = async () => {
-    setIsLoading(true); // Ativa o estado de carregamento
+    setIsLoading(true);
     localStorage.clear();
     sessionStorage.clear();
     logout();
     router.replace("/");
-    setTimeout(() => setIsLoading(false), 1000); // Simula o término do carregamento
+    setTimeout(() => setIsLoading(false), 1000);
   };
 
   const handlePageNavigation = async (path: string) => {
-    setIsLoading(true); // Ativa o estado de carregamento
+    setIsLoading(true);
     router.push(path);
-    setTimeout(() => setIsLoading(false), 1000); // Simula o término do carregamento
+    setTimeout(() => setIsLoading(false), 1000);
   };
 
   const handleNavigation = async (hash: string) => {
@@ -43,7 +43,7 @@ const Navbar = () => {
     } else if (typeof document !== "undefined") {
       const element = document.querySelector(hash);
       if (element) {
-        const offset = 120;
+        const offset = 64; // Altura do Navbar
         const elementPosition =
           element.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = elementPosition - offset;
@@ -60,7 +60,7 @@ const Navbar = () => {
   const defaultOptions = {
     loop: true,
     autoplay: true,
-    animationData: loadingAnimation, // JSON da animação
+    animationData: loadingAnimation,
     rendererSettings: {
       preserveAspectRatio: "xMidYMid slice",
     },
@@ -98,12 +98,7 @@ const Navbar = () => {
           <Lottie options={defaultOptions} height={200} width={200} />
         </div>
       )}
-      <nav
-        className={`fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 ${
-          pathname === "/login" ? "bg-transparent" : ""
-        } backdrop-blur-lg shadow-lg z-50`}
-      >
-        {/* Logo e Bem-vindo */}
+      <nav className="fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 backdrop-blur-lg shadow-lg z-50">
         <div
           onClick={() => router.push("/")}
           className="flex items-center cursor-pointer"
@@ -120,7 +115,6 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Mobile menu button */}
         <button
           className="menu-button text-white text-2xl md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -129,11 +123,10 @@ const Navbar = () => {
           {menuOpen ? <AiOutlineClose /> : <AiOutlineMenu />}
         </button>
 
-        {/* Navigation links */}
         <div
           className={`menu-content ${
             menuOpen ? "flex" : "hidden"
-          } md:flex flex-col md:flex-row items-center gap-6 absolute md:static top-16 md:top-0 left-0 w-full md:w-auto bg-[#1a1a2c] md:bg-transparent p-4 md:p-0`}
+          } md:flex flex-col md:flex-row items-center gap-6 md:static left-0 w-full md:w-auto bg-[#1a1a2c] md:bg-transparent p-4 md:p-0`}
         >
           <button
             onClick={() => handleNavigation("#home")}
@@ -160,7 +153,6 @@ const Navbar = () => {
             Consultoria
           </button>
 
-          {/* User actions */}
           <div className="mt-4 md:mt-0 flex flex-col md:flex-row items-center gap-6">
             {user ? (
               <button
@@ -183,6 +175,7 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
+      <main className="pt-[64px]">{children}</main>
     </>
   );
 };

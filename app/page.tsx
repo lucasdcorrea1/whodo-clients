@@ -60,7 +60,7 @@ export default function Home() {
         {deferredPrompt && (
           <button
             onClick={handleInstallClick}
-            className="mt-4 p-2 bg-blue-500 text-white rounded-md self-center"
+            className="mt-4 bg-blue-500 text-white rounded-md self-center"
           >
             Instalar o Aplicativo
           </button>

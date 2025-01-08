@@ -117,7 +117,7 @@ const Card = ({ label, value, change, color, icon }: DashboardData["cards"][0]) 
   <div
     className={`bg-gradient-to-br ${color} text-white shadow-lg rounded-lg p-6 flex flex-col items-start transition-transform duration-300 hover:scale-105 hover:shadow-2xl`}
   >
-    <div className="text-3xl p-4 bg-opacity-50 rounded-full mb-4 shadow-lg">{icon}</div>
+    <div className="text-3xl bg-opacity-50 rounded-full mb-4 shadow-lg">{icon}</div>
     <h2 className="text-sm font-medium">{label}</h2>
     <p className="text-4xl font-bold mt-2">{value}</p>
     <span className="text-sm text-green-300 mt-1">{change}</span>

@@ -21,20 +21,20 @@ export default function RootLayout({
   useEffect(() => {
     const timeout = setTimeout(() => {
       setIsLoading(false);
-    }, 2000);
+    }, 1000);
 
     return () => clearTimeout(timeout);
   }, []);
 
   return (
     <html lang="en">
-      <body className="bg-[#030014] overflow-y-scroll overflow-x-hidden">
+      <body className="bg-[#030014] text-white overflow-x-hidden">
         <AuthProvider>
           <NotificationProvider>
             <StarsCanvas />
             <Navbar />
             {isLoading ? (
-              <div className="flex items-center justify-center min-h-screen">
+              <div className="flex items-center justify-center min-h-screen bg-[#030014]">
                 <Lottie
                   animationData={loadingAnimation}
                   loop
@@ -43,10 +43,10 @@ export default function RootLayout({
                 />
               </div>
             ) : (
-              <>
+              <main className="pt-16">
                 <AuthenticatedLayout>{children}</AuthenticatedLayout>
                 <Footer />
-              </>
+              </main>
             )}
           </NotificationProvider>
         </AuthProvider>

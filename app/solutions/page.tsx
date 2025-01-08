@@ -19,7 +19,7 @@ const plans = [
     advancedDescription:
       "Inclui suporte técnico padrão e ferramentas básicas para iniciar sua loja virtual.",
     details: ["Inclui até 50 produtos", "Templates básicos", "Suporte técnico padrão"],
-    images: ["/team/product05.png"],
+    images: ["/plans/product05.png"],
     discount: 25,
     gradient: "from-indigo-300 to-indigo-500",
     buttonGradient: "from-indigo-600 to-indigo-800",
@@ -34,7 +34,7 @@ const plans = [
     advancedDescription:
       "Oferece integração com marketplaces, SEO avançado, e suporte técnico especializado.",
     details: ["SEO avançado", "Produtos ilimitados", "Suporte especializado"],
-    images: ["/team/product03.png"],
+    images: ["/plans/product03.png"],
     discount: 30,
     gradient: "from-purple-400 to-purple-600",
     buttonGradient: "from-purple-700 to-purple-900",
@@ -49,7 +49,7 @@ const plans = [
     advancedDescription:
       "Inclui automação de marketing avançada, relatórios preditivos e consultoria estratégica.",
     details: ["Marketing avançado", "Relatórios preditivos", "Consultoria estratégica"],
-    images: ["/team/product03.png"],
+    images: ["/plans/product03.png"],
     discount: 35,
     gradient: "from-teal-300 to-teal-500",
     buttonGradient: "from-teal-600 to-teal-800",

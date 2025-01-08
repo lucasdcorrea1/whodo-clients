@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
 interface SubscriptionData {
-  id: string; // Mantido como string para compatibilidade
+  id: string;
   description: string;
   date: string;
   amount: string;
@@ -67,32 +67,31 @@ const SubscriptionPage = () => {
   }, [id]);
 
   if (!id) {
-    return <div className="text-center mt-20">Erro: Nenhum ID fornecido.</div>;
+    return <div className="text-center mt-20 text-white">Erro: Nenhum ID fornecido.</div>;
   }
 
   if (!subscription) {
-    return <div className="text-center mt-20">Carregando dados da assinatura...</div>;
+    return <div className="text-center mt-20 text-white">Carregando dados da assinatura...</div>;
   }
 
   const handleViewMoreClick = (transactionId: string) => {
     console.log("Visualizar mais detalhes para o ID:", transactionId);
-    // Lógica adicional aqui
   };
 
   return (
-    <div className="p-6 lg:pl-36 relative" style={{ marginTop: "70px" }}>
+    <div className="flex flex-col items-center justify-center p-6 lg:px-36 min-h-screen bg-gradient-to-b from-[#0d0d25] to-[#1a1a2c] text-white">
       {/* Botão Voltar */}
-      <div className="mb-6 relative" style={{ zIndex: 20 }}>
+      <div className="w-full max-w-3xl mb-6 relative z-50">
         <button
           onClick={() => router.push("/subscriptions")}
           className="bg-gray-600 hover:bg-gray-700 text-white py-2 px-6 rounded-md shadow-md transition duration-150 ease-in-out focus:outline-none flex items-center"
-          style={{ zIndex: 50 }}
         >
           ← Voltar para Assinaturas
         </button>
       </div>
 
-      <div className="relative bg-gradient-to-br from-blue-600 to-blue-800 text-white shadow-xl rounded-xl p-8">
+      {/* Detalhes da Assinatura */}
+      <div className="w-full max-w-3xl bg-gradient-to-br from-blue-600 to-blue-800 text-white shadow-xl rounded-xl p-8 z-10">
         <h2 className="text-2xl font-semibold mb-4">{subscription.description}</h2>
         <div className="text-lg space-y-2">
           <p>
@@ -115,8 +114,8 @@ const SubscriptionPage = () => {
       </div>
 
       {/* Histórico de Pagamentos */}
-      <div className="bg-white shadow-lg rounded-xl p-8 mt-6">
-        <h2 className="text-xl font-bold text-gray-700 mb-4">Histórico de Pagamentos</h2>
+      <div className="w-full max-w-3xl bg-white shadow-lg rounded-xl p-8 mt-6 text-gray-800">
+        <h2 className="text-xl font-bold mb-4">Histórico de Pagamentos</h2>
         {subscription.payments && subscription.payments.length > 0 ? (
           <table className="w-full border-separate border-spacing-y-3">
             <thead>
@@ -130,13 +129,13 @@ const SubscriptionPage = () => {
             <tbody>
               {subscription.payments.map((payment, index) => (
                 <tr key={index} className="hover:bg-gray-50">
-                  <td className="px-4 py-2 text-gray-700">{payment.date}</td>
-                  <td className="px-4 py-2 text-gray-700">{payment.amount}</td>
-                  <td className="px-4 py-2 text-gray-700">{payment.method}</td>
-                  <td className="px-4 py-2 text-gray-700">
+                  <td className="px-4 py-2">{payment.date}</td>
+                  <td className="px-4 py-2">{payment.amount}</td>
+                  <td className="px-4 py-2">{payment.method}</td>
+                  <td className="px-4 py-2">
                     <button
                       onClick={() => handleViewMoreClick(subscription.id)}
-                      className="bg-blue-500 text-white px-4 py-2 rounded-md"
+                      className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition"
                     >
                       Ver Mais
                     </button>

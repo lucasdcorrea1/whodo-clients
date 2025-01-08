@@ -59,7 +59,6 @@ const SupportPage = () => {
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulando envio
     setTimeout(() => {
       alert("Mensagem enviada! Nossa equipe retornará em breve.");
       setFormData({ name: "", email: "", message: "" });
@@ -68,12 +67,14 @@ const SupportPage = () => {
   };
 
   return (
-    <div className="flex flex-col gap-8 p-8 bg-gradient-to-b  h-full w-full overflow-auto">
-      <h1 className="text-3xl font-bold text-white mt-16 ml-28">Central de Ajuda</h1>
+    <div className="flex flex-col gap-8 p-4 md:p-8 bg-gradient-to-b h-full w-full overflow-auto">
+      <h1 className="text-2xl md:text-3xl font-bold text-white mt-8 md:mt-16 text-center md:text-left">
+        Central de Ajuda
+      </h1>
 
       {/* FAQs */}
-      <section className="bg-white shadow-lg rounded-lg p-6 mx-28">
-        <h2 className="text-2xl font-medium text-gray-800 mb-6">Perguntas Frequentes</h2>
+      <section className="bg-white shadow-lg rounded-lg p-4 md:p-6 mx-4 md:mx-28">
+        <h2 className="text-xl md:text-2xl font-medium text-gray-800 mb-6">Perguntas Frequentes</h2>
         {isLoading ? (
           <div className="text-center text-gray-500">Carregando...</div>
         ) : (
@@ -100,8 +101,8 @@ const SupportPage = () => {
       </section>
 
       {/* Contact Form */}
-      <section className="bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg rounded-lg p-8 mx-28 text-white">
-        <h2 className="text-2xl font-medium mb-4">Envie uma Mensagem</h2>
+      <section className="bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg rounded-lg p-6 md:p-8 mx-4 md:mx-28 text-white">
+        <h2 className="text-xl md:text-2xl font-medium mb-4">Envie uma Mensagem</h2>
         <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
           <div>
             <label htmlFor="name" className="block text-sm font-medium">
@@ -158,18 +159,18 @@ const SupportPage = () => {
       </section>
 
       {/* Extra Info Section */}
-      <section className="bg-white shadow-lg rounded-lg p-6 mx-28 mt-6">
-        <h2 className="text-2xl font-medium text-gray-800 mb-4">Outras Informações</h2>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="bg-white shadow-lg rounded-lg p-4 md:p-6 mx-4 md:mx-28 mt-4 md:mt-6">
+        <h2 className="text-xl md:text-2xl font-medium text-gray-800 mb-4">Outras Informações</h2>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
           <li className="flex items-center gap-4 p-4 bg-gray-100 rounded-lg shadow-md">
-            <FiHelpCircle className="text-3xl text-indigo-500" />
-            <span className="text-sm font-medium text-gray-700">
+            <FiHelpCircle className="text-2xl md:text-3xl text-indigo-500" />
+            <span className="text-sm md:text-base font-medium text-gray-700">
               Confira nossas <a href="#faq" className="text-indigo-600">FAQs</a> para respostas rápidas.
             </span>
           </li>
           <li className="flex items-center gap-4 p-4 bg-gray-100 rounded-lg shadow-md">
-            <FiMail className="text-3xl text-green-500" />
-            <span className="text-sm font-medium text-gray-700">
+            <FiMail className="text-2xl md:text-3xl text-green-500" />
+            <span className="text-sm md:text-base font-medium text-gray-700">
               Precisa de suporte? Envie-nos uma mensagem.
             </span>
           </li>
