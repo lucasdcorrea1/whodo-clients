@@ -32,7 +32,6 @@ export default function RootLayout({
         <AuthProvider>
           <NotificationProvider>
             <StarsCanvas />
-            <Navbar />
             {isLoading ? (
               <div className="flex items-center justify-center min-h-screen bg-[#030014]">
                 <Lottie
@@ -44,7 +43,11 @@ export default function RootLayout({
               </div>
             ) : (
               <main className="pt-16">
-                <AuthenticatedLayout>{children}</AuthenticatedLayout>
+                <Navbar>
+
+                  <AuthenticatedLayout>{children}</AuthenticatedLayout>
+                </Navbar>
+
                 <Footer />
               </main>
             )}
