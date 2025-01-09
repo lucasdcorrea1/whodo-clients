@@ -147,6 +147,9 @@ const DashboardPage = () => {
 
   if (!isAuthenticated) return <div className="text-center mt-20">Verificando autenticação...</div>;
   if (!data) return <div className="text-center mt-20">Carregando...</div>;
+  if (document.readyState !== "complete") {
+    return <div className="text-center mt-20">Carregando...</div>;
+  }
 
   return (
     <div
