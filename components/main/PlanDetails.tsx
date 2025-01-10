@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Lottie from "lottie-react";
 import { useNotification } from "@/contexts/NotificationContext";
 import { useAuth } from "@/contexts/AuthProvider";
-import { createSubscription } from "@/services/subscriptionService";
+import { createSubscription } from "@/services/authService";
 import LoginFormModal from "@/components/sub/LoginFormModal";
 import loaderAnimation from "@/animations/loading.json";
 import animation1 from "@/animations/Animation04.json";
@@ -15,18 +15,12 @@ type PlanType = {
   oldPrice: number;
   newPrice: number;
   description: string;
-  advancedDescription: string;
   details: string[];
-  images: string[];
-  discount: number;
-  gradient: string;
-  buttonGradient: string;
-  border: string;
-  discountStyle: string;
+  gradient: string; // Gradiente ou cor de fundo para o plano
 };
 
 const PlanDetails = ({ plan, onBack }: { plan: PlanType; onBack: () => void }) => {
-  const { isAuthenticated, userToken } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { showNotification } = useNotification();
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [isLoginModalVisible, setIsLoginModalVisible] = useState(false);
@@ -59,11 +53,7 @@ const PlanDetails = ({ plan, onBack }: { plan: PlanType; onBack: () => void }) =
     setLoading(true);
 
     try {
-      const response = await createSubscription(userToken, {
-        value: plan.newPrice,
-        cnpj: formData.cnpj,
-      });
-
+      const response = await createSubscription(plan.newPrice);
       showNotification(response.message || "Assinatura criada com sucesso!", "success");
       setIsFormVisible(false);
     } catch (error: any) {
@@ -76,91 +66,103 @@ const PlanDetails = ({ plan, onBack }: { plan: PlanType; onBack: () => void }) =
     }
   };
 
-  return (
-    <div className="relative p-6 max-w-lg mx-auto bg-white shadow-xl rounded-lg border border-gray-200">
-      {!isFormVisible ? (
-        <>
-          <h2 className="text-3xl font-semibold mb-4 text-center text-gray-800">{plan.name}</h2>
-          <p className="text-center text-gray-600 mb-6">{plan.description}</p>
-          <ul className="mb-6 space-y-2">
-            {plan.details.map((detail, index) => (
-              <li key={index} className="text-gray-700 flex items-center">
-                <span className="w-2 h-2 bg-gray-800 rounded-full mr-2"></span>
-                {detail}
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-col items-center">
-            <div className="flex justify-center mb-6">
-              <Lottie animationData={animation1} className="w-48 h-48" />
-            </div>
-            <button
-              className="w-full px-6 py-3 text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-all duration-200 mb-4"
-              onClick={handleSubscribeClick}
-              aria-label="Assinar plano"
-            >
-              Assinar Agora
-            </button>
-            <button
-              className="w-full px-6 py-3 text-blue-600 border border-blue-600 rounded-md hover:bg-blue-600 hover:text-white transition-all duration-200"
-              onClick={onBack}
-              aria-label="Voltar para a página anterior"
-            >
-              Voltar
-            </button>
-          </div>
-        </>
-      ) : (
-        <motion.div
-          initial={{ scale: 0.95, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.95, opacity: 0 }}
+  const renderPlanDetails = () => (
+    <>
+      <h2 className="text-2xl font-semibold mb-4 text-center text-gray-800">{plan.name}</h2>
+      <p className="text-center text-gray-600 mb-6">{plan.description}</p>
+      <ul className="mb-6 space-y-2">
+        {plan.details.map((detail, index) => (
+          <li key={index} className="text-gray-700 flex items-center">
+            <span className="w-2 h-2 bg-gray-800 rounded-full mr-2"></span>
+            {detail}
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-col items-center">
+        <div className="flex justify-center mb-6">
+          <Lottie animationData={animation1} className="w-36 h-36" />
+        </div>
+        <button
+          className="w-full px-6 py-3 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-all duration-200 mb-4"
+          onClick={handleSubscribeClick}
+          aria-label="Assinar plano"
         >
-          <Lottie animationData={animation2} className="w-48 h-48 mx-auto mb-6" />
-          <motion.form
-            onSubmit={handleFormSubmit}
-            className="flex flex-col gap-4 bg-gray-50 p-6 rounded-lg border border-gray-300"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+          Assinar Agora
+        </button>
+        <button
+          className="w-full px-6 py-3 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-all duration-200"
+          onClick={onBack}
+          aria-label="Voltar para a página anterior"
+        >
+          Voltar
+        </button>
+      </div>
+    </>
+  );
+
+  const renderForm = () => (
+    <motion.div
+      initial={{ scale: 0.95, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      exit={{ scale: 0.95, opacity: 0 }}
+    >
+      <Lottie animationData={animation2} className="w-36 h-36 mx-auto mb-6" />
+      <motion.form
+        onSubmit={handleFormSubmit}
+        className="flex flex-col gap-6 bg-gray-50 p-8 rounded-lg border border-gray-300"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
+        <h2 className="text-xl font-medium mb-4 text-center text-gray-800">Preencha os dados da empresa</h2>
+        <input
+          name="cnpj"
+          type="text"
+          placeholder="CNPJ"
+          value={formData.cnpj}
+          onChange={handleInputChange}
+          className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+          aria-label="Digite o CNPJ"
+        />
+        <div className="flex items-center justify-between">
+          <button
+            type="submit"
+            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition-all duration-200"
+            disabled={loading}
+            aria-label="Finalizar assinatura"
           >
-            <h2 className="text-xl font-medium mb-4 text-center text-gray-800">Preencha os dados da empresa</h2>
-            <input
-              name="cnpj"
-              type="text"
-              placeholder="CNPJ"
-              value={formData.cnpj}
-              onChange={handleInputChange}
-              className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
-              aria-label="Digite o CNPJ"
-            />
-            <div className="flex items-center justify-between">
-              <button
-                type="submit"
-                className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 font-medium transition-all duration-200"
-                disabled={loading}
-                aria-label="Finalizar assinatura"
-              >
-                {loading ? (
-                  <div className="flex items-center justify-center">
-                    <Lottie animationData={loaderAnimation} className="w-6 h-6" />
-                  </div>
-                ) : (
-                  "Finalizar Assinatura"
-                )}
-              </button>
-              <button
-                type="button"
-                className="px-6 py-2 text-blue-600 border border-blue-600 rounded-md hover:bg-blue-600 hover:text-white font-medium transition-all duration-200"
-                onClick={() => setIsFormVisible(false)}
-                aria-label="Voltar para o plano"
-              >
-                Voltar
-              </button>
-            </div>
-          </motion.form>
-        </motion.div>
-      )}
-      {isLoginModalVisible && <LoginFormModal onClose={() => setIsLoginModalVisible(false)} />}
+            {loading ? (
+              <div className="flex items-center justify-center">
+                <Lottie animationData={loaderAnimation} className="w-6 h-6" />
+              </div>
+            ) : (
+              "Finalizar Assinatura"
+            )}
+          </button>
+          <button
+            type="button"
+            className="px-6 py-3 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-600 hover:text-white font-medium transition-all duration-200"
+            onClick={() => setIsFormVisible(false)}
+            aria-label="Voltar para o plano"
+          >
+            Voltar
+          </button>
+        </div>
+      </motion.form>
+    </motion.div>
+  );
+
+  return (
+    <div
+      className="flex justify-center items-center min-h-screen"
+      style={{
+        background: plan.gradient, // Fundo dinâmico baseado na cor do plano
+        padding: "1rem", // Espaçamento extra para evitar colar o card nas bordas
+      }}
+    >
+      <div className="relative p-8 max-w-md mx-auto bg-white shadow-xl rounded-2xl border border-gray-200">
+        {isFormVisible ? renderForm() : renderPlanDetails()}
+        {isLoginModalVisible && <LoginFormModal onClose={() => setIsLoginModalVisible(false)} />}
+      </div>
     </div>
   );
 };

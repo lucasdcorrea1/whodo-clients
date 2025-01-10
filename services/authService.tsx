@@ -1,7 +1,8 @@
 import axios from "axios";
 
-const API_URL = "https://apihml.codecrafterrs.com.br/api/v1";
+const API_URL = "http://localhost:5000/api/v1";
 
+// Auth Services
 export const loginUser = async (email: string, password: string) => {
   const response = await axios.post(`${API_URL}/auth/login`, {
     email,
@@ -29,21 +30,57 @@ export const registerUser = async (
     CpfCnpj: cpfCnpj,
   });
 
-  // Após o registro, pode-se optar por já realizar o login automaticamente.
   return response.data;
 };
 
-// Função para recuperar o token do localStorage
 export const getToken = () => localStorage.getItem("token");
 
-// Função para recuperar o usuário do localStorage
 export const getUser = () => {
   const user = localStorage.getItem("user");
   return user ? JSON.parse(user) : null;
 };
 
-// Função para limpar os dados do localStorage no logout
 export const clearAuthData = () => {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
+};
+
+// Subscription Services
+export const getUserSubscriptions = async () => {
+  const token = getToken();
+  if (!token) {
+    throw new Error("Usuário não autenticado.");
+  }
+
+  const response = await axios.get(`${API_URL}/order/subscriptions`, {
+    headers: {
+      Accept: "*/*",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return response.data;
+};
+
+export const createSubscription = async (value: number) => {
+  const token = getToken();
+  if (!token) {
+    throw new Error("Usuário não autenticado.");
+  }
+
+  const payload = {
+    value: value,
+  };
+
+  try {
+    const response = await axios.post(`${API_URL}/order/subscription`, payload, {
+      headers: {
+        Accept: "*/*",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: "Erro desconhecido." };
+  }
 };
