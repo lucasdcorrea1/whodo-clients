@@ -18,7 +18,7 @@ const plans = [
     gradient: "from-cyan-400 via-blue-500 to-indigo-600",
     buttonGradient: "bg-gradient-to-r from-cyan-500 to-indigo-500 hover:opacity-90",
     border: "border-cyan-300 shadow-cyan-500/50",
-  },  
+  },
   {
     id: "advanced",
     name: "Advanced",
@@ -73,7 +73,7 @@ const SolutionsPage = () => {
 
   return (
     <section
-      className="relative flex flex-col items-center justify-center px-4 sm:px-8 py-24 min-h-screen bg-gradient-to-b"
+      className="relative flex flex-col items-center justify-center px-4 sm:px-8 py-24 min-h-screen"
     >
       {!selectedPlan ? (
         <motion.div
