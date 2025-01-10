@@ -77,3 +77,4 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onConfirm 
 };
 
 export default PaymentModal;
+// TO-DO: Regra Pagou gerar Role user de Admin;

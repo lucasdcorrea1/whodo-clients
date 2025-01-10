@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { FiGrid, FiPackage, FiCreditCard, FiHelpCircle } from "react-icons/fi";
+import { FiGrid, FiPackage, FiCreditCard, FiHelpCircle, FiShoppingBag } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import Lottie from "react-lottie";
 import loadingAnimation from "@/animations/astronaut.json";
@@ -11,11 +11,12 @@ const Sidebar = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasAdminRole, setHasAdminRole] = useState(false);
   const router = useRouter();
 
   const menuItems = [
     { label: "Home", path: "/dashboard", icon: <FiGrid /> },
-    { label: "Soluções", path: "/solutions", icon: <FiPackage /> },
+    { label: "Soluções", path: "/solutions", icon: <FiShoppingBag /> },
     { label: "Assinatura", path: "/subscriptions", icon: <FiCreditCard /> },
     { label: "Ajuda", path: "/support", icon: <FiHelpCircle /> },
   ];
@@ -32,7 +33,22 @@ const Sidebar = () => {
       setIsVisible(scrollPosition < documentHeight - marginAboveFooter);
     };
 
+    const checkAdminRole = () => {
+      try {
+        const userData = localStorage.getItem("user");
+        if (userData) {
+          const user = JSON.parse(userData);
+          const roles = user?.userRoles?.map((role: any) => role.roleName) || [];
+          setHasAdminRole(roles.includes("Admin") || roles.includes("Super Admin"));
+          console.log("Has Admin Role:", roles.includes("Admin") || roles.includes("Super Admin"));
+        }
+      } catch (error) {
+        console.error("Erro ao verificar as roles do usuário:", error);
+      }
+    };
+
     handleResize();
+    checkAdminRole();
     window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll);
 
@@ -59,6 +75,10 @@ const Sidebar = () => {
     },
   };
 
+  if (hasAdminRole) {
+    menuItems.push({ label: "Store", path: "/store", icon: <FiPackage /> });
+  }
+
   return (
     <>
       {isLoading && (
@@ -69,19 +89,17 @@ const Sidebar = () => {
       <motion.div
         animate={{
           width: isMobile ? "100%" : "auto",
-          height: isMobile ? "56px" : "calc(100vh - 140px)", // Adicionado espaço para evitar toque no nav
+          height: isMobile ? "56px" : "calc(100vh - 140px)",
           bottom: isMobile ? "0" : "auto",
           left: isMobile ? "0" : "24px",
-          top: isMobile ? "auto" : "80px", // Aumentado o espaçamento do topo
+          top: isMobile ? "auto" : "80px",
           opacity: isVisible ? 1 : 0,
           pointerEvents: isLoading ? "none" : "auto",
           backgroundColor: isMobile
             ? "rgba(26, 32, 56, 0.95)"
             : "transparent",
           borderRadius: isMobile ? "16px 16px 0 0" : "none",
-          boxShadow: isMobile
-            ? "0 -4px 12px rgba(0,0,0,0.2)"
-            : "none",
+          boxShadow: isMobile ? "0 -4px 12px rgba(0,0,0,0.2)" : "none",
         }}
         transition={{ duration: 0.4, ease: "easeInOut" }}
         className={`fixed z-50 ${
