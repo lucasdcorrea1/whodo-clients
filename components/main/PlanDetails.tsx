@@ -1,31 +1,44 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Lottie from "lottie-react";
 import { useNotification } from "@/contexts/NotificationContext";
-import { createSubscription } from "@/services/subscriptionService";
-
 import { useAuth } from "@/contexts/AuthProvider";
+import { createSubscription } from "@/services/subscriptionService";
 import LoginFormModal from "@/components/sub/LoginFormModal";
 import loaderAnimation from "@/animations/loading.json";
 import animation1 from "@/animations/Animation04.json";
 import animation2 from "@/animations/Animation05.json";
 
-const PlanDetails = ({ plan, onBack }) => {
-  const { isAuthenticated } = useAuth();
+type PlanType = {
+  id: string;
+  name: string;
+  oldPrice: number;
+  newPrice: number;
+  description: string;
+  advancedDescription: string;
+  details: string[];
+  images: string[];
+  discount: number;
+  gradient: string;
+  buttonGradient: string;
+  border: string;
+  discountStyle: string;
+};
+
+const PlanDetails = ({ plan, onBack }: { plan: PlanType; onBack: () => void }) => {
+  const { isAuthenticated, userToken } = useAuth();
   const { showNotification } = useNotification();
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [isLoginModalVisible, setIsLoginModalVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ cnpj: "" });
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const isValidCNPJ = (cnpj) => {
-    return /^[0-9]{14}$/.test(cnpj);
-  };
+  const isValidCNPJ = (cnpj: string) => /^[0-9]{14}$/.test(cnpj);
 
   const handleSubscribeClick = () => {
     if (!isAuthenticated) {
@@ -35,25 +48,25 @@ const PlanDetails = ({ plan, onBack }) => {
     setIsFormVisible(true);
   };
 
-  const handleFormSubmit = async (e) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-  
+
     if (!formData.cnpj || !isValidCNPJ(formData.cnpj)) {
       showNotification("Por favor, preencha um CNPJ válido.", "warning");
       return;
     }
-  
+
     setLoading(true);
-  
+
     try {
-      const response = await createSubscription(localStorage.getItem("token"), {
+      const response = await createSubscription(userToken, {
         value: plan.newPrice,
         cnpj: formData.cnpj,
       });
-  
+
       showNotification(response.message || "Assinatura criada com sucesso!", "success");
       setIsFormVisible(false);
-    } catch (error) {
+    } catch (error: any) {
       showNotification(
         error.response?.data?.message || "Erro inesperado. Tente novamente.",
         "error"
@@ -62,7 +75,6 @@ const PlanDetails = ({ plan, onBack }) => {
       setLoading(false);
     }
   };
-  
 
   return (
     <div className="relative p-6 max-w-lg mx-auto bg-white shadow-xl rounded-lg border border-gray-200">
