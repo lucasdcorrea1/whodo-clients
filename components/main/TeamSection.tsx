@@ -25,7 +25,7 @@ const teamMembers = [
   },
   {
     name: "Andressa",
-    role: "Coordenadora de Produto",
+    role: "Product Manager",
     image: "/team/andressa.jpg",
   },
   {
