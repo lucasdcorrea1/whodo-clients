@@ -141,7 +141,7 @@ const HeroContent = () => {
           </SwiperSlide>
           <SwiperSlide>
             <img
-              src="/plans/product03.png"
+              src="/product06.png"
               alt="Produto"
               className="object-cover w-full h-[200px] sm:h-[280px] lg:h-[350px] rounded-lg shadow-lg"
             />

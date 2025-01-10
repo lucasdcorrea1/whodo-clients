@@ -71,18 +71,6 @@ const PlanDetails: React.FC<PlanDetailsProps> = ({ plan, onBack, onSubscribe }) 
           ))}
         </div>
 
-        {/* Imagens */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          {plan.images.map((image, index) => (
-            <img
-              key={index}
-              src={image}
-              alt={`Image ${index + 1} of ${plan.name}`}
-              className="w-full h-32 sm:h-40 object-contain rounded-md"
-            />
-          ))}
-        </div>
-
         {/* Animação */}
         <div className="relative bg-transparent rounded-lg p-4 shadow-lg mb-6">
           <Lottie options={defaultOptions} height={200} width={200} />
