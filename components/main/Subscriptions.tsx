@@ -45,7 +45,7 @@ export default function Subscriptions() {
       }
 
       try {
-        const response = await getUserSubscriptions(token);
+        const response = await getUserSubscriptions();
         const userSubscriptions = response.data || [];
 
         if (userSubscriptions.length === 0) {

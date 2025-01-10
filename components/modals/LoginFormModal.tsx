@@ -11,9 +11,11 @@ import styles from "../sub/LoginForm.module.css";
 import { loginUser, registerUser } from "@/services/AdminService";
 
 const LoginFormModal = ({
+  isOpen,
   onClose,
   onLoginSuccess,
 }: {
+  isOpen?: boolean;
   onClose: () => void;
   onLoginSuccess: () => void;
 }) => {

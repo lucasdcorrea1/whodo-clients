@@ -6,9 +6,10 @@ type PaymentModalProps = {
   isOpen: boolean;
   onClose: () => void;
   onConfirm: (paymentDetails: { cardNumber: string; expiry: string; cvv: string }) => void;
+  payment?: any;
 };
 
-const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onConfirm }) => {
+const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onConfirm, payment }) => {
   const [paymentDetails, setPaymentDetails] = React.useState({
     cardNumber: "",
     expiry: "",

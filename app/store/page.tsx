@@ -41,7 +41,7 @@ const menuItems = [
 const StorePage = () => {
   const router = useRouter();
 
-  const handleNavigation = (path) => {
+  const handleNavigation = (path: string) => {
     router.push(path);
   };
 

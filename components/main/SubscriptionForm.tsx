@@ -4,34 +4,38 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useNotification } from "@/contexts/NotificationContext";
 import { useAuth } from "@/contexts/AuthProvider";
-import { createSubscription } from "@/services/subscriptionService";
+import { createSubscription } from "@/services/AdminService";
 
-const SubscriptionForm = ({ plan, onClose }) => {
-  const { userToken } = useAuth();
+interface SubscriptionFormProps {
+  plan: { newPrice: number };
+  onClose: () => void;
+}
+
+const SubscriptionForm: React.FC<SubscriptionFormProps> = ({ plan, onClose }) => {
+  // const { userToken } = useAuth();
   const { showNotification } = useNotification();
   const [formData, setFormData] = useState({
     cnpj: "",
   });
   const [loading, setLoading] = useState(false);
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: any) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleFormSubmit = async (e) => {
+  const handleFormSubmit = async (e: any) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const data = await createSubscription(userToken, plan.newPrice);
+      const data = await createSubscription(plan.newPrice);
 
       showNotification(data.result || "Assinatura criada com sucesso!", "success");
       onClose(); // Fecha o modal
     } catch (error) {
-      showNotification(
-        `Erro: ${error.response?.data?.message || "Erro inesperado. Tente novamente."}`,
-        "error"
-      );
+      // if (error instanceof Error && error.response?.data?.message) {
+        showNotification(`Erro inesperado`, "error");
+    
     } finally {
       setLoading(false);
     }

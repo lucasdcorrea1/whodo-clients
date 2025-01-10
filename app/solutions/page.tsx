@@ -52,15 +52,15 @@ const plans = [
 const SolutionsPage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { isAuthenticated } = useAuth(); // Verificar autenticação
-  const [selectedPlan, setSelectedPlan] = useState(null);
+  const { isAuthenticated } = useAuth();
+  const [selectedPlan, setSelectedPlan] = useState<typeof plans[0] | null>(null);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
   useEffect(() => {
     const planId = searchParams.get("id");
     if (planId) {
       const plan = plans.find((p) => p.id === planId);
-      setSelectedPlan(plan);
+      setSelectedPlan(plan || null);
     }
   }, [searchParams]);
 
@@ -69,20 +69,19 @@ const SolutionsPage = () => {
     router.push("/solutions");
   };
 
-  const handleSelectPlan = (planId) => {
+  const handleSelectPlan = (planId: string) => {
     if (!isAuthenticated) {
       setIsLoginModalOpen(true); // Abre o modal de login
       return;
     }
     const plan = plans.find((p) => p.id === planId);
-    setSelectedPlan(plan);
+    setSelectedPlan(plan || null);
     router.push(`/solutions?id=${planId}`);
   };
 
   const handleLoginSuccess = () => {
     setIsLoginModalOpen(false); // Fecha o modal após o login
   };
-
   return (
     <>
       <section className="relative flex flex-col items-center justify-center px-4 sm:px-8 py-24 min-h-screen">
@@ -151,7 +150,7 @@ const SolutionsPage = () => {
 
       {/* Modal de Login */}
       {isLoginModalOpen && (
-        <LoginFormModal onClose={() => setIsLoginModalOpen(false)} onLoginSuccess={handleLoginSuccess} />
+        <LoginFormModal isOpen={true} onClose={() => setIsLoginModalOpen(false)} onLoginSuccess={handleLoginSuccess} />
       )}
     </>
   );
