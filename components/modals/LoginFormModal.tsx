@@ -1,18 +1,24 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Lottie from "lottie-react";
 import loadingAnimation from "@/animations/loading.json";
 import { useNotification } from "@/contexts/NotificationContext";
 import { useAuth } from "@/contexts/AuthProvider";
 import { FaUserCircle } from "react-icons/fa";
-import styles from "./LoginForm.module.css";
-import { loginUser, registerUser } from "@/services/authService";
+import styles from "../sub/LoginForm.module.css";
+import { loginUser, registerUser } from "@/services/AdminService";
 
-const LoginFormModal = ({ onClose }: { onClose: () => void }) => {
+const LoginFormModal = ({
+  onClose,
+  onLoginSuccess,
+}: {
+  onClose: () => void;
+  onLoginSuccess: () => void;
+}) => {
   const { showNotification } = useNotification();
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth(); // Verifica o estado de autenticação
   const [state, setState] = useState<"login" | "register" | "recovery">("login");
   const [loading, setLoading] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
@@ -23,6 +29,12 @@ const LoginFormModal = ({ onClose }: { onClose: () => void }) => {
     password: "",
     cpfCnpj: "",
   });
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      onClose(); // Fecha o modal se o usuário já estiver logado
+    }
+  }, [isAuthenticated, onClose]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -36,93 +48,73 @@ const LoginFormModal = ({ onClose }: { onClose: () => void }) => {
   };
 
   const handleNextStep = () => {
-    if (currentStep === 1) {
-      if (!formData.name || !formData.email) {
-        showNotification("Por favor, preencha todos os campos obrigatórios.", "warning");
-        return;
+    if (currentStep === 1 && (!formData.name || !formData.email)) {
+      showNotification("Por favor, preencha todos os campos obrigatórios.", "warning");
+      return;
+    }
+    setCurrentStep(2);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (
+      (state === "login" && (!formData.email || !formData.password)) ||
+      (state === "register" && currentStep === 2 && (!formData.password || !formData.cpfCnpj)) ||
+      (state === "recovery" && !formData.email)
+    ) {
+      showNotification("Por favor, preencha todos os campos.", "warning");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      if (state === "login") {
+        const response = await loginUser(formData.email, formData.password);
+        if (response?.data?.token) {
+          const { token, user } = response.data;
+          localStorage.setItem("token", token);
+          login(user);
+          showNotification("Login realizado com sucesso!", "success");
+          onLoginSuccess(); // Chama o callback de sucesso no login
+        } else {
+          throw new Error("Resposta inesperada do servidor.");
+        }
+      } else if (state === "register" && currentStep === 2) {
+        const response = await registerUser(
+          formData.name,
+          formData.email,
+          formData.password,
+          formData.cpfCnpj
+        );
+        if (response?.data) {
+          showNotification("Registro realizado com sucesso!", "success");
+          handleState("login");
+        } else {
+          throw new Error("Erro ao realizar registro.");
+        }
+      } else if (state === "recovery") {
+        showNotification(
+          `Instruções de recuperação enviadas para: ${formData.email}`,
+          "success"
+        );
+        handleState("login");
       }
-      setCurrentStep(2);
+    } catch (error: any) {
+      showNotification(
+        error?.response?.data?.message || "Erro inesperado. Tente novamente.",
+        "error"
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
-const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  e.preventDefault();
-
-  if (state === "login" && (!formData.email || !formData.password)) {
-    showNotification("Por favor, preencha todos os campos.", "warning");
-    return;
+  // Não renderiza o modal se o usuário já estiver logado
+  if (isAuthenticated) {
+    return null;
   }
-
-  if (state === "register" && currentStep === 2 && (!formData.password || !formData.cpfCnpj)) {
-    showNotification("Por favor, preencha todos os campos.", "warning");
-    return;
-  }
-
-  if (state === "recovery" && !formData.email) {
-    showNotification("Por favor, preencha o e-mail.", "warning");
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    let response;
-
-    if (state === "login") {
-      // Faz a chamada para login
-      response = await loginUser(formData.email, formData.password);
-      console.log("Login response:", response); // Log detalhado da resposta
-
-      if (response?.data?.token) {
-        const { token, user } = response.data;
-
-        // Salva o token e autentica o usuário
-        localStorage.setItem("token", token);
-        login(user);
-
-        showNotification("Login realizado com sucesso!", "success");
-        onClose();
-        return;
-      } else {
-        throw new Error("Resposta inesperada do servidor.");
-      }
-    } else if (state === "register" && currentStep === 2) {
-      // Faz a chamada para registro
-      response = await registerUser(
-        formData.name,
-        formData.email,
-        formData.password,
-        formData.cpfCnpj
-      );
-      console.log("Register response:", response); // Log detalhado da resposta
-
-      if (response?.data) {
-        showNotification("Registro realizado com sucesso!", "success");
-        handleState("login");
-        return;
-      } else {
-        throw new Error("Erro ao realizar registro.");
-      }
-    } else if (state === "recovery") {
-      console.log("Recuperação de senha iniciada para:", formData.email);
-      showNotification(
-        `Instruções de recuperação enviadas para: ${formData.email}`,
-        "success"
-      );
-      handleState("login");
-      return;
-    }
-  } catch (error: any) {
-    console.error("Erro capturado:", error); // Log detalhado do erro
-
-    const errorMessage =
-      error?.response?.data?.message || "Erro inesperado. Tente novamente.";
-    showNotification(`Erro: ${errorMessage}`, "error");
-  } finally {
-    setLoading(false);
-  }
-};
-
 
   return (
     <motion.div
@@ -137,7 +129,6 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         animate={{ scale: 1 }}
         exit={{ scale: 0.9 }}
       >
-        {/* Botão para fechar */}
         <button
           onClick={onClose}
           className="absolute top-3 right-3 text-gray-400 hover:text-white text-2xl focus:outline-none"
@@ -156,19 +147,6 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
               : "Faça login"}
           </h2>
         </div>
-
-        {state === "register" && (
-          <div className="w-full flex items-center justify-between mb-4">
-            {[...Array(totalSteps)].map((_, index) => (
-              <div
-                key={index}
-                className={`h-2 flex-1 rounded-full ${
-                  currentStep > index ? "bg-blue-500" : "bg-gray-600"
-                } mx-1 transition-all duration-300`}
-              />
-            ))}
-          </div>
-        )}
 
         {loading ? (
           <Lottie animationData={loadingAnimation} loop className="w-40 h-40 mx-auto" />
@@ -197,7 +175,6 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                 </button>
               </>
             )}
-
             {state === "register" && currentStep === 1 && (
               <>
                 <input
@@ -232,7 +209,6 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                 </button>
               </>
             )}
-
             {state === "register" && currentStep === 2 && (
               <>
                 <input
@@ -263,7 +239,6 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                 </button>
               </>
             )}
-
             {state === "recovery" && (
               <>
                 <input
@@ -288,27 +263,6 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
             )}
           </form>
         )}
-
-        <div className="mt-3 flex flex-col gap-1 text-sm text-gray-300">
-          {state === "login" && (
-            <>
-              <button
-                type="button"
-                className="hover:underline"
-                onClick={() => handleState("register")}
-              >
-                Não tem uma conta? Registre-se
-              </button>
-              <button
-                type="button"
-                className="hover:underline"
-                onClick={() => handleState("recovery")}
-              >
-                Esqueceu a senha? Recuperar
-              </button>
-            </>
-          )}
-        </div>
       </motion.div>
     </motion.div>
   );

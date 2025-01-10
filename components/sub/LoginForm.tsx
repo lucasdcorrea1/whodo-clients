@@ -10,7 +10,7 @@ import { useNotification } from "@/contexts/NotificationContext";
 import { useAuth } from "@/contexts/AuthProvider";
 import { FaUserCircle } from "react-icons/fa";
 import styles from "./LoginForm.module.css";
-import { loginUser, registerUser } from "@/services/authService";
+import { loginUser, registerUser } from "@/services/AdminService";
 
 const LoginForm = () => {
   const router = useRouter();

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { getUserSubscriptions } from "@/services/authService";
+import { getUserSubscriptions } from "@/services/AdminService";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { slideInFromTop } from "@/utils/motion";
