@@ -2,7 +2,7 @@ import axios from "axios";
 
 // Auth Services
 export const loginUser = async (email: string, password: string) => {
-  const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}auth/login`, {
+  const response = await axios.post(`https://apihml.codecrafterrs.com.br/api/v1/auth/login`, {
     email,
     password,
   });

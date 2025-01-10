@@ -20,7 +20,7 @@ const LoginFormModal = ({
   onLoginSuccess: () => void;
 }) => {
   const { showNotification } = useNotification();
-  const { login, isAuthenticated } = useAuth(); // Verifica o estado de autenticação
+  const { login, isAuthenticated } = useAuth();
   const [state, setState] = useState<"login" | "register" | "recovery">("login");
   const [loading, setLoading] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
@@ -34,7 +34,7 @@ const LoginFormModal = ({
 
   useEffect(() => {
     if (isAuthenticated) {
-      onClose(); // Fecha o modal se o usuário já estiver logado
+      onClose();
     }
   }, [isAuthenticated, onClose]);
 
@@ -50,11 +50,19 @@ const LoginFormModal = ({
   };
 
   const handleNextStep = () => {
-    if (currentStep === 1 && (!formData.name || !formData.email)) {
-      showNotification("Por favor, preencha todos os campos obrigatórios.", "warning");
-      return;
+    if (currentStep === 1) {
+      if (!formData.name || !formData.email) {
+        showNotification("Por favor, preencha todos os campos obrigatórios.", "warning");
+        return;
+      }
+      setCurrentStep(2);
     }
-    setCurrentStep(2);
+  };
+
+  const handlePreviousStep = () => {
+    if (currentStep > 1) {
+      setCurrentStep((prev) => prev - 1);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -79,7 +87,7 @@ const LoginFormModal = ({
           localStorage.setItem("token", token);
           login(user);
           showNotification("Login realizado com sucesso!", "success");
-          onLoginSuccess(); // Chama o callback de sucesso no login
+          onLoginSuccess();
         } else {
           throw new Error("Resposta inesperada do servidor.");
         }
@@ -113,7 +121,6 @@ const LoginFormModal = ({
     }
   };
 
-  // Não renderiza o modal se o usuário já estiver logado
   if (isAuthenticated) {
     return null;
   }
@@ -149,6 +156,19 @@ const LoginFormModal = ({
               : "Faça login"}
           </h2>
         </div>
+
+        {state === "register" && (
+          <div className="w-full flex items-center justify-between mb-4">
+            {[...Array(totalSteps)].map((_, index) => (
+              <div
+                key={index}
+                className={`h-2 flex-1 rounded-full ${
+                  currentStep > index ? "bg-blue-500" : "bg-gray-600"
+                } mx-1 transition-all duration-300`}
+              />
+            ))}
+          </div>
+        )}
 
         {loading ? (
           <Lottie animationData={loadingAnimation} loop className="w-40 h-40 mx-auto" />
@@ -235,7 +255,7 @@ const LoginFormModal = ({
                 <button
                   type="button"
                   className={styles.groupButton}
-                  onClick={() => setCurrentStep(1)}
+                  onClick={handlePreviousStep}
                 >
                   Voltar
                 </button>
@@ -254,17 +274,49 @@ const LoginFormModal = ({
                 <button type="submit" className={styles.buttonPrimary}>
                   Enviar instruções
                 </button>
-                <button
-                  type="button"
-                  className={styles.groupButton}
-                  onClick={() => handleState("login")}
-                >
-                  Voltar
-                </button>
               </>
             )}
           </form>
         )}
+
+        <div className="mt-3 flex flex-col gap-1 text-xs text-gray-300">
+          {state === "login" && (
+            <>
+              <button
+                type="button"
+                className={styles.groupButton}
+                onClick={() => handleState("register")}
+              >
+                Não tem uma conta? Registre-se
+              </button>
+              <button
+                type="button"
+                className={styles.groupButton}
+                onClick={() => handleState("recovery")}
+              >
+                Esqueceu a senha? Recuperar
+              </button>
+            </>
+          )}
+          {state === "register" && (
+            <button
+              type="button"
+              className={styles.groupButton}
+              onClick={() => handleState("login")}
+            >
+              Já tem uma conta? Faça login
+            </button>
+          )}
+          {state === "recovery" && (
+            <button
+              type="button"
+              className={styles.groupButton}
+              onClick={() => handleState("login")}
+            >
+              Voltar ao login
+            </button>
+          )}
+        </div>
       </motion.div>
     </motion.div>
   );
