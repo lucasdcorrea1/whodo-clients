@@ -17,7 +17,7 @@ const Hero = () => {
       if (element) {
         // Verifica o tamanho da tela
         const isMobile = window.innerWidth <= 768;
-        const offset = isMobile ? 100 : -80; // Ajuste para mobile e desktop
+        const offset = isMobile ? 80 : -80; // Ajuste para mobile e desktop
 
         const elementPosition =
           element.getBoundingClientRect().top + window.scrollY;
