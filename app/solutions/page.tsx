@@ -15,10 +15,10 @@ const plans = [
       "Ideal para iniciantes no mercado de e-commerce, oferecendo recursos básicos para começar.",
     details: ["Inclui até 1000 produtos", "Templates básicos", "Suporte técnico padrão"],
     images: ["/product05.png"],
-    gradient: "from-blue-500 via-blue-600 to-blue-700",
-    buttonGradient: "bg-blue-600/80 backdrop-blur-md",
-    border: "border-blue-400 shadow-blue-600/50",
-  },
+    gradient: "from-cyan-400 via-blue-500 to-indigo-600",
+    buttonGradient: "bg-gradient-to-r from-cyan-500 to-indigo-500 hover:opacity-90",
+    border: "border-cyan-300 shadow-cyan-500/50",
+  },  
   {
     id: "advanced",
     name: "Advanced",
@@ -48,8 +48,8 @@ const plans = [
 ];
 
 const SolutionsPage = () => {
-  const searchParams = useSearchParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [selectedPlan, setSelectedPlan] = useState(null);
 
   useEffect(() => {
@@ -73,11 +73,7 @@ const SolutionsPage = () => {
 
   return (
     <section
-      className="relative flex flex-col items-center justify-center px-4 sm:px-8 py-24 min-h-screen"
-      style={{
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
+      className="relative flex flex-col items-center justify-center px-4 sm:px-8 py-24 min-h-screen bg-gradient-to-b"
     >
       {!selectedPlan ? (
         <motion.div
@@ -89,7 +85,7 @@ const SolutionsPage = () => {
           {plans.map((plan) => (
             <motion.div
               key={plan.id}
-              className={`relative p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out bg-gradient-to-br ${plan.gradient} ${plan.border}`}
+              className={`relative p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out bg-gradient-to-br ${plan.gradient} ${plan.border}`}
               whileHover={{ scale: 1.05 }}
               onClick={() => handleSelectPlan(plan.id)}
             >
@@ -101,7 +97,7 @@ const SolutionsPage = () => {
               <img
                 src={plan.images[0]}
                 alt={plan.name}
-                className="w-full h-32 object-contain mb-4"
+                className="w-full h-40 object-contain mb-4 rounded-md"
               />
               <h3 className="text-2xl font-bold text-white">{plan.name}</h3>
               <p className="text-gray-200 text-sm mt-2">{plan.description}</p>
