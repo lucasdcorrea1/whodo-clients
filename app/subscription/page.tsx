@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { useAuth } from "@/contexts/AuthProvider"; // Supondo que você tenha um contexto de autenticação
 
 interface SubscriptionData {
   id: string;
@@ -55,16 +56,30 @@ const SubscriptionPage = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const id = searchParams.get("id");
+  const { isAuthenticated } = useAuth(); // Verifica se o usuário está autenticado
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      router.push("/login"); // Redireciona para login se não autenticado
+      return;
+    }
+
     if (id) {
       const fetchData = async () => {
         const subscriptionData = await fetchSubscriptionById(id);
+        if (!subscriptionData) {
+          router.push("/subscriptions"); // Redireciona para a lista se não encontrar a assinatura
+          return;
+        }
         setSubscription(subscriptionData);
       };
       fetchData();
     }
-  }, [id]);
+  }, [id, isAuthenticated, router]);
+
+  if (!isAuthenticated) {
+    return <div className="text-center mt-20 text-white">Verificando autenticação...</div>;
+  }
 
   if (!id) {
     return <div className="text-center mt-20 text-white">Erro: Nenhum ID fornecido.</div>;

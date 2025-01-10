@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import Subscriptions from "@/components/main/Subscriptions";
 
 interface SubscriptionData {
   id: string;
@@ -68,19 +69,8 @@ const SubscriptionPage = () => {
 
   if (!id) {
     return (
-      <div className="p-6 lg:px-36 min-h-screen bg-gradient-to-b from-[#0d0d25] to-[#1a1a2c] text-white">
-        <div className="max-w-5xl mx-auto">
-          <h1 className="text-2xl font-bold text-center mt-10">
-            Nenhuma assinatura selecionada.
-          </h1>
-          <button
-            onClick={() => router.push("/subscriptions")}
-            className="mt-6 bg-gray-600 hover:bg-gray-700 text-white py-2 px-6 rounded-md shadow-md transition duration-150 ease-in-out"
-          >
-            Voltar para o Painel
-          </button>
-        </div>
-      </div>
+      <Subscriptions />
+
     );
   }
 

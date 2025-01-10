@@ -41,14 +41,19 @@ const ConsultingPage = () => {
   };
 
   return (
-    <section className="relative z-20 flex flex-col items-center justify-center gap-6 pt-12 pb-16 px-6 lg:px-12 text-white min-h-screen">
+    <section className="relative z-20 flex flex-col items-center justify-center gap-6 pt-12 pb-16 px-4 sm:px-6 lg:px-12 text-white min-h-screen">
       {/* Título Principal */}
-      <div className="text-center mt-4"> {/* Ajustando a margem superior */}
-
+      <div className="text-center mt-4">
+        <h1 className="text-3xl sm:text-4xl font-bold mb-4">
+          Nossos Serviços de Consultoria
+        </h1>
+        <p className="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto">
+          Oferecemos soluções sob medida para atender às necessidades do seu negócio.
+        </p>
       </div>
 
       {/* Barra de Steps (progressiva) */}
-      <div className="flex justify-center items-center mb-4 w-full max-w-xs sm:max-w-md">
+      <div className="flex justify-center items-center mb-6 w-full max-w-xs sm:max-w-md">
         <div className="flex items-center space-x-2 w-full">
           <div
             className={`h-1 flex-1 rounded-full ${step >= 1 ? "bg-purple-600" : "bg-gray-600"} mx-1 transition-all duration-300`}
@@ -68,20 +73,20 @@ const ConsultingPage = () => {
           {services.map((service, index) => (
             <div
               key={index}
-              className="relative z-20 flex flex-col items-center text-center bg-purple-100/70 backdrop-blur-lg p-4 rounded-xl shadow-lg border border-purple-200 hover:scale-102 hover:shadow-xl transition-all duration-200 ease-in-out"
+              className="flex flex-col items-center text-center bg-purple-100/80 backdrop-blur-lg p-4 rounded-xl shadow-lg border border-purple-200 hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               {/* Ícone */}
               <div className="p-3 rounded-full bg-gradient-to-tr from-purple-200 to-purple-300 shadow-md mb-4">
                 {service.icon}
               </div>
               {/* Título */}
-              <h3 className="text-base sm:text-lg font-semibold text-purple-900 mb-4">{service.title}</h3>
+              <h3 className="text-base sm:text-lg font-semibold text-purple-900 mb-2">{service.title}</h3>
               {/* Descrição */}
               <p className="text-sm sm:text-base text-purple-700 mb-4">{service.description}</p>
               {/* Botão */}
               <button
                 onClick={() => handleStepChange(2)} // Avança para o formulário
-                className="px-6 py-2 bg-gradient-to-r from-purple-600 via-purple-600 to-purple-700 text-white rounded-full font-medium hover:opacity-90 transition"
+                className="px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-full font-medium hover:opacity-90 transition"
               >
                 Fale Conosco
               </button>
@@ -92,11 +97,8 @@ const ConsultingPage = () => {
 
       {/* Formulário de Contato */}
       {step === 2 && (
-        <div
-          id="contact"
-          className="relative z-20 w-full max-w-lg bg-gray-800 p-6 rounded-lg shadow-lg mt-4"
-        >
-          <h2 className="text-2xl font-bold text-white text-center mb-4">Entre em Contato</h2>
+        <div className="w-full max-w-lg bg-gray-800 p-6 rounded-lg shadow-lg">
+          <h2 className="text-2xl font-bold text-center mb-4">Entre em Contato</h2>
           <form className="flex flex-col gap-4">
             <input
               type="text"
@@ -135,9 +137,17 @@ const ConsultingPage = () => {
 
       {/* Etapa 3 de Confirmação */}
       {step === 3 && (
-        <div className="relative z-20 w-full max-w-lg bg-gray-800 p-6 rounded-lg shadow-lg mt-4">
-          <h2 className="text-2xl font-bold text-white text-center mb-4">Mensagem Enviada</h2>
-          <p className="text-lg text-gray-300">Sua mensagem foi enviada com sucesso. Em breve, entraremos em contato.</p>
+        <div className="w-full max-w-lg bg-gray-800 p-6 rounded-lg shadow-lg text-center">
+          <h2 className="text-2xl font-bold mb-4">Mensagem Enviada</h2>
+          <p className="text-lg text-gray-300">
+            Sua mensagem foi enviada com sucesso. Em breve, entraremos em contato.
+          </p>
+          <button
+            className="mt-6 px-6 py-2 bg-purple-700 text-white rounded-full hover:bg-purple-600 transition"
+            onClick={() => handleStepChange(1)}
+          >
+            Voltar para Início
+          </button>
         </div>
       )}
     </section>

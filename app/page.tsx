@@ -5,7 +5,6 @@ import Encryption from "../components/main/Encryption";
 import Hero from "../components/main/Hero";
 import Projects from "../components/main/Projects";
 import Products from "../components/main/Products";
-import Subscriptions from "../components/main/Subscriptions";
 
 // Tipagem para o evento `beforeinstallprompt`
 interface BeforeInstallPromptEvent extends Event {
@@ -53,7 +52,6 @@ export default function Home() {
     <main id="home" className="h-full w-full">
       <div className="flex flex-col">
         <Hero />
-        <Subscriptions />
         <Products />
         {/* <Projects /> */}
         <Encryption />

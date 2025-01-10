@@ -15,7 +15,10 @@ const Hero = () => {
     if (path.startsWith("#")) {
       const element = document.querySelector(path);
       if (element) {
-        const offset = -80; // Ajuste para âncoras na mesma página
+        // Verifica o tamanho da tela
+        const isMobile = window.innerWidth <= 768;
+        const offset = isMobile ? 100 : -80; // Ajuste para mobile e desktop
+
         const elementPosition =
           element.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = elementPosition + offset;

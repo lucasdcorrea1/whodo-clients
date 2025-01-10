@@ -46,6 +46,23 @@ const HeroContent = () => {
     return () => clearInterval(newsTimer);
   }, []);
 
+  const handleScrollToProducts = () => {
+    if (typeof window !== "undefined") {
+      const element = document.querySelector("#products");
+      if (element) {
+        const isMobile = window.innerWidth <= 768; // Verifica se está no mobile
+        const offset = isMobile ? -100 : -50; // Ajusta a posição no scroll
+        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+        const offsetPosition = elementPosition + offset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth",
+        });
+      }
+    }
+  };
+
   return (
     <div
       className="relative flex flex-col lg:flex-row items-center lg:items-start justify-center lg:justify-between w-full px-4 sm:px-6 lg:px-16 gap-6 min-h-screen"
@@ -94,11 +111,7 @@ const HeroContent = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                document.querySelector("#products")?.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
+            onClick={handleScrollToProducts}
             className="py-2 px-4 sm:px-5 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-center rounded-lg hover:opacity-90 transition duration-300 text-xs sm:text-sm break-words"
           >
             Comece e venda mais!

@@ -1,116 +1,155 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import Lottie from "react-lottie";
-import animation1 from "@/animations/Animation04.json"; // Animação inicial
-import animation2 from "@/animations/Animation05.json"; // Animação do foguete subindo
+import Lottie from "lottie-react";
+import { useNotification } from "@/contexts/NotificationContext";
+import { createSubscription } from "@/services/subscriptionService";
 
-type PlanDetailsProps = {
-  plan: {
-    id: string;
-    name: string;
-    oldPrice: number;
-    newPrice: number;
-    description: string;
-    advancedDescription: string;
-    details: string[];
-    images: string[];
-    discount: number;
-    gradient: string;
-    buttonGradient: string;
+import { useAuth } from "@/contexts/AuthProvider";
+import LoginFormModal from "@/components/sub/LoginFormModal";
+import loaderAnimation from "@/animations/loading.json";
+import animation1 from "@/animations/Animation04.json";
+import animation2 from "@/animations/Animation05.json";
+
+const PlanDetails = ({ plan, onBack }) => {
+  const { isAuthenticated } = useAuth();
+  const { showNotification } = useNotification();
+  const [isFormVisible, setIsFormVisible] = useState(false);
+  const [isLoginModalVisible, setIsLoginModalVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ cnpj: "" });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
-  onBack: () => void;
-  onSubscribe: (id: string) => void;
-};
 
-const PlanDetails: React.FC<PlanDetailsProps> = ({ plan, onBack, onSubscribe }) => {
-  const [isRocketLaunching, setIsRocketLaunching] = useState(false);
+  const isValidCNPJ = (cnpj) => {
+    return /^[0-9]{14}$/.test(cnpj);
+  };
 
   const handleSubscribeClick = () => {
-    setIsRocketLaunching(true);
-
-    setTimeout(() => {
-      setIsRocketLaunching(false);
-      onSubscribe(plan.id);
-    }, 3000); // Simula a animação do foguete subindo
+    if (!isAuthenticated) {
+      setIsLoginModalVisible(true);
+      return;
+    }
+    setIsFormVisible(true);
   };
 
-  const defaultOptions = {
-    loop: true,
-    autoplay: true,
-    animationData: isRocketLaunching ? animation2 : animation1,
-    rendererSettings: {
-      preserveAspectRatio: "xMidYMid slice",
-    },
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+  
+    if (!formData.cnpj || !isValidCNPJ(formData.cnpj)) {
+      showNotification("Por favor, preencha um CNPJ válido.", "warning");
+      return;
+    }
+  
+    setLoading(true);
+  
+    try {
+      const response = await createSubscription(localStorage.getItem("token"), {
+        value: plan.newPrice,
+        cnpj: formData.cnpj,
+      });
+  
+      showNotification(response.message || "Assinatura criada com sucesso!", "success");
+      setIsFormVisible(false);
+    } catch (error) {
+      showNotification(
+        error.response?.data?.message || "Erro inesperado. Tente novamente.",
+        "error"
+      );
+    } finally {
+      setLoading(false);
+    }
   };
+  
 
   return (
-    <motion.div
-      className="relative flex flex-col items-center py-12 px-4 sm:px-8 z-[20] text-gray-800 w-full max-w-4xl"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-    >
-      <div className="w-full bg-gradient-to-b from-gray-100 via-gray-200 to-gray-300 rounded-lg shadow-xl p-6 sm:p-8">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-4">
-          {plan.name}
-        </h1>
-        <p className="text-sm sm:text-lg text-gray-600 mb-6">{plan.description}</p>
-        <p className="text-xs sm:text-md text-gray-500 mb-6">
-          {plan.advancedDescription}
-        </p>
-
-        {/* Detalhes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-          {plan.details.map((detail, index) => (
-            <div
-              key={index}
-              className="p-4 bg-white rounded-lg shadow-md flex flex-col items-center"
-            >
-              <h3 className="text-lg font-bold text-gray-800">{detail}</h3>
+    <div className="relative p-6 max-w-lg mx-auto bg-white shadow-xl rounded-lg border border-gray-200">
+      {!isFormVisible ? (
+        <>
+          <h2 className="text-3xl font-semibold mb-4 text-center text-gray-800">{plan.name}</h2>
+          <p className="text-center text-gray-600 mb-6">{plan.description}</p>
+          <ul className="mb-6 space-y-2">
+            {plan.details.map((detail, index) => (
+              <li key={index} className="text-gray-700 flex items-center">
+                <span className="w-2 h-2 bg-gray-800 rounded-full mr-2"></span>
+                {detail}
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col items-center">
+            <div className="flex justify-center mb-6">
+              <Lottie animationData={animation1} className="w-48 h-48" />
             </div>
-          ))}
-        </div>
-
-        {/* Animação */}
-        <div className="relative bg-transparent rounded-lg p-4 shadow-lg mb-6">
-          <Lottie options={defaultOptions} height={200} width={200} />
-        </div>
-
-        {/* Botões */}
-        {!isRocketLaunching && (
-          <div
-            className={`bg-gradient-to-r ${plan.gradient} p-4 rounded-lg shadow-md mb-6`}
+            <button
+              className="w-full px-6 py-3 text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-all duration-200 mb-4"
+              onClick={handleSubscribeClick}
+              aria-label="Assinar plano"
+            >
+              Assinar Agora
+            </button>
+            <button
+              className="w-full px-6 py-3 text-blue-600 border border-blue-600 rounded-md hover:bg-blue-600 hover:text-white transition-all duration-200"
+              onClick={onBack}
+              aria-label="Voltar para a página anterior"
+            >
+              Voltar
+            </button>
+          </div>
+        </>
+      ) : (
+        <motion.div
+          initial={{ scale: 0.95, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.95, opacity: 0 }}
+        >
+          <Lottie animationData={animation2} className="w-48 h-48 mx-auto mb-6" />
+          <motion.form
+            onSubmit={handleFormSubmit}
+            className="flex flex-col gap-4 bg-gray-50 p-6 rounded-lg border border-gray-300"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
           >
-            <div className="flex flex-col sm:flex-row items-center sm:justify-between">
-              <div className="text-center sm:text-left mb-4 sm:mb-0">
-                <span className="block text-gray-500 line-through">
-                  R$ {plan.oldPrice.toFixed(2)}
-                </span>
-                <span className="text-2xl sm:text-3xl font-bold text-white">
-                  R$ {plan.newPrice.toFixed(2)}
-                </span>
-                <p className="text-sm text-gray-300 mt-1">{plan.discount}% OFF</p>
-              </div>
+            <h2 className="text-xl font-medium mb-4 text-center text-gray-800">Preencha os dados da empresa</h2>
+            <input
+              name="cnpj"
+              type="text"
+              placeholder="CNPJ"
+              value={formData.cnpj}
+              onChange={handleInputChange}
+              className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+              aria-label="Digite o CNPJ"
+            />
+            <div className="flex items-center justify-between">
               <button
-                className={`px-6 py-3 bg-gradient-to-r ${plan.buttonGradient} text-white rounded-full font-semibold shadow-lg transition`}
-                onClick={handleSubscribeClick}
+                type="submit"
+                className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 font-medium transition-all duration-200"
+                disabled={loading}
+                aria-label="Finalizar assinatura"
               >
-                Assinar Agora
+                {loading ? (
+                  <div className="flex items-center justify-center">
+                    <Lottie animationData={loaderAnimation} className="w-6 h-6" />
+                  </div>
+                ) : (
+                  "Finalizar Assinatura"
+                )}
+              </button>
+              <button
+                type="button"
+                className="px-6 py-2 text-blue-600 border border-blue-600 rounded-md hover:bg-blue-600 hover:text-white font-medium transition-all duration-200"
+                onClick={() => setIsFormVisible(false)}
+                aria-label="Voltar para o plano"
+              >
+                Voltar
               </button>
             </div>
-          </div>
-        )}
-
-        {!isRocketLaunching && (
-          <button
-            className="mt-4 px-6 py-3 bg-gray-500 hover:bg-gray-600 text-white rounded-full font-semibold shadow-md transition"
-            onClick={onBack}
-          >
-            Voltar
-          </button>
-        )}
-      </div>
-    </motion.div>
+          </motion.form>
+        </motion.div>
+      )}
+      {isLoginModalVisible && <LoginFormModal onClose={() => setIsLoginModalVisible(false)} />}
+    </div>
   );
 };
 

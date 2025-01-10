@@ -214,6 +214,8 @@ video.background-video {
   overflow: hidden;
 }
 
+
+
 /* Ajuste para o layout responsivo */
 @media (min-width: 640px) {
   .hero-container .hero-text {

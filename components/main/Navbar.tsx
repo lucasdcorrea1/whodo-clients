@@ -66,31 +66,6 @@ const Navbar = () => {
     },
   };
 
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      const handleClickOutside = (event: MouseEvent) => {
-        const target = event.target as HTMLElement;
-        const menuElement = document.querySelector(".menu-content");
-        const buttonElement = document.querySelector(".menu-button");
-
-        if (
-          menuOpen &&
-          menuElement &&
-          buttonElement &&
-          !menuElement.contains(target) &&
-          !buttonElement.contains(target)
-        ) {
-          setMenuOpen(false);
-        }
-      };
-
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => {
-        document.removeEventListener("mousedown", handleClickOutside);
-      };
-    }
-  }, [menuOpen]);
-
   return (
     <>
       {isLoading && (
@@ -99,6 +74,7 @@ const Navbar = () => {
         </div>
       )}
       <nav className="fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 backdrop-blur-lg shadow-lg z-50">
+        {/* Logo */}
         <div
           onClick={() => router.push("/")}
           className="flex items-center cursor-pointer"
@@ -115,6 +91,7 @@ const Navbar = () => {
           )}
         </div>
 
+        {/* Botão Mobile */}
         <button
           className="menu-button text-white text-2xl md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -123,41 +100,43 @@ const Navbar = () => {
           {menuOpen ? <AiOutlineClose /> : <AiOutlineMenu />}
         </button>
 
+        {/* Menu */}
         <div
           className={`menu-content ${
             menuOpen ? "flex" : "hidden"
-          } md:flex flex-col md:flex-row items-center gap-6 md:static left-0 w-full md:w-auto bg-[#1a1a2c] md:bg-transparent p-4 md:p-0`}
+          } md:flex flex-col md:flex-row items-center gap-6 fixed md:static top-16 left-0 w-full md:w-auto h-[calc(100vh-64px)] md:h-auto bg-[#1a1a2c] md:bg-transparent p-6 md:p-0 overflow-y-auto md:overflow-visible z-40`}
         >
           <button
             onClick={() => handleNavigation("#home")}
-            className="text-gray-300 hover:text-purple-500 transition"
+            className="text-gray-300 hover:text-purple-500 transition text-lg mb-4 md:mb-0"
           >
             Home
           </button>
           <button
             onClick={() => handleNavigation("#news")}
-            className="text-gray-300 hover:text-purple-500 transition"
+            className="text-gray-300 hover:text-purple-500 transition text-lg mb-4 md:mb-0"
           >
             News
           </button>
           <button
             onClick={() => handlePageNavigation("/solutions")}
-            className="text-gray-300 hover:text-purple-500 transition"
+            className="text-gray-300 hover:text-purple-500 transition text-lg mb-4 md:mb-0"
           >
             Planos
           </button>
           <button
             onClick={() => handlePageNavigation("/consultoria")}
-            className="text-gray-300 hover:text-purple-500 transition"
+            className="text-gray-300 hover:text-purple-500 transition text-lg mb-4 md:mb-0"
           >
             Consultoria
           </button>
 
-          <div className="mt-4 md:mt-0 flex flex-col md:flex-row items-center gap-6">
+          {/* Botão de Login/Logout */}
+          <div className="mt-4 md:mt-0 flex justify-center">
             {user ? (
               <button
                 onClick={handleLogout}
-                className="text-white bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-3 transition-all hover:bg-gradient-to-r hover:from-red-600 hover:to-yellow-500 hover:scale-105"
+                className="text-white bg-gradient-to-r from-purple-600 to-blue-600 rounded-full py-2 px-4 transition-all hover:bg-gradient-to-r hover:from-red-600 hover:to-yellow-500 hover:scale-105"
               >
                 <FaSignOutAlt className="text-xl" />
               </button>
@@ -167,7 +146,7 @@ const Navbar = () => {
                   router.push("/login");
                   setMenuOpen(false);
                 }}
-                className="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full p-3 transition-all hover:bg-gradient-to-r hover:from-green-500 hover:to-teal-400 hover:scale-105"
+                className="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full py-2 px-4 transition-all hover:bg-gradient-to-r hover:from-green-500 hover:to-teal-400 hover:scale-105"
               >
                 <FaSignInAlt className="text-xl" />
               </button>

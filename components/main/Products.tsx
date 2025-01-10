@@ -64,10 +64,6 @@ const PricingPlans = () => {
         color: "var(--text-color)",
       }}
     >
-      {/* Título */}
-
-
-      {/* Planos */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl z-[20]">
         {plans.map((plan) => (
           <motion.div
@@ -79,14 +75,11 @@ const PricingPlans = () => {
             }`}
             whileHover={{ scale: 1.05 }}
           >
-            {/* Destaque */}
             {plan.isPopular && (
               <span className="absolute -top-5 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-indigo-500 text-sm font-semibold text-white rounded-full shadow-md">
                 MAIS POPULAR
               </span>
             )}
-
-            {/* Nome e Preço */}
             <h3 className="text-2xl font-semibold">{plan.name}</h3>
             <div className="flex flex-col items-center my-6">
               <span className="text-sm text-gray-400 line-through">
@@ -97,8 +90,6 @@ const PricingPlans = () => {
               </span>
               <span className="text-xs text-gray-400 mt-1">/mês</span>
             </div>
-
-            {/* Benefícios */}
             <ul className="text-left text-sm space-y-3">
               {plan.benefits.map((benefit, idx) => (
                 <li
@@ -110,8 +101,6 @@ const PricingPlans = () => {
                 </li>
               ))}
             </ul>
-
-            {/* Botão */}
             <button
               className={`mt-6 w-full py-3 rounded-lg font-semibold shadow-md transition-transform ${
                 plan.isPopular

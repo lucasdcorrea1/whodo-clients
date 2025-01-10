@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { getUserSubscriptions } from "@/services/subscriptionService";
-
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { slideInFromTop } from "@/utils/motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
@@ -25,43 +25,42 @@ interface Subscription {
 
 export default function Subscriptions() {
   const [isClient, setIsClient] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter(); // Hook para navegação
 
   useEffect(() => {
-    setIsClient(true);
-
     const checkLogin = async () => {
       const token = localStorage.getItem("token");
 
       if (!token) {
-        setIsLoggedIn(false);
-        setLoading(false);
+        router.push("/solutions"); // Redireciona se não estiver autenticado
         return;
       }
 
-      setIsLoggedIn(true);
-
       try {
         const response = await getUserSubscriptions(token);
-        setSubscriptions(response.data || []);
+        const userSubscriptions = response.data || [];
+
+        if (userSubscriptions.length === 0) {
+          router.push("/solutions"); // Redireciona se não houver assinaturas
+        } else {
+          setSubscriptions(userSubscriptions);
+        }
       } catch (error) {
         console.error("Erro ao buscar assinaturas:", error);
+        router.push("/solutions"); // Redireciona em caso de erro
       } finally {
         setLoading(false);
       }
     };
 
     checkLogin();
-  }, []);
+    setIsClient(true);
+  }, [router]);
 
   if (!isClient || loading) {
     return null; // Não renderiza nada enquanto verifica o login ou carrega
-  }
-
-  if (!isLoggedIn || subscriptions.length === 0) {
-    return null; // Não renderiza nada se não estiver logado ou não houver assinaturas
   }
 
   return (
@@ -74,9 +73,7 @@ export default function Subscriptions() {
         className="flex items-center py-2 px-3 border border-[#7042f88b] opacity-90 rounded-lg bg-black/50 mb-8"
       >
         <SparklesIcon className="text-[#b49bff] mr-2 h-5 w-5" />
-        <h1 className="text-lg font-semibold text-white">
-          Minhas Assinaturas
-        </h1>
+        <h1 className="text-lg font-semibold text-white">Minhas Assinaturas</h1>
       </motion.div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-6">
         {subscriptions.map((subscription) => (

@@ -42,7 +42,7 @@ export default function RootLayout({
                 />
               </div>
             ) : (
-              <main className="mt-16 px-4 sm:px-8">
+              <main className=" sm:px-8">
                 <Navbar/>
                 <AuthenticatedLayout>{children}</AuthenticatedLayout>
                 <Footer />
