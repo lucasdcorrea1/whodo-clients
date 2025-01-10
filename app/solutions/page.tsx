@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import PlanDetails from "@/components/main/PlanDetails";
 import { motion } from "framer-motion";
-import LoginFormModal from "@/components/modals/LoginFormModal";
+import LoginFormModal from "../../components/modals/LoginFormModal";
 import { useAuth } from "@/contexts/AuthProvider";
 
 const plans = [
