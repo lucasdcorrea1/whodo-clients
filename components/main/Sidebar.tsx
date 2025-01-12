@@ -2,7 +2,9 @@
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { FiGrid, FiPackage, FiCreditCard, FiHelpCircle, FiShoppingBag } from "react-icons/fi";
+import { FiGrid, FiShoppingBag } from "react-icons/fi";
+import { BiSolidDashboard } from "react-icons/bi";
+import { IoStorefrontSharp, IoBagAdd ,IoHelpCircleSharp, IoCardSharp   } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import Lottie from "react-lottie";
 import loadingAnimation from "@/animations/astronaut.json";
@@ -15,10 +17,10 @@ const Sidebar = () => {
   const router = useRouter();
 
   const menuItems = [
-    { label: "Home", path: "/dashboard", icon: <FiGrid /> },
-    { label: "Soluções", path: "/solutions", icon: <FiShoppingBag /> },
-    { label: "Assinatura", path: "/subscriptions", icon: <FiCreditCard /> },
-    { label: "Ajuda", path: "/support", icon: <FiHelpCircle /> },
+    { label: "Home", path: "/dashboard", icon: <BiSolidDashboard /> },
+    { label: "Soluções", path: "/solutions", icon: <IoBagAdd /> },
+    { label: "Assinatura", path: "/subscriptions", icon: <IoCardSharp /> },
+    { label: "Ajuda", path: "/support", icon: <IoHelpCircleSharp  /> },
   ];
 
   useEffect(() => {
@@ -76,7 +78,7 @@ const Sidebar = () => {
   };
 
   if (hasAdminRole) {
-    menuItems.push({ label: "Store", path: "/store", icon: <FiPackage /> });
+    menuItems.push({ label: "Store", path: "/store", icon: <IoStorefrontSharp  /> });
   }
 
   return (

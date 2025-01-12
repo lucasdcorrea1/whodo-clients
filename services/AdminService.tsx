@@ -1,8 +1,10 @@
 import axios from "axios";
 
+const API_URL =  "https://apihml.codecrafterrs.com.br";
+
 // Auth Services
 export const loginUser = async (email: string, password: string) => {
-  const response = await axios.post(`https://apihml.codecrafterrs.com.br/api/v1/auth/login`, {
+  const response = await axios.post(`${API_URL}/api/v1/auth/login`, {
     email,
     password,
   });
@@ -21,7 +23,7 @@ export const registerUser = async (
   password: string,
   cpfCnpj: string
 ) => {
-  const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/user`, {
+  const response = await axios.post(`${API_URL}/api/v1/user`, {
     name,
     email,
     password,
@@ -50,7 +52,7 @@ export const getUserSubscriptions = async () => {
     throw new Error("Usuário não autenticado.");
   }
 
-  const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/order/subscriptions`, {
+  const response = await axios.get(`${API_URL}/api/v1/order/subscriptions`, {
     headers: {
       Accept: "*/*",
       Authorization: `Bearer ${token}`,
@@ -70,7 +72,7 @@ export const createSubscription = async (value: number) => {
   };
 
   try {
-    const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/order/subscription`, payload, {
+    const response = await axios.post(`${API_URL}/api/v1/order/subscription`, payload, {
       headers: {
         Accept: "*/*",
         "Content-Type": "application/json",
@@ -79,7 +81,6 @@ export const createSubscription = async (value: number) => {
     });
     return response.data;
   } catch (error) {
-    
-    // throw error.response?.data || { message: "Erro desconhecido." };
+    throw error.response?.data || { message: "Erro desconhecido." };
   }
 };
