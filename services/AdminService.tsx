@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL =  "https://apihml.codecrafterrs.com.br";
+const API_URL =  "http://localhost:5000";
 
 // Auth Services
 export const loginUser = async (email: string, password: string) => {
@@ -15,6 +15,24 @@ export const loginUser = async (email: string, password: string) => {
   localStorage.setItem("user", JSON.stringify(user));
 
   return response.data;
+};
+
+export const blogService = {
+  // Busca todos os posts
+  async getPosts() {
+    const response = await axios.get(`${API_URL}/api/v1/blog/posts`);
+    return response.data.data;
+  },
+
+  // Incrementa likes de um post
+  async incrementLike(postId: string) {
+    await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/like`);
+  },
+
+  // Incrementa visualizações de um post
+  async incrementView(postId: string) {
+    await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/view`);
+  },
 };
 
 export const registerUser = async (

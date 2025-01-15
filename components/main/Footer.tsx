@@ -173,8 +173,8 @@ const Footer = () => {
           © 2024 CodeCrafterrs Inc. | Todos os direitos reservados.
         </p>
         <p className="mb-4">
-          Av. Exemplo, 123 - Centro, São Paulo - SP, 01000-000 | CNPJ:
-          12.345.678/0001-00
+        Av. Alonso Y Alonso, 1.219 - 14° Andar - Centro, Franca - SP, 14400-770 (High Business Franca) | CNPJ:
+          41.768.424/0001-88
         </p>
         <p className="mb-4">Versão do App: 2.0.0</p>
         <p className="flex justify-center items-center space-x-2">

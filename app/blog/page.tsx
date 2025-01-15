@@ -3,84 +3,66 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FiHeart } from "react-icons/fi";
+import { blogService } from "@/services/AdminService";
 
 interface Post {
-  id: string;
-  author: string;
-  avatar: string;
+  id: number;
   title: string;
   content: string;
-  image: string;
+  authorId: number;
   likes: number;
-  likedByUser: boolean;
-  timestamp: string;
+  views: number;
+  createdAt: string;
+  imageUrls: string[] | null; // Suporta múltiplas imagens ou nenhuma
 }
 
 const BlogPage = () => {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      const response: Post[] = await Promise.resolve([
-        {
-          id: "1",
-          author: "João Silva",
-          avatar: "/CodeCraf3.svg",
-          title: "5 Tendências de Tecnologia para 2025",
-          content:
-            "Explore as principais tendências tecnológicas que estão moldando o futuro, desde IA até computação quântica.",
-          image: "/LGPD.svg",
-          likes: 120,
-          likedByUser: false,
-          timestamp: "2024-12-25T10:00:00Z",
-        },
-        {
-          id: "2",
-          author: "Ana Oliveira",
-          avatar: "/CodeCraf2.svg",
-          title: "A Revolução do Desenvolvimento com Low-Code",
-          content:
-            "Descubra como plataformas low-code estão acelerando a criação de aplicações e transformando empresas.",
-          image: "/CodeCraf.svg",
-          likes: 85,
-          likedByUser: true,
-          timestamp: "2024-12-24T18:30:00Z",
-        },
-        {
-          id: "3",
-          author: "Carlos Lima",
-          avatar: "/Avatar.svg",
-          title: "Segurança Cibernética no Mundo Hiperconectado",
-          content:
-            "Entenda os desafios de segurança no mundo digital e como proteger seus dados de ameaças cibernéticas.",
-          image: "/AppMobile4.svg",
-          likes: 230,
-          likedByUser: false,
-          timestamp: "2024-12-23T14:45:00Z",
-        },
-      ]);
-
-      setPosts(response);
+  // Função para buscar posts
+  const fetchPosts = async () => {
+    try {
+      const posts = await blogService.getPosts();
+      setPosts(posts);
       setLoading(false);
-    };
+    } catch (error) {
+      console.error("Erro ao buscar posts:", error);
+      setLoading(false);
+    }
+  };
 
+  // Função para incrementar visualizações
+  const incrementView = async (postId: number) => {
+    try {
+      await blogService.incrementView(postId);
+    } catch (error) {
+      console.error("Erro ao incrementar visualizações:", error);
+    }
+  };
+
+  // Função para alternar likes
+  const toggleLike = async (postId: number) => {
+    try {
+      await blogService.incrementLike(postId);
+      setPosts((prevPosts) =>
+        prevPosts.map((post) =>
+          post.id === postId
+            ? {
+                ...post,
+                likes: post.likes + 1,
+              }
+            : post
+        )
+      );
+    } catch (error) {
+      console.error("Erro ao alternar like:", error);
+    }
+  };
+
+  useEffect(() => {
     fetchPosts();
   }, []);
-
-  const toggleLike = (postId: string) => {
-    setPosts((prevPosts) =>
-      prevPosts.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              likedByUser: !post.likedByUser,
-              likes: post.likedByUser ? post.likes - 1 : post.likes + 1,
-            }
-          : post
-      )
-    );
-  };
 
   if (loading) {
     return (
@@ -91,7 +73,7 @@ const BlogPage = () => {
   }
 
   return (
-    <div className="flex flex-col items-center min-h-screen py-20 px-4 z-20">
+    <div className="flex flex-col items-center min-h-screen py-20 px-4" style={{ zIndex: 21 }}>
       <h1 className="text-4xl font-extrabold mb-12 text-gray-200">Feed de Artigos</h1>
       <div className="w-full max-w-4xl space-y-8">
         {posts.map((post) => (
@@ -101,61 +83,54 @@ const BlogPage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
+            onClick={() => incrementView(post.id)}
           >
             {/* Header do post */}
             <div className="flex items-center p-4">
-              <img
-                src={post.avatar}
-                alt={post.author}
-                className="w-12 h-12 rounded-full mr-4 border-2 border-indigo-400"
-              />
               <div>
-                <h2 className="font-semibold text-gray-200 text-lg">
-                  {post.author}
-                </h2>
+                <h2 className="font-semibold text-gray-200 text-lg">Autor ID: {post.authorId}</h2>
                 <span className="text-sm text-gray-400">
                   {new Intl.DateTimeFormat("pt-BR", {
                     day: "2-digit",
                     month: "short",
                     year: "numeric",
-                  }).format(new Date(post.timestamp))}
+                  }).format(new Date(post.createdAt))} {/* Ajustado para createdAt */}
                 </span>
               </div>
             </div>
 
-            {/* Imagem do post */}
-            {post.image && (
-              <img
-                src={post.image}
-                alt={post.title}
-                className="w-full h-64 object-cover"
-              />
+            {/* Imagens do post */}
+            {post.imageUrls && post.imageUrls.length > 0 ? (
+              <div className="flex overflow-x-auto">
+                {post.imageUrls.map((imageUrl, index) => (
+                  <img
+                    key={index}
+                    src={imageUrl}
+                    alt={`Imagem ${index + 1}`}
+                    className="w-full h-64 object-cover"
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="w-full h-64 flex items-center justify-center bg-gray-700">
+                <span className="text-gray-400">Sem imagens disponíveis</span>
+              </div>
             )}
 
             {/* Conteúdo do post */}
             <div className="p-4">
-              <h3 className="text-xl font-bold text-gray-200 mb-2">
-                {post.title}
-              </h3>
-              <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-                {post.content}
-              </p>
+              <h3 className="text-xl font-bold text-gray-200 mb-2">{post.title}</h3>
+              <p className="text-gray-400 text-sm mb-4 leading-relaxed">{post.content}</p>
 
               {/* Likes */}
               <div className="flex items-center">
                 <button
                   className="flex items-center text-gray-400 hover:text-red-500 focus:outline-none"
                   onClick={() => toggleLike(post.id)}
-                  aria-label={post.likedByUser ? "Descurtir post" : "Curtir post"}
+                  aria-label="Curtir post"
                 >
-                  <FiHeart
-                    className={`w-6 h-6 mr-2 transition-colors duration-300 ${
-                      post.likedByUser ? "text-red-500" : "text-gray-400"
-                    }`}
-                  />
-                  <span className="text-sm">
-                    {post.likes} {post.likes === 1 ? "like" : "likes"}
-                  </span>
+                  <FiHeart className="w-6 h-6 mr-2 transition-colors duration-300" />
+                  <span className="text-sm">{post.likes} likes</span>
                 </button>
               </div>
             </div>
