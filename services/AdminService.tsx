@@ -57,6 +57,7 @@ const handleError = (error: unknown): never => {
   if (axios.isAxiosError(error)) {
     throw new Error(error.response?.data?.message || "Erro inesperado.");
   }
+  
   throw new Error("Erro inesperado.");
 };
 
@@ -87,6 +88,7 @@ export const loginUser = async (email: string, password: string): Promise<AuthRe
     return response.data;
   } catch (error) {
     handleError(error);
+    return Promise.reject(new Error("Erro inesperado."));
   }
 };
 
@@ -107,6 +109,7 @@ export const registerUser = async (
     return response.data;
   } catch (error) {
     handleError(error);
+    return Promise.reject(new Error("Erro inesperado."));
   }
 };
 
@@ -118,6 +121,7 @@ export const blogService = {
       return response.data.data;
     } catch (error) {
       handleError(error);
+      return Promise.reject(new Error("Erro inesperado."));
     }
   },
 
@@ -126,6 +130,7 @@ export const blogService = {
       await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/like`);
     } catch (error) {
       handleError(error);
+        return Promise.reject(new Error("Erro inesperado."));
     }
   },
 
@@ -134,6 +139,7 @@ export const blogService = {
       await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/view`);
     } catch (error) {
       handleError(error);
+        return Promise.reject(new Error("Erro inesperado."));
     }
   },
 };
@@ -155,6 +161,7 @@ export const getUserSubscriptions = async (): Promise<Subscription[]> => {
     return response.data.data;
   } catch (error) {
     handleError(error);
+    return Promise.reject(new Error("Erro inesperado."));
   }
 };
 
@@ -175,6 +182,7 @@ export const createSubscription = async (value: number): Promise<Subscription> =
     return response.data;
   } catch (error) {
     handleError(error);
+    return Promise.reject(new Error("Erro inesperado."));
   }
 };
 
@@ -188,6 +196,7 @@ export const companyService = {
       return response.data.data;
     } catch (error) {
       handleError(error);
+      return Promise.reject(new Error("Erro inesperado."));
     }
   },
 
@@ -207,6 +216,7 @@ export const companyService = {
       );
     } catch (error) {
       handleError(error);
+      return Promise.reject(new Error("Erro inesperado."));
     }
   },
 
@@ -226,6 +236,7 @@ export const companyService = {
       return response.data.data;
     } catch (error) {
       handleError(error);
+      return Promise.reject(new Error("Erro inesperado."));
     }
   },
 };
@@ -240,6 +251,7 @@ export const themeService = {
       return response.data.data;
     } catch (error) {
       handleError(error);
+      return Promise.reject(new Error("Erro inesperado."));
     }
   },
 };
@@ -267,6 +279,7 @@ export const productService = {
       };
     } catch (error) {
       handleError(error);
+      return Promise.reject(new Error("Erro inesperado."));
     }
   },
 };
