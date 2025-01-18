@@ -9,34 +9,39 @@ import { SparklesIcon } from "@heroicons/react/24/solid";
 import PaymentModal from "@/components/modals/PaymentModal";
 
 interface Payment {
-  paymentId: number;
+  paymentId: string;
   status: string;
   value: number;
   dueDate: string;
-  invoiceUrl?: string | null;
+  invoiceUrl?: string;
 }
 
 interface Subscription {
-  subscriptionId: number;
+  id: string;
+  value: number;
+  nextDueDate?: string;
+}
+
+interface UserSubscription {
+  subscriptionId: string;
   status: string;
   value: number;
   nextDueDate: string;
   payments: Payment[];
 }
 
-export default function Subscriptions() {
-  const [isClient, setIsClient] = useState(false);
-  const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false);
+const Subscriptions: React.FC = () => {
+  const [subscriptions, setSubscriptions] = useState<UserSubscription[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
+  const [isHistoryModalOpen, setIsHistoryModalOpen] = useState<boolean>(false);
   const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
   const [selectedSubscription, setSelectedSubscription] =
-    useState<Subscription | null>(null);
+    useState<UserSubscription | null>(null);
   const router = useRouter();
 
   useEffect(() => {
-    const checkLogin = async () => {
+    const fetchSubscriptions = async () => {
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -45,13 +50,23 @@ export default function Subscriptions() {
       }
 
       try {
-        const response = await getUserSubscriptions();
-        const userSubscriptions = response.data || [];
+        const userSubscriptions: Subscription[] = await getUserSubscriptions();
 
-        if (userSubscriptions.length === 0) {
+        // Mapear os dados do backend para o formato esperado de `UserSubscription`
+        const mappedSubscriptions: UserSubscription[] = userSubscriptions.map(
+          (sub) => ({
+            subscriptionId: sub.id,
+            status: "ACTIVE", // Substitua por lógica real se o status vier do backend
+            value: sub.value,
+            nextDueDate: sub.nextDueDate || "Indefinido",
+            payments: [], // Preencha os pagamentos conforme necessário
+          })
+        );
+
+        if (mappedSubscriptions.length === 0) {
           router.push("/solutions");
         } else {
-          setSubscriptions(userSubscriptions);
+          setSubscriptions(mappedSubscriptions);
         }
       } catch (error) {
         console.error("Erro ao buscar assinaturas:", error);
@@ -61,8 +76,7 @@ export default function Subscriptions() {
       }
     };
 
-    checkLogin();
-    setIsClient(true);
+    fetchSubscriptions();
   }, [router]);
 
   const handlePaymentClick = (payment: Payment) => {
@@ -70,7 +84,7 @@ export default function Subscriptions() {
     setIsPaymentModalOpen(true);
   };
 
-  const handleViewHistory = (subscription: Subscription) => {
+  const handleViewHistory = (subscription: UserSubscription) => {
     setSelectedSubscription(subscription);
     setIsHistoryModalOpen(true);
   };
@@ -91,72 +105,62 @@ export default function Subscriptions() {
     cvv: string;
   }) => {
     console.log("Pagamento confirmado:", paymentDetails);
-    setIsPaymentModalOpen(false); // Fechar o modal após confirmação
+    setIsPaymentModalOpen(false);
   };
 
-  if (!isClient || loading) {
-    return null;
+  if (loading) {
+    return <p>Carregando...</p>;
   }
 
   return (
-    <main
-      id="subscriptions"
-      className={`h-full w-full p-8 mt-20 z-20 relative ${
-        isPaymentModalOpen || isHistoryModalOpen ? "overflow-hidden" : ""
-      } bg-gradient-to-br  text-gray-100`}
-    >
+    <main className="subscriptions-container p-8">
       <motion.div
         variants={slideInFromTop}
-        className="flex items-center py-3 px-4 border border-[#6c63ff] rounded-lg bg-gradient-to-r from-indigo-700 via-purple-600 to-indigo-600 shadow-lg"
+        className="bg-indigo-500 p-4 rounded-lg shadow-md text-white mb-6"
       >
-        <SparklesIcon className="text-indigo-300 mr-3 h-6 w-6" />
-        <h1 className="text-lg font-semibold text-white">Minhas Assinaturas</h1>
+        <h1 className="text-lg font-semibold flex items-center">
+          <SparklesIcon className="w-6 h-6 mr-2" /> Minhas Assinaturas
+        </h1>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {subscriptions.map((subscription) => (
-          <motion.div
+          <div
             key={subscription.subscriptionId}
-            className="p-5 bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900 rounded-lg shadow-xl hover:shadow-2xl transition-shadow relative"
-            whileHover={{ scale: 1.05 }}
+            className="p-4 bg-gray-800 rounded-lg shadow-lg text-white"
           >
-            <div className="flex justify-between items-center mb-3">
-              <h2 className="text-lg font-bold">Assinatura #{subscription.subscriptionId}</h2>
-              <span
-                className={`w-4 h-4 rounded-full ${
-                  subscription.status === "ACTIVE" ? "bg-green-500" : "bg-red-500"
-                }`}
-                title={subscription.status}
-              ></span>
-            </div>
-            <p className="text-sm mb-1">
+            <h2 className="text-lg font-bold">
+              Assinatura #{subscription.subscriptionId}
+            </h2>
+            <p>
               <strong>Status:</strong>{" "}
               <span
                 className={`font-semibold ${
-                  subscription.status === "ACTIVE" ? "text-green-400" : "text-red-400"
+                  subscription.status === "ACTIVE"
+                    ? "text-green-500"
+                    : "text-red-500"
                 }`}
               >
                 {subscription.status === "ACTIVE" ? "Ativo" : "Inativo"}
               </span>
             </p>
-            <p className="text-sm mb-1">
+            <p>
               <strong>Próximo vencimento:</strong>{" "}
               {new Date(subscription.nextDueDate).toLocaleDateString("pt-BR")}
             </p>
-            <p className="text-sm">
-              <strong>Valor Total:</strong> R$ {subscription.value.toFixed(2)}
+            <p>
+              <strong>Valor:</strong> R$ {subscription.value.toFixed(2)}
             </p>
             <button
               onClick={() => handleViewHistory(subscription)}
-              className="bg-blue-500 text-white px-4 py-2 mt-4 rounded-md hover:bg-blue-600 transition text-sm w-full"
+              className="mt-4 w-full bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded-lg"
             >
-              Ver Histórico de Pagamentos
+              Ver Histórico
             </button>
-          </motion.div>
+          </div>
         ))}
       </div>
 
-      {/* Modal de Pagamento */}
       {isPaymentModalOpen && selectedPayment && (
         <PaymentModal
           isOpen={isPaymentModalOpen}
@@ -166,24 +170,24 @@ export default function Subscriptions() {
         />
       )}
 
-      {/* Modal de Histórico de Pagamentos */}
       {isHistoryModalOpen && selectedSubscription && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/70 backdrop-blur-md z-50">
-          <div className="bg-white rounded-lg shadow-xl p-6 w-full max-w-lg text-gray-800 relative">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg">
             <button
               onClick={closeHistoryModal}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+              className="absolute top-4 right-4 text-gray-500"
             >
               ✖
             </button>
-            <h2 className="text-lg font-bold mb-4">
-              Histórico de Pagamentos - Assinatura #{selectedSubscription.subscriptionId}
+            <h2 className="text-lg font-semibold mb-4">
+              Histórico de Pagamentos - Assinatura #
+              {selectedSubscription.subscriptionId}
             </h2>
-            <ul className="space-y-3">
+            <ul className="space-y-4">
               {selectedSubscription.payments.map((payment) => (
                 <li
                   key={payment.paymentId}
-                  className="p-3 border border-gray-300 rounded-md text-gray-700"
+                  className="p-3 bg-gray-100 rounded-lg shadow-sm"
                 >
                   <p>
                     <strong>Data:</strong>{" "}
@@ -197,14 +201,14 @@ export default function Subscriptions() {
                       href={payment.invoiceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-500 hover:underline text-sm"
+                      className="text-blue-500 hover:underline"
                     >
                       Ver Fatura
                     </a>
                   )}
                   <button
                     onClick={() => handlePaymentClick(payment)}
-                    className="bg-indigo-600 text-white px-4 py-2 mt-3 rounded-md hover:bg-indigo-700 transition text-sm w-full"
+                    className="mt-2 w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg"
                   >
                     Pagar Agora
                   </button>
@@ -216,4 +220,6 @@ export default function Subscriptions() {
       )}
     </main>
   );
-}
+};
+
+export default Subscriptions;

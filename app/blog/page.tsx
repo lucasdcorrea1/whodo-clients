@@ -6,14 +6,14 @@ import { FiHeart } from "react-icons/fi";
 import { blogService } from "@/services/AdminService";
 
 interface Post {
-  id: number;
+  id: string; // Ajustado para string (GUID)
   title: string;
   content: string;
-  authorId: number;
+  authorId: string;
   likes: number;
   views: number;
   createdAt: string;
-  imageUrls: string[] | null; // Suporta múltiplas imagens ou nenhuma
+  imageUrls?: string[] | null; // Suporte a undefined e null
 }
 
 const BlogPage = () => {
@@ -24,7 +24,12 @@ const BlogPage = () => {
   const fetchPosts = async () => {
     try {
       const posts = await blogService.getPosts();
-      setPosts(posts);
+      // Normaliza os dados para garantir que `imageUrls` não seja undefined
+      const normalizedPosts = posts.map((post) => ({
+        ...post,
+        imageUrls: post.imageUrls ?? null,
+      }));
+      setPosts(normalizedPosts);
       setLoading(false);
     } catch (error) {
       console.error("Erro ao buscar posts:", error);
@@ -33,7 +38,7 @@ const BlogPage = () => {
   };
 
   // Função para incrementar visualizações
-  const incrementView = async (postId: number) => {
+  const incrementView = async (postId: string) => {
     try {
       await blogService.incrementView(postId);
     } catch (error) {
@@ -42,7 +47,7 @@ const BlogPage = () => {
   };
 
   // Função para alternar likes
-  const toggleLike = async (postId: number) => {
+  const toggleLike = async (postId: string) => {
     try {
       await blogService.incrementLike(postId);
       setPosts((prevPosts) =>
@@ -94,7 +99,7 @@ const BlogPage = () => {
                     day: "2-digit",
                     month: "short",
                     year: "numeric",
-                  }).format(new Date(post.createdAt))} {/* Ajustado para createdAt */}
+                  }).format(new Date(post.createdAt))}
                 </span>
               </div>
             </div>
@@ -126,7 +131,10 @@ const BlogPage = () => {
               <div className="flex items-center">
                 <button
                   className="flex items-center text-gray-400 hover:text-red-500 focus:outline-none"
-                  onClick={() => toggleLike(post.id)}
+                  onClick={(e) => {
+                    e.stopPropagation(); // Evita que o clique no botão incremente a visualização
+                    toggleLike(post.id);
+                  }}
                   aria-label="Curtir post"
                 >
                   <FiHeart className="w-6 h-6 mr-2 transition-colors duration-300" />

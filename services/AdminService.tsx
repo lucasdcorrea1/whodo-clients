@@ -1,38 +1,93 @@
 import axios from "axios";
 
-const API_URL =  "http://localhost:5000";
+const API_URL = "http://localhost:5000";
 
-// Auth Services
-export const loginUser = async (email: string, password: string) => {
-  const response = await axios.post(`${API_URL}/api/v1/auth/login`, {
-    email,
-    password,
-  });
+// Tipos Gerais
+interface AuthResponse {
+  token: string;
+  user: User;
+}
 
-  // Salvar token e usuário no localStorage
-  const { token, user } = response.data.data;
-  localStorage.setItem("token", token);
-  localStorage.setItem("user", JSON.stringify(user));
+interface User {
+  id: string;
+  name: string;
+  email: string;
+}
 
-  return response.data;
+interface Post {
+  id: string;
+  title: string;
+  content: string;
+  authorId: string;
+  likes: number;
+  views: number;
+  createdAt: string;
+  imageUrls?: string[];
+}
+
+interface Company {
+  id: string;
+  name: string;
+  themeId: string;
+  description?: string; // Opcional
+  logoUrl?: string; // Opcional
+}
+
+interface Subscription {
+  id: string;
+  value: number;
+}
+
+interface Product {
+  id: string;
+  name: string;
+  description?: string; // Opcional
+  price: number;
+  stock: number;
+  images?: { id: string; url: string; isMain: boolean }[]; // Opcional
+}
+
+interface PaginatedResponse<T> {
+  items: T[];
+  totalPages: number;
+}
+
+// Funções Gerais
+const handleError = (error: unknown): never => {
+  if (axios.isAxiosError(error)) {
+    throw new Error(error.response?.data?.message || "Erro inesperado.");
+  }
+  throw new Error("Erro inesperado.");
 };
 
-export const blogService = {
-  // Busca todos os posts
-  async getPosts() {
-    const response = await axios.get(`${API_URL}/api/v1/blog/posts`);
-    return response.data.data;
-  },
+export const getToken = (): string | null => localStorage.getItem("token");
 
-  // Incrementa likes de um post
-  async incrementLike(postId: string) {
-    await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/like`);
-  },
+export const getUser = (): User | null => {
+  const user = localStorage.getItem("user");
+  return user ? JSON.parse(user) : null;
+};
 
-  // Incrementa visualizações de um post
-  async incrementView(postId: string) {
-    await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/view`);
-  },
+export const clearAuthData = (): void => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+};
+
+// Auth Services
+export const loginUser = async (email: string, password: string): Promise<AuthResponse> => {
+  try {
+    const response = await axios.post<AuthResponse>(`${API_URL}/api/v1/auth/login`, {
+      email,
+      password,
+    });
+
+    const { token, user } = response.data;
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(user));
+
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
 };
 
 export const registerUser = async (
@@ -40,65 +95,178 @@ export const registerUser = async (
   email: string,
   password: string,
   cpfCnpj: string
-) => {
-  const response = await axios.post(`${API_URL}/api/v1/user`, {
-    name,
-    email,
-    password,
-    CpfCnpj: cpfCnpj,
-  });
+): Promise<User> => {
+  try {
+    const response = await axios.post<User>(`${API_URL}/api/v1/user`, {
+      name,
+      email,
+      password,
+      CpfCnpj: cpfCnpj,
+    });
 
-  return response.data;
+    return response.data;
+  } catch (error) {
+    handleError(error);
+  }
 };
 
-export const getToken = () => localStorage.getItem("token");
+// Blog Services
+export const blogService = {
+  async getPosts(): Promise<Post[]> {
+    try {
+      const response = await axios.get<{ data: Post[] }>(`${API_URL}/api/v1/blog/posts`);
+      return response.data.data;
+    } catch (error) {
+      handleError(error);
+    }
+  },
 
-export const getUser = () => {
-  const user = localStorage.getItem("user");
-  return user ? JSON.parse(user) : null;
-};
+  async incrementLike(postId: string): Promise<void> {
+    try {
+      await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/like`);
+    } catch (error) {
+      handleError(error);
+    }
+  },
 
-export const clearAuthData = () => {
-  localStorage.removeItem("token");
-  localStorage.removeItem("user");
+  async incrementView(postId: string): Promise<void> {
+    try {
+      await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/view`);
+    } catch (error) {
+      handleError(error);
+    }
+  },
 };
 
 // Subscription Services
-export const getUserSubscriptions = async () => {
+export const getUserSubscriptions = async (): Promise<Subscription[]> => {
   const token = getToken();
-  if (!token) {
-    throw new Error("Usuário não autenticado.");
-  }
-
-  const response = await axios.get(`${API_URL}/api/v1/order/subscriptions`, {
-    headers: {
-      Accept: "*/*",
-      Authorization: `Bearer ${token}`,
-    },
-  });
-  return response.data;
-};
-
-export const createSubscription = async (value: number) => {
-  const token = getToken();
-  if (!token) {
-    throw new Error("Usuário não autenticado.");
-  }
-
-  const payload = {
-    value: value,
-  };
+  if (!token) throw new Error("Usuário não autenticado.");
 
   try {
-    const response = await axios.post(`${API_URL}/api/v1/order/subscription`, payload, {
-      headers: {
-        Accept: "*/*",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const response = await axios.get<{ data: Subscription[] }>(
+      `${API_URL}/api/v1/order/subscriptions`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data.data;
+  } catch (error) {
+    handleError(error);
+  }
+};
+
+export const createSubscription = async (value: number): Promise<Subscription> => {
+  const token = getToken();
+  if (!token) throw new Error("Usuário não autenticado.");
+
+  try {
+    const response = await axios.post<Subscription>(
+      `${API_URL}/api/v1/order/subscription`,
+      { value },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
     return response.data;
   } catch (error) {
-    throw error.response?.data || { message: "Erro desconhecido." };
+    handleError(error);
   }
+};
+
+// Company Services
+export const companyService = {
+  async getCompanyById(companyId: string): Promise<Company> {
+    try {
+      const response = await axios.get<{ data: Company }>(
+        `${API_URL}/api/v1/company/${companyId}`
+      );
+      return response.data.data;
+    } catch (error) {
+      handleError(error);
+    }
+  },
+
+  async updateCompanyTheme(companyId: string, themeId: string): Promise<void> {
+    const token = getToken();
+    if (!token) throw new Error("Usuário não autenticado.");
+
+    try {
+      await axios.put(
+        `${API_URL}/api/v1/company/${companyId}/theme`,
+        { themeId },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+    } catch (error) {
+      handleError(error);
+    }
+  },
+
+  async getUserCompanies(): Promise<Company[]> {
+    const token = getToken();
+    if (!token) throw new Error("Usuário não autenticado.");
+
+    try {
+      const response = await axios.get<{ data: Company[] }>(
+        `${API_URL}/api/v1/user/companies`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      return response.data.data;
+    } catch (error) {
+      handleError(error);
+    }
+  },
+};
+
+// Theme Services
+export const themeService = {
+  async getThemes(): Promise<{ id: string; name: string; description?: string }[]> {
+    try {
+      const response = await axios.get<{ data: { id: string; name: string }[] }>(
+        `${API_URL}/api/v1/theme`
+      );
+      return response.data.data;
+    } catch (error) {
+      handleError(error);
+    }
+  },
+};
+
+// Product Services
+export const productService = {
+  async getProducts(pageSize: number, pageNumber: number): Promise<PaginatedResponse<Product>> {
+    const token = getToken();
+    if (!token) throw new Error("Usuário não autenticado.");
+
+    try {
+      const response = await axios.get<{ data: Product[]; totalPages: number }>(
+        `${API_URL}/api/v1/product`,
+        {
+          params: { PageSize: pageSize, PageNumber: pageNumber },
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      return {
+        items: response.data.data,
+        totalPages: response.data.totalPages || 1,
+      };
+    } catch (error) {
+      handleError(error);
+    }
+  },
 };

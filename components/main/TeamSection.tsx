@@ -5,7 +5,7 @@ import React from "react";
 const teamMembers = [
   {
     name: "Lucas Damas Correa",
-    role: "CIO",
+    role: "CEO",
     image: "/team/lucasdcorrea.png",
   },
   {

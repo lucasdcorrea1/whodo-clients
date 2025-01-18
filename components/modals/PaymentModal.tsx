@@ -1,81 +1,67 @@
-"use client";
-
 import React from "react";
 
-type PaymentModalProps = {
-  isOpen: boolean;
-  onClose: () => void;
-  onConfirm: (paymentDetails: { cardNumber: string; expiry: string; cvv: string }) => void;
-  payment?: any;
-};
+interface Payment {
+  value?: number; // Representa o valor do pagamento
+}
 
-const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onConfirm, payment }) => {
-  const [paymentDetails, setPaymentDetails] = React.useState({
-    cardNumber: "",
-    expiry: "",
-    cvv: "",
-  });
+interface PaymentModalProps {
+  isOpen: boolean; // Define se o modal está aberto ou não
+  onClose: () => void; // Função para fechar o modal
+  onConfirm: (paymentDetails: { cardNumber: string; expiry: string; cvv: string }) => void; // Função para confirmar o pagamento
+  payment?: Payment; // Dados do pagamento (opcional)
+  loading?: boolean; // Estado de carregamento (opcional)
+}
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setPaymentDetails((prev) => ({ ...prev, [name]: value }));
+const PaymentModal: React.FC<PaymentModalProps> = ({
+  isOpen,
+  onClose,
+  onConfirm,
+  payment,
+  loading = false,
+}) => {
+  if (!isOpen) {
+    return null;
+  }
+
+  const handleSubmit = () => {
+    const mockPaymentDetails = {
+      cardNumber: "1234 5678 1234 5678",
+      expiry: "12/24",
+      cvv: "123",
+    };
+    onConfirm(mockPaymentDetails);
   };
-
-  const handleConfirm = () => {
-    onConfirm(paymentDetails);
-    onClose();
-  };
-
-  if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60]">
-      <div className="bg-white rounded-lg shadow-lg w-96 p-6">
-        <h2 className="text-lg font-bold mb-4">Pagamento</h2>
-        <div className="space-y-4">
-          <input
-            type="text"
-            name="cardNumber"
-            placeholder="Número do cartão"
-            value={paymentDetails.cardNumber}
-            onChange={handleInputChange}
-            className="w-full border rounded-md p-3"
-          />
-          <input
-            type="text"
-            name="expiry"
-            placeholder="Validade (MM/AA)"
-            value={paymentDetails.expiry}
-            onChange={handleInputChange}
-            className="w-full border rounded-md p-3"
-          />
-          <input
-            type="text"
-            name="cvv"
-            placeholder="CVV"
-            value={paymentDetails.cvv}
-            onChange={handleInputChange}
-            className="w-full border rounded-md p-3"
-          />
+    <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
+      <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+        <h2 className="text-xl font-bold mb-4">Detalhes do Pagamento</h2>
+        <div className="mb-4">
+          <p>
+            <strong>Valor:</strong> R$ {payment?.value?.toFixed(2) || "0.00"}
+          </p>
         </div>
-        <div className="flex justify-end mt-6 space-x-4">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 bg-gray-300 rounded-md hover:bg-gray-400 transition"
-          >
-            Cancelar
-          </button>
-          <button
-            onClick={handleConfirm}
-            className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
-          >
-            Confirmar
-          </button>
-        </div>
+        {loading ? (
+          <p className="text-center text-blue-500">Processando...</p>
+        ) : (
+          <div className="flex justify-end gap-4">
+            <button
+              onClick={handleSubmit}
+              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+            >
+              Confirmar Pagamento
+            </button>
+            <button
+              onClick={onClose}
+              className="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400"
+            >
+              Cancelar
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
 export default PaymentModal;
-// TO-DO: Regra Pagou gerar Role user de Admin;

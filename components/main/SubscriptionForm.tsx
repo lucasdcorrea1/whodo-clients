@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useNotification } from "@/contexts/NotificationContext";
-import { useAuth } from "@/contexts/AuthProvider";
 import { createSubscription } from "@/services/AdminService";
 
 interface SubscriptionFormProps {
@@ -12,30 +11,36 @@ interface SubscriptionFormProps {
 }
 
 const SubscriptionForm: React.FC<SubscriptionFormProps> = ({ plan, onClose }) => {
-  // const { userToken } = useAuth();
   const { showNotification } = useNotification();
   const [formData, setFormData] = useState({
     cnpj: "",
   });
   const [loading, setLoading] = useState(false);
 
-  const handleInputChange = (e: any) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleFormSubmit = async (e: any) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    try {
-      const data = await createSubscription(plan.newPrice);
 
-      showNotification(data.result || "Assinatura criada com sucesso!", "success");
-      onClose(); // Fecha o modal
-    } catch (error) {
-      // if (error instanceof Error && error.response?.data?.message) {
-        showNotification(`Erro inesperado`, "error");
-    
+    try {
+      // Chama a função para criar assinatura
+      await createSubscription(plan.newPrice);
+
+      // Exibe mensagem de sucesso
+      showNotification("Assinatura criada com sucesso!", "success");
+
+      // Fecha o modal após o sucesso
+      onClose();
+    } catch (error: any) {
+      // Exibe mensagem de erro, se houver
+      showNotification(
+        error.response?.data?.message || "Erro ao criar assinatura.",
+        "error"
+      );
     } finally {
       setLoading(false);
     }

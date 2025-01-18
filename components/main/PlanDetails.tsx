@@ -40,10 +40,12 @@ const PlanDetails = ({ plan, onBack }: { plan: any; onBack: () => void }) => {
     setLoading(true);
 
     try {
+      // Chama o serviço para criar a assinatura
       const response = await createSubscription(plan.newPrice);
 
+      // Exibe mensagem de sucesso
       showNotification(
-        response.message || "Assinatura criada com sucesso!",
+        "Assinatura criada com sucesso!",
         "success"
       );
 
@@ -53,6 +55,7 @@ const PlanDetails = ({ plan, onBack }: { plan: any; onBack: () => void }) => {
       // Redireciona para a página de assinaturas
       router.push("/subscriptions");
     } catch (error: any) {
+      // Exibe mensagem de erro, se houver
       showNotification(
         error.response?.data?.message || "Erro ao criar assinatura.",
         "error"
@@ -100,6 +103,7 @@ const PlanDetails = ({ plan, onBack }: { plan: any; onBack: () => void }) => {
         isOpen={isPaymentModalOpen}
         onClose={() => setIsPaymentModalOpen(false)}
         onConfirm={handlePaymentConfirm}
+        loading={loading} // Adiciona o estado de carregamento ao modal
       />
 
       {/* Modal de Login */}

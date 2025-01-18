@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Subscriptions from "@/components/main/Subscriptions";
+import  Subscriptions  from "@/components/main/Subscriptions"; // Ajustado para named import
 
 interface SubscriptionData {
   id: string;
@@ -68,10 +68,7 @@ const SubscriptionPage = () => {
   }, [id]);
 
   if (!id) {
-    return (
-      <Subscriptions />
-
-    );
+    return <Subscriptions />; // Substitua aqui pelo componente importado corretamente
   }
 
   if (!subscription) {
@@ -86,7 +83,6 @@ const SubscriptionPage = () => {
 
   return (
     <div className="p-6 lg:px-36 min-h-screen bg-gradient-to-b from-[#0d0d25] to-[#1a1a2c] text-white">
-      {/* Botão Voltar */}
       <div className="max-w-5xl mx-auto mb-6">
         <button
           onClick={() => router.push("/subscriptions")}
@@ -96,7 +92,6 @@ const SubscriptionPage = () => {
         </button>
       </div>
 
-      {/* Detalhes da Assinatura */}
       <div className="max-w-5xl mx-auto bg-gradient-to-br from-blue-600 to-blue-800 text-white shadow-xl rounded-xl p-8">
         <h2 className="text-2xl font-semibold mb-4">{subscription.description}</h2>
         <div className="text-lg space-y-2">
@@ -119,7 +114,6 @@ const SubscriptionPage = () => {
         </div>
       </div>
 
-      {/* Histórico de Pagamentos */}
       <div className="max-w-5xl mx-auto bg-white shadow-lg rounded-xl p-8 mt-6 text-gray-800">
         <h2 className="text-xl font-bold mb-4">Histórico de Pagamentos</h2>
         {subscription.payments && subscription.payments.length > 0 ? (
