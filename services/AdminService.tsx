@@ -1,11 +1,12 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://apihml.codecrafterrs.com.br";
 
 // Tipos Gerais
 interface AuthResponse {
   token: string;
   user: User;
+  data: any;
 }
 
 interface User {
@@ -81,7 +82,7 @@ export const loginUser = async (email: string, password: string): Promise<AuthRe
       password,
     });
 
-    const { token, user } = response.data;
+    const { token, user } = response.data.data;
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(user));
 
