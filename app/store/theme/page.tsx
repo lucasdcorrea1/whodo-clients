@@ -49,7 +49,7 @@ const ThemePage: React.FC = () => {
           id: theme.id,
           name: theme.name,
           description: theme.description || `Descrição do tema ${theme.name}`,
-          previewUrl: `/images/${theme.id}-preview.png`,
+          previewUrl: theme.previewUrl || '/images/default-theme-preview.jpg',
         }));
 
         setThemes(mappedThemes);

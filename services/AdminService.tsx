@@ -207,8 +207,7 @@ export const companyService = {
 
     try {
       await axios.put(
-        `${API_URL}/api/v1/company/${companyId}/theme`,
-        { themeId },
+        `${API_URL}/api/v1/company/${companyId}/theme/${themeId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -244,7 +243,7 @@ export const companyService = {
 
 // Theme Services
 export const themeService = {
-  async getThemes(): Promise<{ id: string; name: string; description?: string }[]> {
+  async getThemes(): Promise<{ id: string; name: string; description?: string; previewUrl?: string }[]> {
     try {
       const response = await axios.get<{ data: { id: string; name: string }[] }>(
         `${API_URL}/api/v1/theme`
