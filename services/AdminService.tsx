@@ -207,7 +207,7 @@ export const companyService = {
 
     try {
       await axios.put(
-        `${API_URL}/api/v1/company/${companyId}/theme/${themeId}`,
+        `${API_URL}/api/v1/company/${companyId}/theme/${themeId}`, {},
         {
           headers: {
             Authorization: `Bearer ${token}`,
