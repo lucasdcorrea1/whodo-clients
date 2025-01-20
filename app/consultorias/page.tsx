@@ -5,33 +5,45 @@ import { consultancyService, getUser } from "@/services/AdminService";
 import { useNotification } from "@/contexts/NotificationContext";
 import { useRouter } from "next/navigation";
 
+// Interfaces
+interface UserRole {
+  roleName: string;
+}
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  userRoles: UserRole[];
+}
+
 interface Consultancy {
   id: number;
   type: string;
   message: string;
   viewed: boolean;
   createdAt: string;
-  name: string; // Adicionado
-  email: string; // Adicionado
+  name: string; // Client name
+  email: string; // Client email
 }
 
-const ConsultancyListPage = () => {
+const ConsultancyListPage: React.FC = () => {
   const [consultancies, setConsultancies] = useState<Consultancy[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(true);
   const { showNotification } = useNotification();
   const router = useRouter();
 
   useEffect(() => {
     const fetchConsultancies = async () => {
       try {
-        const user = getUser();
+        const user = getUser() as User | null;
         if (!user) {
           showNotification("Usuário não autenticado. Faça login novamente.", "error");
           router.push("/login");
           return;
         }
 
-        const roles = user.userRoles?.map((role: { roleName: string }) => role.roleName) || [];
+        const roles = user.userRoles.map((role) => role.roleName);
         const isModerator = roles.includes("Moderator");
 
         const data = isModerator
@@ -71,13 +83,12 @@ const ConsultancyListPage = () => {
 
   const parseMessage = (message: string) => {
     const lines = message.split("\n").map((line) => line.trim());
-    const extracted = {
+    return {
       consultancyType: lines[0]?.replace("Tipo de Consultoria:", "").trim() || "Não informado",
       userMessage: lines[1]?.replace("Mensagem:", "").trim() || "Não informado",
       budget: lines[2]?.replace("Orçamento:", "").trim() || "Não informado",
       timeline: lines[3]?.replace("Prazo Esperado:", "").trim() || "Não informado",
     };
-    return extracted;
   };
 
   if (loading) {
@@ -92,7 +103,7 @@ const ConsultancyListPage = () => {
     <section className="relative z-20 flex flex-col items-center justify-center gap-6 pt-12 pb-16 px-4 sm:px-6 lg:px-12 text-white min-h-screen">
       <div className="text-center mt-4">
         <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-          {getUser()?.userRoles?.some((role: { roleName: string }) => role.roleName === "Moderator")
+          {getUser()?.userRoles?.some((role) => role.roleName === "Moderator")
             ? "Todas as Consultorias"
             : "Suas Consultorias"}
         </h1>
@@ -125,8 +136,7 @@ const ConsultancyListPage = () => {
                 </p>
               </div>
 
-              {/* Mostrar nome e email do cliente para moderador */}
-              {getUser()?.userRoles?.some((role: { roleName: string }) => role.roleName === "Moderator") && (
+              {getUser()?.userRoles?.some((role) => role.roleName === "Moderator") && (
                 <div className="text-sm text-gray-400 mb-4">
                   <p>
                     <strong>Cliente:</strong> {consultancy.name || "Não informado"}
@@ -156,8 +166,7 @@ const ConsultancyListPage = () => {
                 </p>
               </div>
 
-              {/* Botão para marcar como visualizado */}
-              {getUser()?.userRoles?.some((role: { roleName: string }) => role.roleName === "Moderator") && (
+              {getUser()?.userRoles?.some((role) => role.roleName === "Moderator") && (
                 <button
                   onClick={() => handleMarkAsViewed(consultancy.id)}
                   disabled={consultancy.viewed}
