@@ -8,7 +8,7 @@ interface PaymentModalProps {
   isOpen: boolean; // Define se o modal está aberto ou não
   onClose: () => void; // Função para fechar o modal
   onConfirm: (paymentDetails: { cardNumber: string; expiry: string; cvv: string }) => void; // Função para confirmar o pagamento
-  payment?: Payment; // Dados do pagamento (opcional)
+  payment?: any; // Dados do pagamento (opcional)
   loading?: boolean; // Estado de carregamento (opcional)
 }
 
@@ -35,10 +35,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
       <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
-        <h2 className="text-xl font-bold mb-4">Detalhes do Pagamento</h2>
+        <h2 className="text-gray-600 text-xl font-bold mb-4">Detalhes do Pagamento</h2>
         <div className="mb-4">
-          <p>
-            <strong>Valor:</strong> R$ {payment?.value?.toFixed(2) || "0.00"}
+          <p className="text-gray-600">
+            <strong>Valor:</strong> R$ {payment?.newPrice?.toFixed(2) || "0.00"}
           </p>
         </div>
         {loading ? (

@@ -11,11 +11,9 @@ import styles from "../sub/LoginForm.module.css";
 import { loginUser, registerUser } from "@/services/AdminService";
 
 const LoginFormModal = ({
-  isOpen,
   onClose,
   onLoginSuccess,
 }: {
-  isOpen?: boolean;
   onClose: () => void;
   onLoginSuccess: () => void;
 }) => {
@@ -82,7 +80,8 @@ const LoginFormModal = ({
     try {
       if (state === "login") {
         const response = await loginUser(formData.email, formData.password);
-        const { token, user } = response;
+
+        const { token, user } = response.data;
 
         localStorage.setItem("token", token);
         login(user);
@@ -155,8 +154,167 @@ const LoginFormModal = ({
           </h2>
         </div>
 
-        {/* Formulário e lógica continuam iguais */}
-        {/* ... */}
+        {state === "register" && (
+          <div className="w-full flex items-center justify-between mb-4">
+            {[...Array(totalSteps)].map((_, index) => (
+              <div
+                key={index}
+                className={`h-2 flex-1 rounded-full ${
+                  currentStep > index ? "bg-blue-500" : "bg-gray-600"
+                } mx-1 transition-all duration-300`}
+              />
+            ))}
+          </div>
+        )}
+
+        {loading ? (
+          <Lottie animationData={loadingAnimation} loop className="w-40 h-40 mx-auto" />
+        ) : (
+          <form className="w-full flex flex-col gap-4" onSubmit={handleSubmit}>
+            {state === "login" && (
+              <>
+                <input
+                  name="email"
+                  className={styles.field}
+                  type="email"
+                  placeholder="E-Mail"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                />
+                <input
+                  name="password"
+                  className={styles.field}
+                  type="password"
+                  placeholder="Senha"
+                  value={formData.password}
+                  onChange={handleInputChange}
+                />
+                <button type="submit" className={styles.buttonPrimary}>
+                  Entrar
+                </button>
+              </>
+            )}
+            {state === "register" && currentStep === 1 && (
+              <>
+                <input
+                  name="name"
+                  className={styles.field}
+                  type="text"
+                  placeholder="Nome"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                />
+                <input
+                  name="email"
+                  className={styles.field}
+                  type="email"
+                  placeholder="E-Mail"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                />
+                <button
+                  type="button"
+                  className={styles.buttonPrimary}
+                  onClick={handleNextStep}
+                >
+                  Próxima etapa
+                </button>
+                <button
+                  type="button"
+                  className={styles.groupButton}
+                  onClick={() => handleState("login")}
+                >
+                  Voltar
+                </button>
+              </>
+            )}
+            {state === "register" && currentStep === 2 && (
+              <>
+                <input
+                  name="cpfCnpj"
+                  className={styles.field}
+                  type="text"
+                  placeholder="CPF/CNPJ"
+                  value={formData.cpfCnpj}
+                  onChange={handleInputChange}
+                />
+                <input
+                  name="password"
+                  className={styles.field}
+                  type="password"
+                  placeholder="Senha"
+                  value={formData.password}
+                  onChange={handleInputChange}
+                />
+                <button type="submit" className={styles.buttonPrimary}>
+                  Finalizar registro
+                </button>
+                <button
+                  type="button"
+                  className={styles.groupButton}
+                  onClick={handlePreviousStep}
+                >
+                  Voltar
+                </button>
+              </>
+            )}
+            {state === "recovery" && (
+              <>
+                <input
+                  name="email"
+                  className={styles.field}
+                  type="email"
+                  placeholder="E-Mail"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                />
+                <button type="submit" className={styles.buttonPrimary}>
+                  Enviar instruções
+                </button>
+              </>
+            )}
+          </form>
+        )}
+
+        <div className="mt-3 flex flex-col gap-1 text-xs text-gray-300">
+          {state === "login" && (
+            <>
+              <button
+                type="button"
+                className={styles.groupButton}
+                onClick={() => handleState("register")}
+              >
+                Não tem uma conta? Registre-se
+              </button>
+              <button
+                type="button"
+                className={styles.groupButton}
+                onClick={() => handleState("recovery")}
+              >
+                Esqueceu a senha? Recuperar
+              </button>
+            </>
+          )}
+          {state === "register" && (
+            <button
+              type="button"
+              className={styles.groupButton}
+              onClick={() => handleState("login")}
+            >
+              Já tem uma conta? Faça login
+            </button>
+          )}
+          {state === "recovery" && (
+            <button
+              type="button"
+              className={styles.groupButton}
+              onClick={() => handleState("login")}
+            >
+              Voltar ao login
+            </button>
+          )}
+        </div>
+
       </motion.div>
     </motion.div>
   );

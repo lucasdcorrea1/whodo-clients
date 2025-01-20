@@ -102,16 +102,18 @@ const PlanDetails = ({ plan, onBack }: { plan: any; onBack: () => void }) => {
       <PaymentModal
         isOpen={isPaymentModalOpen}
         onClose={() => setIsPaymentModalOpen(false)}
+        payment={plan}
         onConfirm={handlePaymentConfirm}
         loading={loading} // Adiciona o estado de carregamento ao modal
       />
 
       {/* Modal de Login */}
-      <LoginFormModal
-        isOpen={isLoginModalOpen}
-        onClose={() => setIsLoginModalOpen(false)}
-        onLoginSuccess={handleLoginSuccess} // Callback de sucesso no login
-      />
+      {isLoginModalOpen && (
+        <LoginFormModal
+          onClose={() => setIsLoginModalOpen(false)}
+          onLoginSuccess={handleLoginSuccess} // Callback de sucesso no login
+        />
+      )}
     </div>
   );
 };

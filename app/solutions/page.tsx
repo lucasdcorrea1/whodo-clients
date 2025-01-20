@@ -179,7 +179,7 @@ const SolutionsPage = () => {
 
       {/* Modal de Login */}
       {isLoginModalOpen && (
-        <LoginFormModal isOpen={true} onClose={() => setIsLoginModalOpen(false)} onLoginSuccess={handleLoginSuccess} />
+        <LoginFormModal onClose={() => setIsLoginModalOpen(false)} onLoginSuccess={handleLoginSuccess} />
       )}
     </>
   );
