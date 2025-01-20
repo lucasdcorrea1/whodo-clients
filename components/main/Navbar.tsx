@@ -28,11 +28,13 @@ const Navbar = () => {
     sessionStorage.clear();
     logout();
     router.replace("/");
+    setMenuOpen(false); // Close menu after logout
     setTimeout(() => setIsLoading(false), 1000);
   };
 
   const handlePageNavigation = async (path: string) => {
     setIsLoading(true);
+    setMenuOpen(false); // Close menu after navigation
     router.push(path);
     setTimeout(() => setIsLoading(false), 1000);
   };
@@ -43,7 +45,7 @@ const Navbar = () => {
     } else if (typeof document !== "undefined") {
       const element = document.querySelector(hash);
       if (element) {
-        const offset = 64; // Altura do Navbar
+        const offset = 64; // Navbar height
         const elementPosition =
           element.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = elementPosition - offset;
@@ -54,7 +56,7 @@ const Navbar = () => {
         });
       }
     }
-    setMenuOpen(false);
+    setMenuOpen(false); // Close menu after scrolling
   };
 
   const defaultOptions = {
@@ -76,7 +78,10 @@ const Navbar = () => {
       <nav className="fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#0d0d25] to-[#1a1a2c]/80 backdrop-blur-lg shadow-lg z-50">
         {/* Logo */}
         <div
-          onClick={() => router.push("/")}
+          onClick={() => {
+            router.push("/");
+            setMenuOpen(false); // Close menu on logo click
+          }}
           className="flex items-center cursor-pointer"
         >
           <Image src="/NavLogo.svg" alt="Logo" width={30} height={30} />
@@ -91,7 +96,7 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Botão Mobile */}
+        {/* Mobile Menu Button */}
         <button
           className="menu-button text-white text-2xl md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -131,7 +136,7 @@ const Navbar = () => {
             Consultoria
           </button>
 
-          {/* Botão de Login/Logout */}
+          {/* Login/Logout Button */}
           <div className="mt-4 md:mt-0 flex justify-center">
             {user ? (
               <button
@@ -144,7 +149,7 @@ const Navbar = () => {
               <button
                 onClick={() => {
                   router.push("/login");
-                  setMenuOpen(false);
+                  setMenuOpen(false); // Close menu after login click
                 }}
                 className="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full py-2 px-4 transition-all hover:bg-gradient-to-r hover:from-green-500 hover:to-teal-400 hover:scale-105"
               >

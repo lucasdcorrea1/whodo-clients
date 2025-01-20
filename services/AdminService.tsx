@@ -283,3 +283,102 @@ export const productService = {
     }
   },
 };
+
+// Consultancy Services
+export const consultancyService = {
+  async createConsultancy({
+    name,
+    email,
+    message,
+    type,
+  }: {
+    name: string;
+    email: string;
+    message: string;
+    type: string;
+  }): Promise<void> {
+    const token = getToken();
+    if (!token) throw new Error("Usuário não autenticado.");
+
+    try {
+      await axios.post(
+        `${API_URL}/api/v1/consultancy`,
+        {
+          name,
+          email,
+          message,
+          type,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+    } catch (error) {
+      handleError(error);
+    }
+  },
+
+  async getClientConsultancies(): Promise<Consultancy[]> {
+    const token = getToken();
+    if (!token) throw new Error("Usuário não autenticado.");
+
+    try {
+      const response = await axios.get<{ data: Consultancy[] }>(
+        `${API_URL}/api/v1/consultancy/client`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      return response.data.data;
+    } catch (error) {
+      handleError(error);
+      return Promise.reject(new Error("Erro ao carregar as consultorias."));
+    }
+  },
+
+  async getAllConsultancies(): Promise<Consultancy[]> {
+    const token = getToken();
+    if (!token) throw new Error("Usuário não autenticado.");
+
+    try {
+      const response = await axios.get<{ data: Consultancy[] }>(
+        `${API_URL}/api/v1/consultancy/moderator`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      return response.data.data;
+    } catch (error) {
+      handleError(error);
+      return Promise.reject(new Error("Erro ao carregar todas as consultorias."));
+    }
+  },
+};
+
+// Add Consultancy type
+interface Consultancy {
+  id: number;
+  type: string;
+  message: string;
+  viewed: boolean;
+  createdAt: string;
+}
+
+
+// Add Consultancy type
+interface Consultancy {
+  id: number;
+  consultancyType: string;
+  message: string;
+  budget: string;
+  timeline: string;
+  viewed: boolean;
+  createdAt: string;
+}
+

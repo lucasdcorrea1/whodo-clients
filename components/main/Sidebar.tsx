@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { FiGrid, FiShoppingBag } from "react-icons/fi";
 import { BiSolidDashboard } from "react-icons/bi";
 import { IoStorefrontSharp, IoBagAdd ,IoHelpCircleSharp, IoCardSharp   } from "react-icons/io5";
+import { SiConsul } from "react-icons/si";
 import { useRouter } from "next/navigation";
 import Lottie from "react-lottie";
 import loadingAnimation from "@/animations/astronaut.json";
@@ -20,7 +21,7 @@ const Sidebar = () => {
     { label: "Home", path: "/dashboard", icon: <BiSolidDashboard /> },
     { label: "Soluções", path: "/solutions", icon: <IoBagAdd /> },
     { label: "Assinatura", path: "/subscriptions", icon: <IoCardSharp /> },
-    { label: "Ajuda", path: "/support", icon: <IoHelpCircleSharp  /> },
+    { label: "Consultorias", path: "/consultorias", icon: <SiConsul  /> },
   ];
 
   useEffect(() => {

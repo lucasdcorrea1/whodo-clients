@@ -20,8 +20,7 @@ const Footer = () => {
           <ul className="space-y-3">
             <li>
               <a
-                href="https://ajuda.asaas.com/pt-BR/"
-                target="_blank"
+                href="/support" 
                 rel="noopener noreferrer"
                 className="hover:text-purple-400 transition"
               >
@@ -170,7 +169,7 @@ const Footer = () => {
       {/* Rodapé inferior com integração sutil e versão do app */}
       <div className="mt-10 border-t border-gray-700 pt-6 text-sm text-center text-gray-500">
         <p className="mb-2">
-          © 2024 CodeCrafterrs Inc. | Todos os direitos reservados.
+          © 2025 CodeCrafterrs Inc. | Todos os direitos reservados.
         </p>
         <p className="mb-4">
         Av. Alonso Y Alonso, 1.219 - 14° Andar - Centro, Franca - SP, 14400-770 (High Business Franca) | CNPJ:
