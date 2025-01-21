@@ -102,7 +102,7 @@ export const getUserSubscriptions = async (): Promise<Subscription[]> => {
 
   try {
     const response = await axios.get < { data: Subscription[] } > (
-      `${API_URL}/api/v1/order/subscriptions`,
+      `${API_URL}/api/v1/plans/subscriptions`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -122,7 +122,7 @@ export const createSubscription = async (value: number): Promise<Subscription> =
 
   try {
     const response = await axios.post < Subscription > (
-      `${API_URL}/api/v1/order/subscription`,
+      `${API_URL}/api/v1/plans/subscription`,
       { value },
       {
         headers: {
