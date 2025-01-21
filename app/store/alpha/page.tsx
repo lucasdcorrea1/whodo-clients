@@ -14,7 +14,7 @@ const AlphaPreview = () => {
   };
 
   const handleVisitStore = () => {
-    window.open("https://e-hml.codecrafterrs.com.br/", "_blank"); // Abrir a loja em uma nova aba
+    window.open("https://e-hml.Brillify.com.br/", "_blank"); // Abrir a loja em uma nova aba
   };
 
   // Monitorar a posição do footer e esconder os botões
@@ -50,7 +50,7 @@ const AlphaPreview = () => {
       <div className="relative mx-auto h-[85vh] w-[85vw] rounded-[25px] overflow-hidden shadow-2xl bg-gray-800 z-30">
         <iframe
           id="preview-iframe"
-          src="https://e-hml.codecrafterrs.com.br/"
+          src="https://e-hml.Brillify.com.br/"
           title="Prévia do Site"
           className="w-full h-full border-none"
         ></iframe>

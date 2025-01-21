@@ -37,28 +37,30 @@ const SEOSettingsPage: React.FC = () => {
 
   useEffect(() => {
     const fetchCompany = async () => {
-      setLoading(true);
-      try {
         if (!selectedCompanyId) {
-          throw new Error("Nenhuma empresa selecionada.");
+            setLoading(false);
+            return;
         }
-        const company: Company = await companyService.getCompanyById(selectedCompanyId);
-        setForm({
-          siteTitle: company.name || "",
-          metaDescription: company.description || "",
-          companyLogo: company.logoUrl || "",
-          siteKeywords: "",
-        });
-        showNotification("Dados carregados com sucesso!", "success");
-      } catch (error: any) {
-        showNotification(error.message || "Erro ao carregar dados.", "error");
-      } finally {
-        setLoading(false);
-      }
+
+        try {
+            setLoading(true);
+            const company: Company = await companyService.getCompanyById(selectedCompanyId);
+            setForm({
+                siteTitle: company.name || "",
+                metaDescription: company.description || "",
+                companyLogo: company.logoUrl || "",
+                siteKeywords: "",
+            });
+        } catch (error: any) {
+            showNotification(error.message || "Erro ao carregar dados.", "error");
+        } finally {
+            setLoading(false);
+        }
     };
 
     fetchCompany();
-  }, [selectedCompanyId, showNotification]);
+}, [selectedCompanyId, showNotification]); // Incluído showNotification
+
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;

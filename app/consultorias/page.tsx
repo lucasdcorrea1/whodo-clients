@@ -4,28 +4,7 @@ import React, { useEffect, useState } from "react";
 import { consultancyService, getUser } from "@/services/AdminService";
 import { useNotification } from "@/contexts/NotificationContext";
 import { useRouter } from "next/navigation";
-
-// Interfaces
-interface UserRole {
-  roleName: string;
-}
-
-interface User {
-  id: number;
-  name: string;
-  email: string;
-  userRoles: UserRole[];
-}
-
-interface Consultancy {
-  id: number;
-  type: string;
-  message: string;
-  viewed: boolean;
-  createdAt: string;
-  name: string; // Client name
-  email: string; // Client email
-}
+import { Consultancy, User, UserRole } from "@/types/Consultancy"; // Importando a interface centralizada
 
 const ConsultancyListPage: React.FC = () => {
   const [consultancies, setConsultancies] = useState<Consultancy[]>([]);
@@ -46,7 +25,7 @@ const ConsultancyListPage: React.FC = () => {
         const roles = user.userRoles.map((role) => role.roleName);
         const isModerator = roles.includes("Moderator");
 
-        const data = isModerator
+        const data: Consultancy[] = isModerator
           ? await consultancyService.getAllConsultancies()
           : await consultancyService.getClientConsultancies();
 

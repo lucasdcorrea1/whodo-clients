@@ -86,7 +86,7 @@ const Navbar = () => {
         >
           <Image src="/NavLogo.svg" alt="Logo" width={30} height={30} />
           <span className="ml-2 text-white text-xl font-semibold hidden md:block">
-            CodeCrafterrs
+          Brillify
           </span>
           {user && (
             <span className="ml-2 text-gray-300 text-sm sm:text-base hidden md:block">

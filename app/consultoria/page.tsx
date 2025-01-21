@@ -12,22 +12,38 @@ const services = [
   {
     title: "Consultoria em Arquitetura",
     description: "Desenvolvimento orientado para arquitetura.",
-    icon: <FaDraftingCompass className="text-purple-600 text-2xl" />,
+    icon: (
+      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-full shadow-lg">
+        <FaDraftingCompass className="text-white text-4xl" />
+      </div>
+    ),
   },
   {
     title: "Desenvolvimento de Sistemas",
     description: "Personalizável, inovador e robusto.",
-    icon: <FaCogs className="text-purple-600 text-2xl" />,
+    icon: (
+      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-full shadow-lg">
+        <FaCogs className="text-white text-4xl" />
+      </div>
+    ),
   },
   {
     title: "Análise de Sistemas",
     description: "Manutenção, desenvolvimento e migração de sistemas legado.",
-    icon: <FaDatabase className="text-purple-600 text-2xl" />,
+    icon: (
+      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-full shadow-lg">
+        <FaDatabase className="text-white text-4xl" />
+      </div>
+    ),
   },
   {
     title: "Consultoria Jurídica",
     description: "Soluções jurídicas personalizadas para LGPD e compliance.",
-    icon: <FaBalanceScale className="text-purple-600 text-2xl" />,
+    icon: (
+      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-full shadow-lg">
+        <FaBalanceScale className="text-white text-4xl" />
+      </div>
+    ),
   },
 ];
 
@@ -36,7 +52,7 @@ const ConsultingPage = () => {
   const { isAuthenticated } = useAuth();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const router = useRouter(); // Hook for redirection
+  const router = useRouter();
 
   const [formData, setFormData] = useState({
     consultancyType: services[0]?.title || "",
@@ -119,7 +135,7 @@ const ConsultingPage = () => {
 
   return (
     <>
-      <section className="relative z-20 flex flex-col items-center justify-center gap-6 pt-12 pb-16 px-4 sm:px-6 lg:px-12 text-white min-h-screen">
+      <section className="relative z-20 flex flex-col items-center gap-6 pt-12 pb-16 px-4 sm:px-6 lg:px-12 text-white min-h-screen">
         <div className="text-center mt-4">
           <h1 className="text-3xl sm:text-4xl font-bold mb-4">
             Nossos Serviços de Consultoria
@@ -129,25 +145,31 @@ const ConsultingPage = () => {
           </p>
         </div>
 
+        {/* Barra de Progresso */}
+        <div className="w-full max-w-lg flex items-center gap-2 mt-6">
+          {[1, 2, 3].map((stepNumber) => (
+            <div
+              key={stepNumber}
+              className={`flex-1 h-2 rounded-full ${
+                step >= stepNumber ? "bg-purple-600" : "bg-gray-500"
+              }`}
+            />
+          ))}
+        </div>
+
         {step === 1 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-6xl mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-4xl mb-6">
             {services.map((service, index) => (
               <div
                 key={index}
-                className="flex flex-col items-center text-center bg-purple-100/80 backdrop-blur-lg p-4 rounded-xl shadow-lg border border-purple-200 hover:scale-105 hover:shadow-xl transition-all duration-300"
+                className="flex flex-col items-center text-center bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-lg shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
               >
-                <div className="p-3 rounded-full bg-gradient-to-tr from-purple-200 to-purple-300 shadow-md mb-4">
-                  {service.icon}
-                </div>
-                <h3 className="text-base sm:text-lg font-semibold text-purple-900 mb-2">
-                  {service.title}
-                </h3>
-                <p className="text-sm sm:text-base text-purple-700 mb-4">
-                  {service.description}
-                </p>
+                {service.icon}
+                <h3 className="text-lg font-semibold text-white mb-2">{service.title}</h3>
+                <p className="text-sm text-gray-300 mb-4">{service.description}</p>
                 <button
                   onClick={() => handleServiceClick(service.title)}
-                  className="px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-full font-medium hover:opacity-90 transition"
+                  className="px-6 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium rounded-full shadow-lg hover:scale-105 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-500 transition-transform"
                 >
                   Fale Conosco
                 </button>
@@ -195,7 +217,7 @@ const ConsultingPage = () => {
                 <button
                   type="button"
                   onClick={handleContactSubmit}
-                  className="px-6 py-3 bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium rounded-md hover:opacity-90 transition"
+                  className="px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium rounded-md hover:opacity-90 transition"
                 >
                   Enviar
                 </button>

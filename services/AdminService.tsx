@@ -1,64 +1,14 @@
 import axios from "axios";
+import { Consultancy, AuthResponse,Plan, Product, User , Post, Company, Subscription, PaginatedResponse} from "@/types/Consultancy";
 
-const API_URL = "https://apihml.codecrafterrs.com.br";
-
-// Tipos Gerais
-interface AuthResponse {
-  token: string;
-  user: User;
-  data: any;
-}
-
-interface User {
-  id: string;
-  name: string;
-  email: string;
-}
-
-interface Post {
-  id: string;
-  title: string;
-  content: string;
-  authorId: string;
-  likes: number;
-  views: number;
-  createdAt: string;
-  imageUrls?: string[];
-}
-
-interface Company {
-  id: string;
-  name: string;
-  themeId: string;
-  description?: string; // Opcional
-  logoUrl?: string; // Opcional
-}
-
-interface Subscription {
-  id: string;
-  value: number;
-}
-
-interface Product {
-  id: string;
-  name: string;
-  description?: string; // Opcional
-  price: number;
-  stock: number;
-  images?: { id: string; url: string; isMain: boolean }[]; // Opcional
-}
-
-interface PaginatedResponse<T> {
-  items: T[];
-  totalPages: number;
-}
+const API_URL = "http://localhost:5000";
 
 // Funções Gerais
 const handleError = (error: unknown): never => {
   if (axios.isAxiosError(error)) {
     throw new Error(error.response?.data?.message || "Erro inesperado.");
   }
-  
+
   throw new Error("Erro inesperado.");
 };
 
@@ -77,7 +27,7 @@ export const clearAuthData = (): void => {
 // Auth Services
 export const loginUser = async (email: string, password: string): Promise<AuthResponse> => {
   try {
-    const response = await axios.post<AuthResponse>(`${API_URL}/api/v1/auth/login`, {
+    const response = await axios.post < AuthResponse > (`${API_URL}/api/v1/auth/login`, {
       email,
       password,
     });
@@ -100,7 +50,7 @@ export const registerUser = async (
   cpfCnpj: string
 ): Promise<User> => {
   try {
-    const response = await axios.post<User>(`${API_URL}/api/v1/user`, {
+    const response = await axios.post < User > (`${API_URL}/api/v1/user`, {
       name,
       email,
       password,
@@ -118,7 +68,7 @@ export const registerUser = async (
 export const blogService = {
   async getPosts(): Promise<Post[]> {
     try {
-      const response = await axios.get<{ data: Post[] }>(`${API_URL}/api/v1/blog/posts`);
+      const response = await axios.get < { data: Post[] } > (`${API_URL}/api/v1/blog/posts`);
       return response.data.data;
     } catch (error) {
       handleError(error);
@@ -131,7 +81,7 @@ export const blogService = {
       await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/like`);
     } catch (error) {
       handleError(error);
-        return Promise.reject(new Error("Erro inesperado."));
+      return Promise.reject(new Error("Erro inesperado."));
     }
   },
 
@@ -140,7 +90,7 @@ export const blogService = {
       await axios.put(`${API_URL}/api/v1/blog/posts/${postId}/view`);
     } catch (error) {
       handleError(error);
-        return Promise.reject(new Error("Erro inesperado."));
+      return Promise.reject(new Error("Erro inesperado."));
     }
   },
 };
@@ -151,7 +101,7 @@ export const getUserSubscriptions = async (): Promise<Subscription[]> => {
   if (!token) throw new Error("Usuário não autenticado.");
 
   try {
-    const response = await axios.get<{ data: Subscription[] }>(
+    const response = await axios.get < { data: Subscription[] } > (
       `${API_URL}/api/v1/order/subscriptions`,
       {
         headers: {
@@ -171,7 +121,7 @@ export const createSubscription = async (value: number): Promise<Subscription> =
   if (!token) throw new Error("Usuário não autenticado.");
 
   try {
-    const response = await axios.post<Subscription>(
+    const response = await axios.post < Subscription > (
       `${API_URL}/api/v1/order/subscription`,
       { value },
       {
@@ -191,7 +141,7 @@ export const createSubscription = async (value: number): Promise<Subscription> =
 export const companyService = {
   async getCompanyById(companyId: string): Promise<Company> {
     try {
-      const response = await axios.get<{ data: Company }>(
+      const response = await axios.get < { data: Company } > (
         `${API_URL}/api/v1/company/${companyId}`
       );
       return response.data.data;
@@ -225,7 +175,7 @@ export const companyService = {
     if (!token) throw new Error("Usuário não autenticado.");
 
     try {
-      const response = await axios.get<{ data: Company[] }>(
+      const response = await axios.get < { data: Company[] } > (
         `${API_URL}/api/v1/user/companies`,
         {
           headers: {
@@ -245,7 +195,7 @@ export const companyService = {
 export const themeService = {
   async getThemes(): Promise<{ id: string; name: string; description?: string; previewUrl?: string }[]> {
     try {
-      const response = await axios.get<{ data: { id: string; name: string }[] }>(
+      const response = await axios.get < { data: { id: string; name: string }[] } > (
         `${API_URL}/api/v1/theme`
       );
       return response.data.data;
@@ -263,7 +213,7 @@ export const productService = {
     if (!token) throw new Error("Usuário não autenticado.");
 
     try {
-      const response = await axios.get<{ data: Product[]; totalPages: number }>(
+      const response = await axios.get < { data: Product[]; totalPages: number } > (
         `${API_URL}/api/v1/product`,
         {
           params: { PageSize: pageSize, PageNumber: pageNumber },
@@ -325,7 +275,7 @@ export const consultancyService = {
     if (!token) throw new Error("Usuário não autenticado.");
 
     try {
-      const response = await axios.get<{ data: Consultancy[] }>(
+      const response = await axios.get < { data: Consultancy[] } > (
         `${API_URL}/api/v1/consultancy/client`,
         {
           headers: {
@@ -339,13 +289,26 @@ export const consultancyService = {
       return Promise.reject(new Error("Erro ao carregar as consultorias."));
     }
   },
+  // Outros métodos...
+  async updateViewedStatus(id: number, viewed: boolean): Promise<void> {
+    const response = await fetch(`/api/consultancies/${id}/viewed`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ viewed }),
+    });
 
+    if (!response.ok) {
+      throw new Error("Failed to update viewed status");
+    }
+  },
   async getAllConsultancies(): Promise<Consultancy[]> {
     const token = getToken();
     if (!token) throw new Error("Usuário não autenticado.");
 
     try {
-      const response = await axios.get<{ data: Consultancy[] }>(
+      const response = await axios.get < { data: Consultancy[] } > (
         `${API_URL}/api/v1/consultancy/moderator`,
         {
           headers: {
@@ -361,24 +324,24 @@ export const consultancyService = {
   },
 };
 
-// Add Consultancy type
-interface Consultancy {
-  id: number;
-  type: string;
-  message: string;
-  viewed: boolean;
-  createdAt: string;
-}
 
+export const fetchPlans = async (): Promise<Plan[]> => {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    throw new Error("Usuário não autenticado.");
+  }
 
-// Add Consultancy type
-interface Consultancy {
-  id: number;
-  consultancyType: string;
-  message: string;
-  budget: string;
-  timeline: string;
-  viewed: boolean;
-  createdAt: string;
-}
-
+  try {
+    const response = await axios.get < { data: Plan[] } > (`${API_URL}/api/v1/plans`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      throw new Error(error.response?.data?.message || "Erro ao carregar os planos.");
+    }
+    throw new Error("Erro inesperado.");
+  }
+};
