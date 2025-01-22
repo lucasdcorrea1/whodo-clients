@@ -1,7 +1,7 @@
 import axios from "axios";
 import { Consultancy, AuthResponse,Plan, Product, User , Post, Company, Subscription, PaginatedResponse} from "@/types/Consultancy";
 
-const API_URL = "http://api.brillify.com.br";
+const API_URL = "https://api.brillify.com.br";
 
 // Funções Gerais
 const handleError = (error: unknown): never => {
