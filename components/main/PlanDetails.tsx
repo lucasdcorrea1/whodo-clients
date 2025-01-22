@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 
 const PlanDetails = ({ plan, onBack }: { plan: any; onBack: () => void }) => {
   const [step, setStep] = useState<"animation1" | "animation2">("animation1");
+  const [rocketVisible, setRocketVisible] = useState(false); // Controle do foguete subindo
   const { isAuthenticated } = useAuth();
   const { showNotification } = useNotification();
   const router = useRouter();
@@ -20,72 +21,91 @@ const PlanDetails = ({ plan, onBack }: { plan: any; onBack: () => void }) => {
       return;
     }
 
-    // Troca para a animação do foguete imediatamente
+    // Ativa o foguete subindo
     setStep("animation2");
+    setRocketVisible(true);
 
-    // Redireciona rapidamente para a página de checkout
+    // Redireciona após a animação do foguete
     setTimeout(() => {
       router.push("/plan/checkout");
-    }, 500); // Redireciona após 500ms
+    }, 1200); // Atraso de 1.2 segundos para completar a animação
   };
 
   return (
-    <div
-      className="relative flex items-center justify-center w-full min-h-screen px-4 py-12"
-      style={{
-        background: `linear-gradient(${plan.gradient})`, // Gradiente do JSON no fundo
-      }}
-    >
-      {/* Card principal */}
+    <div className="min-h-screen flex items-center justify-center px-4">
+      {/* Gradiente ao redor do card */}
       <div
-        className={`p-8 bg-gray-800/60 backdrop-blur-lg rounded-xl shadow-lg max-w-lg w-full transition-all duration-300 ${
-          step === "animation2" ? "opacity-0" : "opacity-100"
+        className={`p-[6px] rounded-[20px] transition-all duration-300 ${
+          step === "animation2" ? "opacity-0 translate-y-6" : "opacity-100 translate-y-0"
         }`}
+        style={{
+          background: `linear-gradient(${plan.gradient})`,
+        }}
       >
-        <h2 className="text-4xl font-bold text-center mb-4 text-white">
-          {plan.name}
-        </h2>
-        <p className="text-gray-300 text-center mb-6">{plan.description}</p>
-        <div className="flex justify-center">
-          <Lottie
-            animationData={animationDetails}
-            className="w-48 h-48 mx-auto mb-6"
-          />
-        </div>
-        <ul className="space-y-3 text-gray-300 mb-6">
-          {plan.details.map((detail: string, index: number) => (
-            <li key={index} className="flex items-center text-sm">
-              <span className="w-3 h-3 bg-blue-600 rounded-full mr-3"></span>
-              {detail}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex justify-center gap-4">
-          <button
-            onClick={handleSubscribe}
-            className="bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg hover:bg-blue-700 transition transform hover:scale-105"
-          >
-            Assinar Agora
-          </button>
-          <button
-            onClick={onBack}
-            className="bg-gray-600 text-white px-6 py-3 rounded-full shadow-lg hover:bg-gray-700 transition transform hover:scale-105"
-          >
-            Voltar
-          </button>
+        {/* Card principal */}
+        <div className="p-6 bg-gray-800 rounded-[20px] shadow-lg backdrop-blur-lg max-w-lg w-full box-border">
+          <h2 className="text-4xl font-bold text-center mb-4 text-white">
+            {plan.name}
+          </h2>
+          <p className="text-gray-300 text-center mb-6">{plan.description}</p>
+          <div className="flex justify-center">
+            <Lottie
+              animationData={animationDetails}
+              className="w-40 h-40 mx-auto mb-6"
+            />
+          </div>
+          <ul className="space-y-3 text-gray-300 mb-6">
+            {plan.details.map((detail: string, index: number) => (
+              <li key={index} className="flex items-center text-sm">
+                <span className="w-3 h-3 bg-blue-600 rounded-full mr-3"></span>
+                {detail}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex justify-center gap-4">
+            <button
+              onClick={handleSubscribe}
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-700 transition transform hover:scale-105 text-sm font-medium"
+            >
+              Assinar Agora
+            </button>
+            <button
+              onClick={onBack}
+              className="bg-gray-600 text-white px-4 py-2 rounded-lg shadow-md hover:bg-gray-700 transition transform hover:scale-105 text-sm font-medium"
+            >
+              Voltar
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Animação do foguete */}
-      {step === "animation2" && (
-        <div className="absolute inset-0 flex items-center justify-center bg-transparent">
+      {rocketVisible && (
+        <div
+          className="absolute inset-0 flex items-center justify-center"
+          style={{
+            animation: "rocketUp 1.2s ease-in-out forwards", // Foguete subindo
+          }}
+        >
           <Lottie
             animationData={rocketAnimation}
-            className="w-48 h-48 animate-rocket"
+            className="w-48 h-48"
             style={{ background: "transparent" }}
           />
         </div>
       )}
+
+      {/* Estilo para a animação do foguete */}
+      <style jsx>{`
+        @keyframes rocketUp {
+          0% {
+            transform: translateY(0);
+          }
+          100% {
+            transform: translateY(-300px);
+          }
+        }
+      `}</style>
     </div>
   );
 };

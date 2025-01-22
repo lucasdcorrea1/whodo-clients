@@ -2,16 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { FaEdit, FaSave } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 
 // Tipos para o Perfil do Usuário
 interface UserProfile {
-  fullName?: string;
-  phoneNumber?: string;
-  imageProfile?: string;
-  cnpj?: string;
-  address?: string;
-  updatedAt?: string;
+  fullName: string;
+  phoneNumber: string;
+  imageProfile: string;
+  cnpj: string;
+  address: string;
+  updatedAt: string;
 }
 
 interface User {
@@ -22,89 +23,161 @@ interface User {
 
 const ProfilePage: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editProfile, setEditProfile] = useState<UserProfile | null>(null);
   const router = useRouter();
 
   useEffect(() => {
-    try {
-      const userData = localStorage.getItem("user");
-      if (userData) {
-        setUser(JSON.parse(userData) as User);
-      } else {
-        router.replace("/login"); // Redireciona para login se não houver dados do usuário
-      }
-    } catch (error) {
-      console.error("Erro ao carregar dados do usuário:", error);
+    // Verifica se o usuário está logado
+    const userData = localStorage.getItem("user");
+
+    if (userData) {
+      const parsedUser = JSON.parse(userData) as User;
+      setUser(parsedUser);
+      setEditProfile({ ...parsedUser.profile });
+    } else {
+      // Redireciona para a página de login se não estiver autenticado
       router.replace("/login");
     }
   }, [router]);
 
-  if (!user) {
+  const handleInputChange = (field: keyof UserProfile, value: string) => {
+    if (editProfile) {
+      setEditProfile({ ...editProfile, [field]: value });
+    }
+  };
+
+  const handleSave = () => {
+    if (user && editProfile) {
+      const updatedUser = { ...user, profile: { ...editProfile, updatedAt: new Date().toISOString() } };
+      setUser(updatedUser);
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      setIsEditing(false);
+    }
+  };
+
+  if (!user || !editProfile) {
     return (
-      <div className="flex items-center justify-center min-h-screen z-20">
+      <div className="flex items-center justify-center min-h-screen">
         <p className="text-gray-500">Carregando perfil...</p>
       </div>
     );
   }
 
-  const { name, email, profile } = user;
+  const { profile, email } = user;
 
   return (
-    <div className="relative flex flex-col items-center min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white px-6 pt-24 pb-10 z-20">
-      {/* Card do Perfil */}
-      <div className="w-full max-w-3xl bg-gray-800 rounded-xl shadow-lg p-6">
-        {/* Seção de Avatar e Informações Básicas */}
+    <div className="relative flex flex-col items-center min-h-screen px-6 pt-20 pb-10 text-white z-20">
+      {/* Título */}
+      <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600 mb-10">
+        Meu Perfil
+      </h1>
+
+      {/* Card de Perfil */}
+      <div className="bg-gray-800 rounded-lg shadow-lg p-6 w-full max-w-3xl">
         <div className="flex items-center gap-6 mb-6">
           <Image
-            src={profile?.imageProfile || "/default-avatar.png"}
+            src={profile.imageProfile || "/default-avatar.png"}
             alt="Foto do Usuário"
             width={120}
             height={120}
             className="w-28 h-28 rounded-full border-4 border-blue-500 shadow-md object-cover"
           />
-          <div>
-            <h2 className="text-2xl font-semibold">{profile?.fullName || name}</h2>
+          <div className="flex-1">
+            {isEditing ? (
+              <input
+                type="text"
+                value={editProfile.fullName || ""}
+                onChange={(e) => handleInputChange("fullName", e.target.value)}
+                className="bg-gray-700 text-white text-lg rounded p-2 w-full"
+                placeholder="Nome Completo"
+              />
+            ) : (
+              <h2 className="text-2xl font-bold">{profile.fullName}</h2>
+            )}
             <p className="text-gray-300">{email}</p>
             <p className="text-sm text-gray-400 mt-2">
               Última atualização:{" "}
-              {profile?.updatedAt
-                ? new Intl.DateTimeFormat("pt-BR", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                  }).format(new Date(profile.updatedAt))
-                : "Não disponível"}
+              {new Intl.DateTimeFormat("pt-BR", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              }).format(new Date(profile.updatedAt))}
             </p>
           </div>
         </div>
 
         {/* Detalhes do Perfil */}
         <div className="bg-gray-700 rounded-lg p-4">
-          <h3 className="text-xl font-bold mb-4">Detalhes do Perfil</h3>
-          <div className="text-gray-300 space-y-3">
-            <p>
-              <span className="font-semibold text-white">Nome Completo:</span>{" "}
-              {profile?.fullName || "Não informado"}
-            </p>
-            <p>
-              <span className="font-semibold text-white">Telefone:</span>{" "}
-              {profile?.phoneNumber || "Não informado"}
-            </p>
-            <p>
-              <span className="font-semibold text-white">CNPJ:</span>{" "}
-              {profile?.cnpj || "Não informado"}
-            </p>
-            <p>
-              <span className="font-semibold text-white">Endereço:</span>{" "}
-              {profile?.address || "Não informado"}
-            </p>
+          <h3 className="text-xl font-bold mb-4 text-white">Detalhes do Perfil</h3>
+          <div className="space-y-3 text-gray-300">
+            <div className="flex gap-2 items-center">
+              <span className="font-semibold text-white w-1/4">Telefone:</span>
+              {isEditing ? (
+                <input
+                  type="text"
+                  value={editProfile.phoneNumber || ""}
+                  onChange={(e) => handleInputChange("phoneNumber", e.target.value)}
+                  className="bg-gray-600 text-white rounded p-1 flex-1"
+                />
+              ) : (
+                <span className="flex-1">{profile.phoneNumber}</span>
+              )}
+            </div>
+            <div className="flex gap-2 items-center">
+              <span className="font-semibold text-white w-1/4">Documento:</span>
+              {isEditing ? (
+                <input
+                  type="text"
+                  value={editProfile.cnpj || ""}
+                  onChange={(e) => handleInputChange("cnpj", e.target.value)}
+                  className="bg-gray-600 text-white rounded p-1 flex-1"
+                />
+              ) : (
+                <span className="flex-1">{profile.cnpj}</span>
+              )}
+            </div>
+            <div className="flex gap-2 items-center">
+              <span className="font-semibold text-white w-1/4">Endereço:</span>
+              {isEditing ? (
+                <textarea
+                  value={editProfile.address || ""}
+                  onChange={(e) => handleInputChange("address", e.target.value)}
+                  className="bg-gray-600 text-white rounded p-1 flex-1 resize-none"
+                />
+              ) : (
+                <span className="flex-1">{profile.address}</span>
+              )}
+            </div>
           </div>
+        </div>
+
+        {/* Botões */}
+        <div className="mt-6 flex justify-end gap-4">
+          {isEditing ? (
+            <button
+              onClick={handleSave}
+              className="bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-500 transition flex items-center gap-2"
+            >
+              <FaSave />
+              Salvar
+            </button>
+          ) : (
+            <button
+              onClick={() => setIsEditing(true)}
+              className="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-500 transition flex items-center gap-2"
+            >
+              <FaEdit />
+              Editar
+            </button>
+          )}
         </div>
       </div>
 
       {/* Botão de Voltar */}
       <button
         onClick={() => router.push("/dashboard")}
-        className="mt-8 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md transition-transform hover:scale-105"
+        className="mt-10 bg-gray-700 text-white py-2 px-6 rounded-lg hover:bg-gray-600 transition"
       >
         Voltar ao Dashboard
       </button>

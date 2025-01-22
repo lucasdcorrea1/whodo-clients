@@ -56,7 +56,7 @@ const Footer = () => {
           <ul className="space-y-3">
             <li>
               <a
-                href="https://apihml.Brillify.com.br/swagger/index.html"
+                href="https://api.Brillify.com.br/swagger/index.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-purple-400 transition"
@@ -97,7 +97,7 @@ const Footer = () => {
               </Link>
             </li>
             <li className="cursor-pointer hover:text-purple-400 transition">
-              suporte@Brillify.com.br
+              suporte@brillify.com.br
             </li>
           </ul>
         </div>
@@ -107,7 +107,7 @@ const Footer = () => {
           <h2 className="font-bold text-lg text-white mb-4">Siga-nos</h2>
           <div className="flex space-x-4">
             <a
-              href="https://www.instagram.com/code.craf"
+              href="https://www.instagram.com/brillify.oficial"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-purple-400 transition"

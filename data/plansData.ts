@@ -1,0 +1,53 @@
+const plansData = [
+    {
+      id: "free",
+      name: "Free",
+      oldPrice: 0.0,
+      newPrice: 0.0,
+      description: "Ideal para quem deseja experimentar nossa plataforma sem custos.",
+      details: ["Inclui até 100 produtos", "Templates limitados", "Suporte comunitário"],
+      images: ["/product01.png"],
+      gradient: "from-green-300 via-green-400 to-green-500",
+      buttonGradient: "bg-gradient-to-r from-green-400 to-green-500 hover:opacity-90",
+      border: "border-green-300 shadow-green-400/50",
+    },
+    {
+      id: "basic",
+      name: "Ignite",
+      oldPrice: 199.9,
+      newPrice: 99.9,
+      description: "Plano essencial para iniciantes no e-commerce com mais recursos para crescer.",
+      details: ["Inclui até 500 produtos", "Templates básicos", "Suporte técnico padrão"],
+      images: ["/product05.png"],
+      gradient: "from-cyan-400 via-blue-500 to-indigo-600",
+      buttonGradient: "bg-gradient-to-r from-cyan-500 to-indigo-500 hover:opacity-90",
+      border: "border-cyan-300 shadow-cyan-500/50",
+    },
+    {
+      id: "advanced",
+      name: "Advanced",
+      oldPrice: 399.9,
+      newPrice: 300.0,
+      description: "Para quem busca mais funcionalidades e personalização para sua loja.",
+      details: ["SEO avançado com IA", "Produtos ilimitados", "Suporte especializado"],
+      images: ["/product03.png"],
+      gradient: "from-purple-500 via-fuchsia-600 to-purple-800",
+      buttonGradient: "bg-purple-600/80 backdrop-blur-md hover:opacity-90",
+      border: "border-purple-400 shadow-purple-600/50",
+    },
+    {
+      id: "pro",
+      name: "Infinity",
+      oldPrice: 699.9,
+      newPrice: 500.0,
+      description: "Plano completo para grandes empresas que precisam de escalabilidade.",
+      details: ["Marketing avançado", "Relatórios preditivos", "Consultoria estratégica"],
+      images: ["/product06.png"],
+      gradient: "from-gray-800 via-gray-700 to-black",
+      buttonGradient: "bg-gray-800/80 backdrop-blur-md hover:opacity-90",
+      border: "border-gray-600 shadow-gray-800/70",
+    },
+  ];
+  
+  export default plansData;
+  
