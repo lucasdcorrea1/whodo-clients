@@ -1,7 +1,7 @@
 import axios from "axios";
 import { Consultancy, AuthResponse,Plan, Product, User , Post, Company, Subscription, PaginatedResponse} from "@/types/Consultancy";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://api.brillify.com.br";
 
 
 // Subscription Services
