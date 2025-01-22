@@ -48,7 +48,6 @@ export interface Company {
   description?: string; // Opcional
   logoUrl?: string; // Opcional
 };
-
 export interface Post {
   id: string;
   title: string;
@@ -57,8 +56,12 @@ export interface Post {
   likes: number;
   views: number;
   createdAt: string;
-  imageUrls?: string[];
-};
+  imageUrls?: string[]; // Permite múltiplas imagens
+  authorProfile?: { // Novo campo opcional para autor
+    fullName?: string; // Nome completo do autor
+    imageProfile?: string; // URL da imagem de perfil do autor
+  };
+}
 
 export interface AuthResponse {
   token: string;
@@ -75,5 +78,8 @@ export interface User {
   name: string;
   email: string;
   userRoles: UserRole[];
+  profile?: {
+    imageProfile?: string; // Torna a propriedade opcional para evitar erros quando não for definida
+  };
 };
 

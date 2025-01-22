@@ -3,6 +3,43 @@ import { Consultancy, AuthResponse,Plan, Product, User , Post, Company, Subscrip
 
 const API_URL = "http://localhost:5000";
 
+
+// Subscription Services
+export const createDetailedSubscription = async (formData: {
+  companyName: string;
+  companyDescription: string;
+  themeId: number;
+  templateId: number;
+  value: number;
+}): Promise<Subscription> => {
+  const token = getToken();
+  if (!token) throw new Error("Usuário não autenticado.");
+
+  try {
+    const response = await axios.post<Subscription>(
+      `${API_URL}/api/v1/plans/subscription`,
+      {
+        companyName: formData.companyName,
+        companyDescription: formData.companyDescription,
+        themeId: formData.themeId,
+        templateId: formData.templateId,
+        value: formData.value,
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    return response.data;
+  } catch (error) {
+    handleError(error);
+    return Promise.reject(new Error("Erro ao criar a assinatura."));
+  }
+};
+
+
 // Funções Gerais
 const handleError = (error: unknown): never => {
   if (axios.isAxiosError(error)) {

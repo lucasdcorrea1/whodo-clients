@@ -213,6 +213,19 @@ video.background-video {
   height: 100%;
   overflow: hidden;
 }
+@keyframes rocket-fly {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-300px);
+  }
+}
+
+.animate-rocket {
+  animation: rocket-fly 1.5s ease-out forwards; /* Ajustado para 0.5s */
+}
+
 
 
 

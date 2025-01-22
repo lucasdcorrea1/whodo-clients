@@ -3,10 +3,7 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 
 // Definição da interface do Usuário
-interface User {
-  name: string;
-  email: string; // Caso precise armazenar o e-mail
-}
+import {User} from "@/types/Consultancy"
 
 // Tipos para o contexto de autenticação
 interface AuthContextType {

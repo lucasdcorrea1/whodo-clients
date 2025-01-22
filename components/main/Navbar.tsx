@@ -4,8 +4,6 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
-import { FaSignInAlt, FaSignOutAlt } from "react-icons/fa";
 import Lottie from "react-lottie";
 import loadingAnimation from "@/animations/Animation03.json";
 
@@ -15,6 +13,7 @@ const Navbar = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [notificationCount, setNotificationCount] = useState(3); // Exemplo inicial com 3 notificações
 
   useEffect(() => {
     if (pathname === "/login" && user) {
@@ -28,35 +27,15 @@ const Navbar = () => {
     sessionStorage.clear();
     logout();
     router.replace("/");
-    setMenuOpen(false); // Close menu after logout
+    setMenuOpen(false); // Fecha o menu após logout
     setTimeout(() => setIsLoading(false), 1000);
   };
 
   const handlePageNavigation = async (path: string) => {
     setIsLoading(true);
-    setMenuOpen(false); // Close menu after navigation
+    setMenuOpen(false); // Fecha o menu após a navegação
     router.push(path);
     setTimeout(() => setIsLoading(false), 1000);
-  };
-
-  const handleNavigation = async (hash: string) => {
-    if (pathname !== "/") {
-      router.push(`/${hash}`);
-    } else if (typeof document !== "undefined") {
-      const element = document.querySelector(hash);
-      if (element) {
-        const offset = 64; // Navbar height
-        const elementPosition =
-          element.getBoundingClientRect().top + window.scrollY;
-        const offsetPosition = elementPosition - offset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth",
-        });
-      }
-    }
-    setMenuOpen(false); // Close menu after scrolling
   };
 
   const defaultOptions = {
@@ -80,83 +59,124 @@ const Navbar = () => {
         <div
           onClick={() => {
             router.push("/");
-            setMenuOpen(false); // Close menu on logo click
+            setMenuOpen(false); // Fecha o menu ao clicar no logo
           }}
           className="flex items-center cursor-pointer"
         >
           <Image src="/NavLogo.svg" alt="Logo" width={30} height={30} />
           <span className="ml-2 text-white text-xl font-semibold hidden md:block">
-          Brillify
+            Brillify
           </span>
-          {user && (
-            <span className="ml-2 text-gray-300 text-sm sm:text-base hidden md:block">
-              Bem-vindo,{" "}
-              <span className="text-white font-semibold">{user.name}</span>!
-            </span>
-          )}
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="menu-button text-white text-2xl md:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle Menu"
-        >
-          {menuOpen ? <AiOutlineClose /> : <AiOutlineMenu />}
-        </button>
-
-        {/* Menu */}
-        <div
-          className={`menu-content ${
-            menuOpen ? "flex" : "hidden"
-          } md:flex flex-col md:flex-row items-center gap-6 fixed md:static top-16 left-0 w-full md:w-auto h-[calc(100vh-64px)] md:h-auto bg-[#1a1a2c] md:bg-transparent p-6 md:p-0 overflow-y-auto md:overflow-visible z-40`}
-        >
+        {/* Links (apenas desktop) */}
+        <div className="hidden md:flex items-center gap-6">
           <button
-            onClick={() => handleNavigation("#home")}
-            className="text-gray-300 hover:text-purple-500 transition text-lg mb-4 md:mb-0"
+            onClick={() => handlePageNavigation("/#home")}
+            className="text-gray-300 hover:text-purple-500 transition text-lg"
           >
             Home
           </button>
           <button
-            onClick={() => handleNavigation("#news")}
-            className="text-gray-300 hover:text-purple-500 transition text-lg mb-4 md:mb-0"
+            onClick={() => handlePageNavigation("/#news")}
+            className="text-gray-300 hover:text-purple-500 transition text-lg"
           >
             News
           </button>
           <button
             onClick={() => handlePageNavigation("/solutions")}
-            className="text-gray-300 hover:text-purple-500 transition text-lg mb-4 md:mb-0"
+            className="text-gray-300 hover:text-purple-500 transition text-lg"
           >
             Planos
           </button>
           <button
             onClick={() => handlePageNavigation("/consultoria")}
-            className="text-gray-300 hover:text-purple-500 transition text-lg mb-4 md:mb-0"
+            className="text-gray-300 hover:text-purple-500 transition text-lg"
           >
             Consultoria
           </button>
+        </div>
 
-          {/* Login/Logout Button */}
-          <div className="mt-4 md:mt-0 flex justify-center">
-            {user ? (
-              <button
-                onClick={handleLogout}
-                className="text-white bg-gradient-to-r from-purple-600 to-blue-600 rounded-full py-2 px-4 transition-all hover:bg-gradient-to-r hover:from-red-600 hover:to-yellow-500 hover:scale-105"
+        {/* Avatar do Usuário ou Botão de Login */}
+        <div className="flex items-center gap-4">
+          {user ? (
+            <div className="relative">
+              {/* Avatar do Usuário */}
+              <div
+                onMouseEnter={() => setMenuOpen(true)} // Abre o menu ao passar o mouse
+                className="cursor-pointer"
               >
-                <FaSignOutAlt className="text-xl" />
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  router.push("/login");
-                  setMenuOpen(false); // Close menu after login click
-                }}
-                className="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full py-2 px-4 transition-all hover:bg-gradient-to-r hover:from-green-500 hover:to-teal-400 hover:scale-105"
-              >
-                <FaSignInAlt className="text-xl" />
-              </button>
-            )}
-          </div>
+                <Image
+                  src={user.profile?.imageProfile || "/default-avatar.png"} // Uso do operador de acesso condicional
+                  alt="Perfil do Usuário"
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 rounded-full border-2 border-blue-500 shadow-lg object-cover"
+                />
+                {/* Notificações */}
+                {notificationCount > 0 && (
+                  <span className="absolute top-0 right-0 text-xs text-white bg-red-500 rounded-full px-1.5 py-0.5 shadow-md">
+                    {notificationCount}
+                  </span>
+                )}
+              </div>
+              {/* Menu do Avatar */}
+              {menuOpen && (
+                <div
+                  onMouseLeave={() => setMenuOpen(false)} // Fecha o menu apenas se o mouse sair completamente
+                  className="absolute right-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-lg z-50"
+                >
+                  {/* Links do menu (visíveis no mobile) */}
+                  <button
+                    onClick={() => handlePageNavigation("/#home")}
+                    className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg md:hidden"
+                  >
+                    Home
+                  </button>
+                  <button
+                    onClick={() => handlePageNavigation("/#news")}
+                    className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg md:hidden"
+                  >
+                    News
+                  </button>
+                  <button
+                    onClick={() => handlePageNavigation("/solutions")}
+                    className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg md:hidden"
+                  >
+                    Planos
+                  </button>
+                  <button
+                    onClick={() => handlePageNavigation("/consultoria")}
+                    className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg md:hidden"
+                  >
+                    Consultoria
+                  </button>
+                  <button
+                    onClick={() => handlePageNavigation("/profile")}
+                    className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg"
+                  >
+                    Meu Perfil
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg"
+                  >
+                    Sair
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button
+              onClick={() => {
+                router.push("/login");
+                setMenuOpen(false); // Fecha o menu após o clique em login
+              }}
+              className="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full py-2 px-4 transition-all hover:bg-gradient-to-r hover:from-green-500 hover:to-teal-400 hover:scale-105"
+            >
+              Entrar
+            </button>
+          )}
         </div>
       </nav>
     </>
