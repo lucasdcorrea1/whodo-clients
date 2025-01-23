@@ -89,7 +89,7 @@ const Navbar = () => {
           </button>
           <button
             onClick={() =>
-              handlePageNavigation("https://brillify.com.br")
+              handlePageNavigation("https://www.brillify.com.br")
             }
             className="text-gray-200 hover:text-[#a584d6] transition text-lg"
           >
