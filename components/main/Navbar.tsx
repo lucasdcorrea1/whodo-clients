@@ -158,7 +158,7 @@ const Navbar = () => {
                   </button>
                   <button
                     onClick={() =>
-                      handlePageNavigation("https://brillify.com.br")
+                      handlePageNavigation("https://www.brillify.com.br/")
                     }
                     className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-[#4b3374] hover:text-white rounded-lg"
                   >
