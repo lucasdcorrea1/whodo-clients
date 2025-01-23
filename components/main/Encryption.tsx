@@ -29,7 +29,7 @@ const Encryption = () => {
         >
           Segurança Digital com{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-            Brillify
+            Whodo
           </span>{" "}
           &{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">

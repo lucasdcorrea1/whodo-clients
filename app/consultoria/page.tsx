@@ -1,51 +1,54 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaDraftingCompass, FaDatabase, FaCogs, FaBalanceScale } from "react-icons/fa";
+import { FaDraftingCompass, FaDatabase, FaCogs, FaBalanceScale,FaProjectDiagram, FaPencilRuler, FaConnectdevelop, FaServer } from "react-icons/fa";
 import { useNotification } from "@/contexts/NotificationContext";
 import { useAuth } from "@/contexts/AuthProvider";
 import { consultancyService, getUser } from "@/services/AdminService";
 import LoginFormModal from "@/components/modals/LoginFormModal";
 import { useRouter } from "next/navigation";
 
+// Serviços oferecidos
 const services = [
   {
-    title: "Consultoria em Arquitetura",
-    description: "Desenvolvimento orientado para arquitetura.",
-    icon: (
-      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-full shadow-lg">
-        <FaDraftingCompass className="text-white text-4xl" />
-      </div>
-    ),
+    title: "Gerenciamento Total de TI",
+    description:
+      "Terceirize a gestão completa do seu setor de TI. Cuidamos do planejamento estratégico, lideramos seu time interno e otimizamos processos, garantindo inovação, eficiência e resultados mensuráveis.",
+    icon: <FaProjectDiagram className="text-white text-4xl" />,
   },
   {
-    title: "Desenvolvimento de Sistemas",
-    description: "Personalizável, inovador e robusto.",
-    icon: (
-      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-full shadow-lg">
-        <FaCogs className="text-white text-4xl" />
-      </div>
-    ),
+    title: "Arquitetura de Software Avançada",
+    description:
+      "Desenvolvemos arquiteturas robustas e escaláveis, preparadas para o crescimento do seu negócio e alinhadas às melhores práticas do mercado.",
+    icon: <FaDraftingCompass className="text-white text-4xl" />,
   },
   {
-    title: "Análise de Sistemas",
-    description: "Manutenção, desenvolvimento e migração de sistemas legado.",
-    icon: (
-      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-full shadow-lg">
-        <FaDatabase className="text-white text-4xl" />
-      </div>
-    ),
+    title: "Desenvolvimento Sob Medida",
+    description:
+      "Criamos soluções personalizadas para atender às suas demandas específicas, com foco em alta performance, segurança e inovação.",
+    icon: <FaCogs className="text-white text-4xl" />,
   },
   {
-    title: "Consultoria Jurídica",
-    description: "Soluções jurídicas personalizadas para LGPD e compliance.",
-    icon: (
-      <div className="bg-gradient-to-r from-purple-500 to-blue-500 p-4 rounded-full shadow-lg">
-        <FaBalanceScale className="text-white text-4xl" />
-      </div>
-    ),
+    title: "Otimização de Sistemas",
+    description:
+      "Identifique e elimine gargalos, reduza custos operacionais e melhore a experiência do usuário com sistemas otimizados e mais eficientes.",
+    icon: <FaDatabase className="text-white text-4xl" />,
   },
+  {
+    title: "Compliance e LGPD",
+    description:
+      "Garanta conformidade total com a legislação vigente, protegendo sua empresa e dados sensíveis com uma abordagem técnica e jurídica completa.",
+    icon: <FaBalanceScale className="text-white text-4xl" />,
+  },
+  {
+    title: "Integração e Automação com APIs",
+    description:
+      "Conecte seus sistemas de forma inteligente e automatize processos para reduzir erros e aumentar a produtividade.",
+    icon: <FaConnectdevelop className="text-white text-4xl" />,
+  }
 ];
+
+
 
 const ConsultingPage = () => {
   const { showNotification } = useNotification();
@@ -54,6 +57,7 @@ const ConsultingPage = () => {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const router = useRouter();
 
+  // Dados do formulário
   const [formData, setFormData] = useState({
     consultancyType: services[0]?.title || "",
     message: "",
@@ -79,24 +83,17 @@ const ConsultingPage = () => {
 
   const formatCurrency = (value: string) => {
     const numericValue = parseFloat(value.replace(/[^\d]/g, "")) / 100;
-    if (isNaN(numericValue)) return "";
-    return numericValue.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
+    return isNaN(numericValue)
+      ? ""
+      : `R$ ${numericValue.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-
-    if (name === "budget") {
-      setFormData((prev) => ({
-        ...prev,
-        budget: formatCurrency(value),
-      }));
-    } else {
-      setFormData((prev) => ({ ...prev, [name]: value }));
-    }
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === "budget" ? formatCurrency(value) : value,
+    }));
   };
 
   const handleContactSubmit = async () => {
@@ -114,7 +111,7 @@ const ConsultingPage = () => {
     const description = `
       Tipo de Consultoria: ${formData.consultancyType}
       Mensagem: ${formData.message}
-      Orçamento: ${formData.budget}
+      Orçamento Mensal: ${formData.budget}
       Prazo Esperado: ${formData.timeline}
     `.trim();
 
@@ -135,13 +132,14 @@ const ConsultingPage = () => {
 
   return (
     <>
-      <section className="relative z-20 flex flex-col items-center gap-6 pt-12 pb-16 px-4 sm:px-6 lg:px-12 text-white min-h-screen">
-        <div className="text-center mt-4">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-            Nossos Serviços de Consultoria
-          </h1>
-          <p className="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto">
-            Oferecemos soluções sob medida para atender às necessidades do seu negócio.
+      <section
+        className="relative z-20 flex flex-col items-center gap-6 px-4 sm:px-6 lg:px-12 text-white min-h-screen"
+        style={{ paddingTop: "calc(4rem + 24px)" }} // Ajusta o espaçamento superior dinamicamente
+      >
+        <div className="text-center">
+          <h1 className="text-3xl font-bold mb-4">Nossos Serviços de Consultoria</h1>
+          <p className="text-sm text-gray-300 max-w-2xl mx-auto">
+            Soluções feitas para atender às suas necessidades.
           </p>
         </div>
 
@@ -157,67 +155,72 @@ const ConsultingPage = () => {
           ))}
         </div>
 
+        {/* Seleção de Serviços */}
         {step === 1 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-4xl mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-4xl">
             {services.map((service, index) => (
               <div
                 key={index}
-                className="flex flex-col items-center text-center bg-gradient-to-br from-gray-800 to-gray-900 p-6 rounded-lg shadow-lg hover:scale-105 hover:shadow-xl transition-transform"
+                className="flex flex-col items-center text-center bg-gray-800 p-6 rounded-lg shadow-lg hover:scale-105 transition-transform"
               >
-                {service.icon}
-                <h3 className="text-lg font-semibold text-white mb-2">{service.title}</h3>
-                <p className="text-sm text-gray-300 mb-4">{service.description}</p>
+                <div className="bg-purple-500 p-4 rounded-full shadow-lg">{service.icon}</div>
+                <h3 className="text-lg font-semibold text-white mt-4">{service.title}</h3>
+                <p className="text-sm text-gray-300 mt-2">{service.description}</p>
                 <button
                   onClick={() => handleServiceClick(service.title)}
-                  className="px-6 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium rounded-full shadow-lg hover:scale-105 hover:bg-gradient-to-r hover:from-blue-500 hover:to-purple-500 transition-transform"
+                  className="mt-4 px-6 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-500"
                 >
-                  Fale Conosco
+         Iniciar Consultoria
                 </button>
               </div>
             ))}
           </div>
         )}
 
+        {/* Formulário de Contato */}
         {step === 2 && (
           <div className="w-full max-w-lg bg-gray-800 p-6 rounded-lg shadow-lg">
-            <h2 className="text-2xl font-bold text-center mb-4">Entre em Contato</h2>
+            <h2 className="text-2xl font-bold text-center mb-4">Fale Conosco</h2>
             <form className="flex flex-col gap-4">
               <textarea
+                id="message"
                 name="message"
                 value={formData.message}
                 onChange={handleInputChange}
-                placeholder="Descreva brevemente o que você precisa"
+                placeholder="Descreva o que você precisa"
                 className="p-3 bg-gray-700 rounded-md text-gray-200 focus:ring-purple-500 focus:border-purple-500"
                 rows={4}
               />
               <input
+                id="budget"
                 type="text"
                 name="budget"
                 value={formData.budget}
                 onChange={handleInputChange}
-                placeholder="Qual o seu orçamento? (ex.: R$ 10.000)"
+                placeholder="Orçamento mensal (Ex.: R$ 1.500,00)"
                 className="p-3 bg-gray-700 rounded-md text-gray-200 focus:ring-purple-500 focus:border-purple-500"
               />
               <input
+                id="timeline"
                 type="text"
                 name="timeline"
                 value={formData.timeline}
                 onChange={handleInputChange}
-                placeholder="Qual o prazo esperado? (ex.: 3 meses)"
+                placeholder="Prazo esperado (Ex.: 3 meses)"
                 className="p-3 bg-gray-700 rounded-md text-gray-200 focus:ring-purple-500 focus:border-purple-500"
               />
-              <div className="flex justify-between mt-4">
+              <div className="flex justify-between">
                 <button
                   type="button"
                   onClick={() => handleStepChange(1)}
-                  className="px-6 py-3 bg-gray-600 text-white font-medium rounded-md hover:opacity-90 transition"
+                  className="px-6 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-500"
                 >
                   Voltar
                 </button>
                 <button
                   type="button"
                   onClick={handleContactSubmit}
-                  className="px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium rounded-md hover:opacity-90 transition"
+                  className="px-6 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-500"
                 >
                   Enviar
                 </button>
@@ -226,17 +229,18 @@ const ConsultingPage = () => {
           </div>
         )}
 
+        {/* Confirmação */}
         {step === 3 && (
-          <div className="w-full max-w-lg bg-gray-800 p-6 rounded-lg shadow-lg text-center">
+          <div className="w-full max-w-lg bg-gray-800 p-6 rounded-lg text-center">
             <h2 className="text-2xl font-bold mb-4">Mensagem Enviada</h2>
             <p className="text-lg text-gray-300">
-              Sua solicitação foi enviada com sucesso! Entraremos em contato em breve.
+              Obrigado! Entraremos em contato em breve.
             </p>
             <button
               onClick={() => router.push("/consultorias")}
-              className="mt-6 px-6 py-2 bg-purple-700 text-white rounded-full hover:bg-purple-600 transition"
+              className="mt-6 px-6 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-500"
             >
-              Voltar para Consultorias
+              Voltar
             </button>
           </div>
         )}

@@ -14,7 +14,7 @@ interface BeforeInstallPromptEvent extends Event {
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState < BeforeInstallPromptEvent | null > (null);
 
   useEffect(() => {
     setIsClient(true); // Define que o cliente assumiu o controle.
@@ -52,17 +52,7 @@ export default function Home() {
     <main id="home" className="h-full w-full">
       <div className="flex flex-col">
         <Hero />
-        <Products />
-        {/* <Projects /> */}
         <Encryption />
-        {deferredPrompt && (
-          <button
-            onClick={handleInstallClick}
-            className="mt-4 bg-blue-500 text-white rounded-md self-center"
-          >
-            Instalar o Aplicativo
-          </button>
-        )}
       </div>
     </main>
   );

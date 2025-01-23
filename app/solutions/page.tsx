@@ -9,54 +9,57 @@ import { useAuth } from "@/contexts/AuthProvider";
 
 const staticPlans = [
   {
-    id: "free",
-    name: "Free",
-    oldPrice: 0.0,
-    newPrice: 0.0,
-    description: "Ideal para quem deseja experimentar nossa plataforma sem custos.",
-    details: ["Inclui até 100 produtos", "Templates limitados", "Suporte comunitário"],
-    images: ["/product01.png"],
-    gradient: "from-green-300 via-green-400 to-green-500",
-    buttonGradient: "bg-gradient-to-r from-green-400 to-green-500 hover:opacity-90",
-    border: "border-green-300 shadow-green-400/50",
+    id: "growth",
+    name: "Growth",
+    oldPrice: 999.0,
+    newPrice: 799.0,
+    description: "Plano ideal para projetos em crescimento e maior necessidade de suporte.",
+    details: [
+      "Inclui 50 horas de desenvolvimento mensal",
+      "Acompanhamento semanal com relatórios",
+      "Suporte técnico padrão via e-mail e chat",
+    ],
+    images: ["/CodeCraf2.svg"], // Imagem azul ajustada
+    gradient: "from-blue-500 via-sky-500 to-indigo-500", // Gradiente azul suave
+    buttonGradient: "bg-gradient-to-r from-sky-500 to-blue-600 hover:opacity-90",
+    border: "border-blue-400 shadow-blue-600/50",
   },
   {
-    id: "basic",
-    name: "Ignite",
-    oldPrice: 199.9,
-    newPrice: 99.9,
-    description: "Plano essencial para iniciantes no e-commerce com mais recursos para crescer.",
-    details: ["Inclui até 500 produtos", "Templates básicos", "Suporte técnico padrão"],
-    images: ["/product05.png"],
-    gradient: "from-cyan-400 via-blue-500 to-indigo-600",
-    buttonGradient: "bg-gradient-to-r from-cyan-500 to-indigo-500 hover:opacity-90",
-    border: "border-cyan-300 shadow-cyan-500/50",
+    id: "premium",
+    name: "Premium",
+    oldPrice: 1499.0,
+    newPrice: 1299.0,
+    description: "Para empresas que precisam de soluções avançadas e suporte dedicado.",
+    details: [
+      "Inclui 100 horas de desenvolvimento mensal",
+      "Relatórios detalhados e acompanhamento semanal",
+      "Suporte prioritário via e-mail, chat e call",
+      "Equipe dedicada para customizações avançadas",
+    ],
+    images: ["/CodeCraf.svg"], // Imagem roxa ajustada
+    gradient: "from-purple-600 via-purple-700 to-fuchsia-800", // Gradiente roxo exclusivo
+    buttonGradient: "bg-gradient-to-r from-purple-700 to-fuchsia-600 hover:opacity-90",
+    border: "border-purple-500 shadow-purple-700/50",
   },
   {
-    id: "advanced",
-    name: "Advanced",
-    oldPrice: 399.9,
-    newPrice: 300.0,
-    description: "Para quem busca mais funcionalidades e personalização para sua loja.",
-    details: ["SEO avançado com IA", "Produtos ilimitados", "Suporte especializado"],
-    images: ["/product03.png"],
-    gradient: "from-purple-500 via-fuchsia-600 to-purple-800",
-    buttonGradient: "bg-purple-600/80 backdrop-blur-md hover:opacity-90",
-    border: "border-purple-400 shadow-purple-600/50",
-  },
-  {
-    id: "pro",
-    name: "Infinity",
-    oldPrice: 699.9,
-    newPrice: 500.0,
-    description: "Plano completo para grandes empresas que precisam de escalabilidade.",
-    details: ["Marketing avançado", "Relatórios preditivos", "Consultoria estratégica"],
-    images: ["/product06.png"],
-    gradient: "from-gray-800 via-gray-700 to-black",
-    buttonGradient: "bg-gray-800/80 backdrop-blur-md hover:opacity-90",
-    border: "border-gray-600 shadow-gray-800/70",
+    id: "enterprise",
+    name: "Enterprise",
+    oldPrice: 2999.0,
+    newPrice: 2499.0,
+    description: "Plano completo para empresas com alta demanda e projetos complexos.",
+    details: [
+      "Inclui 200 horas de desenvolvimento mensal",
+      "Gerente de projeto dedicado",
+      "Consultoria estratégica e arquitetural",
+      "Suporte 24/7 via múltiplos canais",
+    ],
+    images: ["/CodeCraf3.svg"], // Imagem cinza ajustada
+    gradient: "from-gray-900 via-gray-800 to-black", // Gradiente cinza sofisticado
+    buttonGradient: "bg-gradient-to-r from-gray-800 to-gray-900 hover:opacity-90",
+    border: "border-gray-700 shadow-gray-900/70",
   },
 ];
+
 
 const SolutionsPage = () => {
   const router = useRouter();

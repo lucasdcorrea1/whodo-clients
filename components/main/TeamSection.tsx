@@ -68,11 +68,11 @@ const TeamSection = () => {
       {/* Título da Seção */}
       <div className="flex flex-col items-center text-center mb-8">
         <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-purple-500">
-          Brillify Stars
+          Whodo Stars
         </h1>
         <p className="text-gray-300 text-base sm:text-lg mt-4 max-w-3xl">
           Cada projeto que realizamos brilha com o talento e dedicação de nossa equipe. 
-          Conheça as estrelas que iluminam o caminho da Brillify e tornam nossos sonhos realidade.
+          Conheça as estrelas que iluminam o caminho da Whodo e tornam nossos sonhos realidade.
         </p>
       </div>
 

@@ -56,7 +56,7 @@ const Footer = () => {
           <ul className="space-y-3">
             <li>
               <a
-                href="https://api.Brillify.com.br/swagger/index.html"
+                href="https://api.Whodo.com.br/swagger/index.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-purple-400 transition"
@@ -88,7 +88,7 @@ const Footer = () => {
           <ul className="space-y-3">
             <li>
               <Link href="/about" className="hover:text-purple-400 transition">
-                Sobre a Brillify
+                Sobre a Whodo
               </Link>
             </li>
             <li>
@@ -97,7 +97,7 @@ const Footer = () => {
               </Link>
             </li>
             <li className="cursor-pointer hover:text-purple-400 transition">
-              suporte@brillify.com.br
+              suporte@Whodo.com.br
             </li>
           </ul>
         </div>
@@ -107,7 +107,7 @@ const Footer = () => {
           <h2 className="font-bold text-lg text-white mb-4">Siga-nos</h2>
           <div className="flex space-x-4">
             <a
-              href="https://www.instagram.com/brillify.oficial"
+              href="https://www.instagram.com/Whodo.oficial"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-purple-400 transition"
@@ -169,7 +169,7 @@ const Footer = () => {
       {/* Rodapé inferior com integração sutil e versão do app */}
       <div className="mt-10 border-t border-gray-700 pt-6 text-sm text-center text-gray-500">
         <p className="mb-2">
-          © 2025 Brillify Inc. | Todos os direitos reservados.
+          © 2025 Whodo Inc. | Todos os direitos reservados.
         </p>
         <p className="mb-4">
         Av. Alonso Y Alonso, 1.219 - 14° Andar - Centro, Franca - SP, 14400-770 (High Business Franca) | CNPJ:

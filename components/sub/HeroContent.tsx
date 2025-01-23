@@ -11,7 +11,7 @@ import astronautAnimation from "@/animations/astronaut.json";
 
 const newsArray = [
   {
-    title: "Brillify",
+    title: "Whodo",
     title2: "20% OFF",
     content: "Inovação para Seu E-commerce",
     content2: "Desconto no 1º mês",

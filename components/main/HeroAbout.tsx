@@ -7,13 +7,13 @@ const HeroAbout = () => {
       <div className="text-center max-w-4xl">
         <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight mb-6">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-            Brillify
+            Whodo
           </span>
         </h1>
         <p className="text-lg sm:text-xl font-light leading-relaxed mb-8 text-gray-300">
           Na{" "}
           <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-            Brillify
+            Whodo
           </span>, criamos tecnologias inovadoras para transformar negócios e
           empoderar ideias. Nosso compromisso é construir soluções que criem
           impacto positivo, por meio da inovação e da excelência.
