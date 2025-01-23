@@ -34,7 +34,11 @@ const Navbar = () => {
   const handlePageNavigation = async (path: string) => {
     setIsLoading(true);
     setMenuOpen(false);
-    router.push(path);
+    if (path.startsWith("http")) {
+      window.location.href = path; // Redireciona para links externos
+    } else {
+      router.push(path); // Navegação interna
+    }
     setTimeout(() => setIsLoading(false), 1000);
   };
 
@@ -65,7 +69,7 @@ const Navbar = () => {
         >
           <Image src="/NavLogo.svg" alt="Logo" width={30} height={30} />
           <span className="ml-2 text-white text-xl font-semibold hidden md:block">
-            Whodo
+            Whodo Consultoria
           </span>
         </div>
 
@@ -82,6 +86,14 @@ const Navbar = () => {
             className="text-gray-200 hover:text-[#a584d6] transition text-lg"
           >
             Planos
+          </button>
+          <button
+            onClick={() =>
+              handlePageNavigation("https://brillify.com.br")
+            }
+            className="text-gray-200 hover:text-[#a584d6] transition text-lg"
+          >
+            Brillify
           </button>
           <button
             onClick={() => handlePageNavigation("/consultoria")}
@@ -143,6 +155,14 @@ const Navbar = () => {
                     className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-[#4b3374] hover:text-white rounded-lg md:hidden"
                   >
                     Consultoria
+                  </button>
+                  <button
+                    onClick={() =>
+                      handlePageNavigation("https://brillify.com.br")
+                    }
+                    className="block w-full text-left px-4 py-2 text-gray-300 hover:bg-[#4b3374] hover:text-white rounded-lg"
+                  >
+                    Brillify
                   </button>
                   <button
                     onClick={() => handlePageNavigation("/profile")}

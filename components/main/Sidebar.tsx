@@ -18,7 +18,7 @@ const Sidebar = () => {
   const router = useRouter();
 
   const menuItems = [
-    { label: "Home", path: "/dashboard", icon: <BiSolidDashboard /> },
+    { label: "Home", path: "/home", icon: <BiSolidDashboard /> },
     { label: "Soluções", path: "/solutions", icon: <IoBagAdd /> },
     { label: "Assinatura", path: "/subscriptions", icon: <IoCardSharp /> },
     { label: "Consultorias", path: "/consultorias", icon: <SiConsul  /> },
@@ -78,9 +78,7 @@ const Sidebar = () => {
     },
   };
 
-  if (hasAdminRole) {
-    menuItems.push({ label: "Store", path: "/store", icon: <IoStorefrontSharp  /> });
-  }
+
 
   return (
     <>

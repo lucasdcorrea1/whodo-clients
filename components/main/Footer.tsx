@@ -139,14 +139,6 @@ const Footer = () => {
               <RxDiscordLogo className="text-2xl" />
             </a>
             <a
-              href="https://twitter.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-purple-400 transition"
-            >
-              <RxTwitterLogo className="text-2xl" />
-            </a>
-            <a
               href="https://linkedin.com/"
               target="_blank"
               rel="noopener noreferrer"
