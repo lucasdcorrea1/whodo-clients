@@ -13,13 +13,13 @@ const staticPlans = [
     name: "Growth",
     oldPrice: 999.0,
     newPrice: 799.0,
-    description: "Plano ideal para projetos em crescimento e maior necessidade de suporte.",
+    description: "Ideal para projetos em crescimento que precisam de suporte adicional.",
     details: [
-      "Inclui 50 horas de desenvolvimento mensal",
+      "50 horas de desenvolvimento mensal",
       "Acompanhamento semanal com relatórios",
       "Suporte técnico padrão via e-mail e chat",
     ],
-    images: ["/CodeCraf2.svg"], // Imagem azul ajustada
+    images: ["/CodeCraf2.svg"], // Imagem azul para plano Growth
     gradient: "from-blue-500 via-sky-500 to-indigo-500", // Gradiente azul suave
     buttonGradient: "bg-gradient-to-r from-sky-500 to-blue-600 hover:opacity-90",
     border: "border-blue-400 shadow-blue-600/50",
@@ -29,14 +29,14 @@ const staticPlans = [
     name: "Premium",
     oldPrice: 1499.0,
     newPrice: 1299.0,
-    description: "Para empresas que precisam de soluções avançadas e suporte dedicado.",
+    description: "Soluções avançadas e suporte dedicado para empresas exigentes.",
     details: [
-      "Inclui 100 horas de desenvolvimento mensal",
-      "Relatórios detalhados e acompanhamento semanal",
-      "Suporte prioritário via e-mail, chat e call",
+      "100 horas de desenvolvimento mensal",
+      "Relatórios detalhados com acompanhamento semanal",
+      "Suporte prioritário via e-mail, chat e chamadas",
       "Equipe dedicada para customizações avançadas",
     ],
-    images: ["/CodeCraf.svg"], // Imagem roxa ajustada
+    images: ["/CodeCraf.svg"], // Imagem roxa para plano Premium
     gradient: "from-purple-600 via-purple-700 to-fuchsia-800", // Gradiente roxo exclusivo
     buttonGradient: "bg-gradient-to-r from-purple-700 to-fuchsia-600 hover:opacity-90",
     border: "border-purple-500 shadow-purple-700/50",
@@ -48,17 +48,18 @@ const staticPlans = [
     newPrice: 2499.0,
     description: "Plano completo para empresas com alta demanda e projetos complexos.",
     details: [
-      "Inclui 200 horas de desenvolvimento mensal",
+      "200 horas de desenvolvimento mensal",
       "Gerente de projeto dedicado",
       "Consultoria estratégica e arquitetural",
       "Suporte 24/7 via múltiplos canais",
     ],
-    images: ["/CodeCraf3.svg"], // Imagem cinza ajustada
+    images: ["/CodeCraf3.svg"], // Imagem cinza para plano Enterprise
     gradient: "from-gray-900 via-gray-800 to-black", // Gradiente cinza sofisticado
     buttonGradient: "bg-gradient-to-r from-gray-800 to-gray-900 hover:opacity-90",
     border: "border-gray-700 shadow-gray-900/70",
   },
 ];
+
 
 
 const SolutionsPage = () => {

@@ -1,69 +1,46 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
 
 const Hero = () => {
-  const router = useRouter();
-
-  const handleRedirection = (path: string) => {
-    if (typeof window === "undefined" || typeof document === "undefined") {
-      return; // Garante que o código só será executado no cliente
-    }
-
-    if (path.startsWith("#")) {
-      const element = document.querySelector(path);
-      if (element) {
-        const isMobile = window.innerWidth <= 768;
-        const offset = isMobile ? 80 : -80;
-
-        const elementPosition =
-          element.getBoundingClientRect().top + window.scrollY;
-        const offsetPosition = elementPosition + offset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth",
-        });
-      }
-    } else {
-      router.push(path);
+  const handleContactClick = () => {
+    if (typeof window !== "undefined") {
+      window.location.href = "/consultoria";
     }
   };
 
   return (
-    <div className="relative z-20 w-full pb-12">
-      {/* Seção Principal */}
-      <div className="relative flex flex-col items-center justify-center w-full min-h-screen px-6 sm:px-8 lg:px-16 z-10">
-        {/* Texto Principal */}
-        <div className="text-center">
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600 leading-normal sm:leading-tight">
-            Consultoria Especializada em TI
-          </h1>
-          <p className="mt-4 text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
-            Soluções completas para transformar sua área de TI. Gerenciamos seu
-            time, otimizamos processos e garantimos resultados concretos para o
-            sucesso do seu negócio.
-          </p>
+    <div className="relative z-20 w-full min-h-screen flex flex-col items-center justify-center text-center px-6 sm:px-8 lg:px-16">
+      {/* Main Content */}
+      <div className="max-w-3xl relative z-10">
+        {/* Título Principal */}
+        <h1 className="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-purple-700 leading-[1.2]">
+          Consultoria de TI que Transforma Negócios
+        </h1>
 
-          {/* Botão de Ação */}
-          <div className="mt-6">
-            <button
-              onClick={() => handleRedirection("/consultoria")}
-              className="py-3 px-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg text-white font-semibold hover:opacity-90 transition-all duration-300 z-20"
-              aria-label="Saiba Mais sobre nossa consultoria"
-            >
-              Entre em Contato
-            </button>
-          </div>
-        </div>
+        {/* Texto Secundário */}
+        <p className="mt-4 text-lg sm:text-xl text-gray-300 leading-relaxed">
+          Estratégias sob medida para otimizar sua tecnologia, reduzir custos e
+          aumentar a eficiência. Resultados reais, feitos para durar.
+        </p>
+
+        {/* Botão de Ação */}
+        <button
+          onClick={handleContactClick}
+          className="mt-8 py-4 px-10 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-lg font-semibold rounded-md shadow-lg hover:shadow-xl hover:scale-105 transform transition duration-300"
+          aria-label="Solicitar consultoria agora"
+        >
+          Solicitar Consultoria Agora
+        </button>
       </div>
 
       {/* Elementos Decorativos */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute top-0 left-1/4 w-40 h-40 bg-purple-600 rounded-full blur-3xl opacity-40"></div>
-        <div className="absolute top-1/3 right-1/4 w-32 h-32 bg-blue-600 rounded-full blur-3xl opacity-40"></div>
-        <div className="absolute bottom-0 left-1/3 w-48 h-48 bg-indigo-700 rounded-full blur-3xl opacity-40"></div>
+        {/* Círculo Superior Direito */}
+        <div className="absolute top-12 right-12 w-48 h-48 bg-gradient-to-r from-blue-800 to-purple-700 rounded-full blur-2xl opacity-20"></div>
+
+        {/* Círculo Inferior Esquerdo */}
+        <div className="absolute bottom-12 left-12 w-56 h-56 bg-gradient-to-r from-purple-900 to-blue-800 rounded-full blur-2xl opacity-25"></div>
       </div>
     </div>
   );
