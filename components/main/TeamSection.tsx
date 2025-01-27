@@ -73,40 +73,38 @@ const teamMembers = [
   {
     id: "vinicius",
     name: "Vinicius",
-    role: "CloudArquiteto",
+    role: "CloudDevOps",
     image: "/team/vinicius.jpg",
-    instagram: "https://www.instagram.com/gustavo123th",
-    linkedin: "https://www.linkedin.com/in/gustavo-soares-corr%C3%AAa-807669265",
+    instagram: "",
+    linkedin: "",
   },  {
     id: "luna",
     name: "Luna",
     role: "Suporte",
     image: "/team/luna.PNG",
-    instagram: "https://www.instagram.com/gustavo123th",
-    linkedin: "https://www.linkedin.com/in/gustavo-soares-corr%C3%AAa-807669265",
+    instagram: "",
+    linkedin: "",
   },
 ];
 
 const TeamSection = () => {
   const router = useRouter();
-
   const handleRedirect = (id: string) => {
     router.push(`/about/collab/${id}`);
   };
-
   return (
-    <section className="flex flex-col items-center justify-center gap-10 pt-10 pb-12 px-6 lg:px-12 min-h-screen z-20 text-white">
+    <section className="flex flex-col items-center justify-center z-20 gap-10 pt-10 pb-12 px-6 lg:px-12 min-h-screen text-white">
       {/* Título da Seção */}
       <div className="flex flex-col items-center text-center mb-8">
         <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-purple-500">
-          Whodo Stars
+          Brillify Stars
         </h1>
         <p className="text-gray-300 text-base sm:text-lg mt-4 max-w-3xl">
-          Cada projeto que realizamos brilha com o talento e dedicação de nossa
-          equipe. Conheça as estrelas que iluminam o caminho da Whodo e tornam
-          nossos sonhos realidade.
+          Cada projeto que realizamos brilha com o talento e dedicação de nossa equipe. 
+          Conheça as estrelas que iluminam o caminho da Brillify e tornam nossos sonhos realidade.
         </p>
       </div>
+
 
       {/* Grade de Colaboradores */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl">

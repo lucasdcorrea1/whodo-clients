@@ -1,3 +1,4 @@
+'use client';
 import React from "react";
 import { FaInstagram, FaLinkedin } from "react-icons/fa";
 
@@ -100,7 +101,7 @@ const collaboratorData: Collaborator[] = [
       },
       {
         date: "14 de agosto de 2024",
-        description: "Visita à Google para parcerias tecnológicas.",
+        description: "Participação em uma palestra oferecida pela Multilaser na sede da Google, abordando inovações tecnológicas e tendências no setor.",
         imageUrl:
           "https://code-crafterrs-ecommerce-admin-api.nyc3.cdn.digitaloceanspaces.com/code-crafterrs-ecommerce-admin-api/Screenshot%202025-01-25%20003127.png",
       },
@@ -179,7 +180,7 @@ const collaboratorData: Collaborator[] = [
         title: "Website Casa de Apoio IANSA",
         description:
           "Plataforma desenvolvida para fortalecer a presença online da instituição e engajar novos apoiadores.",
-        link: "https://iansa.com",
+        link: "https://github.com/lucasdcorrea1/Iansa-web",
       },
     ],
     projects: [
@@ -197,7 +198,7 @@ const collaboratorData: Collaborator[] = [
         title: "Casa de Apoio IANSA",
         description:
           "Desenvolvimento de um sistema completo para engajamento social, utilizando Vue.js e Node.js.",
-        link: "https://iansa.com",
+        link: "https://github.com/lucasdcorrea1/Iansa-web",
       },
     ],
   },
@@ -237,6 +238,31 @@ const collaboratorData: Collaborator[] = [
     position: "CCO",
     bio: "Rene Figueiredo é o Chief Creative Officer da Brillfy, trazendo inovação e criatividade para todos os projetos da empresa.",
     photoUrl: "/team/rene.png",
+    instagram: "https://www.instagram.com/_rene_figueiredo_",
+    linkedin: "https://www.instagram.com/_rene_figueiredo_",
+    timeline: [
+      {
+        date: "dez de 2023 - o momento",
+        description:
+          "Cofundador e CCO da CodeCrafterrs, garantindo a excelência criativa em todos os projetos desenvolvidos.",
+      },
+    ],
+    careerAndStudies: [],
+    portfolio: [
+      {
+        title: "Design de Interfaces Intuitivas",
+        description:
+          "Responsável por criar interfaces focadas na experiência do usuário em produtos da Brillify.",
+      },
+    ],
+    projects: [],
+  },
+  {
+    id: "luna",
+    name: "Luna",
+    position: "Suporte",
+    bio: "Luna Figueiredo é o Chief Creative Officer da Brillfy, trazendo inovação e criatividade para todos os projetos da empresa.",
+    photoUrl: "/team/luna.png",
     instagram: "https://www.instagram.com/_rene_figueiredo_",
     linkedin: "https://www.instagram.com/_rene_figueiredo_",
     timeline: [
@@ -364,7 +390,6 @@ type Props = {
 const CollaboratorPortfolio: React.FC<Props> = ({ params }) => {
   const { id } = params;
   const collaborator = collaboratorData.find((col) => col.id === id);
-
   if (!collaborator) {
     return (
       <div className="p-6 text-center min-h-screen flex items-center justify-center text-white">
@@ -375,128 +400,145 @@ const CollaboratorPortfolio: React.FC<Props> = ({ params }) => {
     );
   }
 
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = '/about'; // Fallback para uma rota específica
+    }
+  };
+
   return (
     <div className="flex flex-col items-center min-h-screen mt-20 p-4">
+   {/* Botão de Voltar */}
+   <div
+        className="fixed top-24 right-4 z-[1000] flex items-center justify-center"
+        style={{ zIndex: 1000 }}
+      >
+        <button
+          onClick={handleBack}
+          className="p-3 bg-purple-500 text-white font-medium rounded-full shadow-md hover:bg-purple-600 transition-all"
+        >
+          ← Voltar
+        </button>
+      </div>
+
+
       <div className="max-w-4xl w-full p-8 rounded-lg shadow-lg text-gray-100 relative z-20">
-{/* Cabeçalho */}
-<div className="flex flex-col md:flex-row items-center md:items-start md:gap-10 p-6 bg-gradient-to-r from-gray-800 to-gray-900 rounded-xl shadow-lg">
-  {/* Imagem do colaborador */}
-  <div className="flex-shrink-0 relative w-44 h-44 md:w-52 md:h-52 rounded-full overflow-hidden shadow-lg border-4 border-purple-500">
-    <img
-      src={collaborator.photoUrl}
-      alt={`Foto de ${collaborator.name}`}
-      className="w-full h-full object-cover"
-    />
-  </div>
-
-  {/* Informações do colaborador */}
-  <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left">
-    <h1 className="text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-purple-600">
-      {collaborator.name}
-    </h1>
-    <p className="mt-2 text-xl font-medium text-purple-300">{collaborator.position}</p>
-    <p className="mt-4 text-gray-300 leading-relaxed">
-      {collaborator.bio}
-    </p>
-
-    {/* Links de redes sociais */}
-    <div className="mt-6 flex gap-5">
-      {collaborator.instagram && (
-        <a
-          href={collaborator.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-pink-500 hover:text-pink-300 transition duration-300"
-          aria-label={`Instagram de ${collaborator.name}`}
-        >
-          <FaInstagram className="w-7 h-7" />
-        </a>
-      )}
-      {collaborator.linkedin && (
-        <a
-          href={collaborator.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-500 hover:text-blue-300 transition duration-300"
-          aria-label={`LinkedIn de ${collaborator.name}`}
-        >
-          <FaLinkedin className="w-7 h-7" />
-        </a>
-      )}
-    </div>
-  </div>
-</div>
-
-{/* Linha do Tempo */}
-<div className="mt-10">
-  <h2 className="text-2xl font-semibold mb-6 text-purple-300">Linha do Tempo</h2>
-  <div className="relative">
-    {/* Linha vertical */}
-    <div className="absolute left-1/2 transform -translate-x-1/2 w-1 bg-purple-500 h-full z-10"></div>
-    <ul className="relative space-y-16">
-      {collaborator.timeline.map((item, index) => (
-        <li
-          key={index}
-          className={`relative flex items-start ${
-            index % 2 === 0 ? "justify-end" : "justify-start"
-          }`}
-        >
-          {/* Ponto na linha */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-purple-500 rounded-full z-20"></div>
-
-          {/* Linha horizontal conectando ao ponto */}
-          <div
-            className={`absolute top-[0.6rem] w-16 h-1 bg-purple-500 z-10 ${
-              index % 2 === 0
-                ? "right-[calc(50%+1rem)]"
-                : "left-[calc(50%+1rem)]"
-            }`}
-          ></div>
-
-          {/* Data fora do card */}
-          <time
-            className={`absolute top-0 -mt-3 text-sm font-medium text-gray-400 ${
-              index % 2 === 0
-                ? "right-[calc(50%+6rem)] text-right"
-                : "left-[calc(50%+6rem)] text-left"
-            }`}
-          >
-            {item.date}
-          </time>
-
-          {/* Card com descrição */}
-          <div
-            className={`w-[calc(50%-6rem)] p-6 rounded-lg shadow-lg bg-gray-700 z-20 ${
-              index % 2 === 0 ? "ml-12 text-right" : "mr-12 text-left"
-            }`}
-          >
-            <p className="mt-2 text-gray-100">{item.description}</p>
-            {item.imageUrl && (
-              <img
-                src={item.imageUrl}
-                alt={item.description}
-                className="mt-4 w-full h-40 object-cover rounded-lg shadow-md"
-              />
-            )}
-            {item.link && (
-              <a
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block mt-4 text-purple-400 underline hover:text-purple-600"
-              >
-                Saiba mais
-              </a>
-            )}
+        {/* Cabeçalho */}
+        <div className="flex flex-col md:flex-row items-center md:items-start md:gap-10 p-6 bg-gradient-to-r from-gray-800 to-gray-900 rounded-xl shadow-lg">
+          {/* Imagem do colaborador */}
+          <div className="flex-shrink-0 relative w-44 h-44 md:w-52 md:h-52 rounded-full overflow-hidden shadow-lg border-4 border-purple-500">
+            <img
+              src={collaborator.photoUrl}
+              alt={`Foto de ${collaborator.name}`}
+              className="w-full h-full object-cover"
+            />
           </div>
-        </li>
-      ))}
-    </ul>
-  </div>
-</div>
 
+          {/* Informações do colaborador */}
+          <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left">
+            <h1 className="text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-purple-600">
+              {collaborator.name}
+            </h1>
+            <p className="mt-2 text-xl font-medium text-purple-300">{collaborator.position}</p>
+            <p className="mt-4 text-gray-300 leading-relaxed">
+              {collaborator.bio}
+            </p>
 
+            {/* Links de redes sociais */}
+            <div className="mt-6 flex gap-5">
+              {collaborator.instagram && (
+                <a
+                  href={collaborator.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-pink-500 hover:text-pink-300 transition duration-300"
+                  aria-label={`Instagram de ${collaborator.name}`}
+                >
+                  <FaInstagram className="w-7 h-7" />
+                </a>
+              )}
+              {collaborator.linkedin && (
+                <a
+                  href={collaborator.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-500 hover:text-blue-300 transition duration-300"
+                  aria-label={`LinkedIn de ${collaborator.name}`}
+                >
+                  <FaLinkedin className="w-7 h-7" />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
 
+        {/* Linha do Tempo */}
+        <div className="mt-10">
+          <h2 className="text-2xl font-semibold mb-6 text-purple-300 text-center sm:text-left">
+            Linha do Tempo
+          </h2>
+          <div className="relative">
+            {/* Linha vertical central (somente para desktop) */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 bg-purple-500 h-full z-10 hidden sm:block"></div>
+            <ul className="relative space-y-16">
+              {collaborator.timeline.map((item, index) => (
+                <li
+                  key={index}
+                  className={`relative flex flex-col items-center sm:flex-row ${index % 2 === 0 ? "sm:justify-end" : "sm:justify-start"
+                    }`}
+                >
+                  {/* Bolinha no ponto da linha */}
+                  <div className="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-purple-500 rounded-full z-20"></div>
+
+                  {/* Linha horizontal conectando à bolinha (desktop) */}
+                  <div
+                    className={`absolute top-[calc(50%-2px)] w-16 h-1 bg-purple-500 z-10 hidden sm:block ${index % 2 === 0
+                      ? "right-[calc(50%+1rem)]"
+                      : "left-[calc(50%+1rem)]"
+                      }`}
+                  ></div>
+
+                  {/* Data (ajuste responsivo) */}
+                  <time
+                    className={`absolute top-[calc(50%-10px)] text-sm font-medium text-gray-400 ${index % 2 === 0
+                      ? "sm:right-[calc(50%+6rem)] sm:text-right left-[calc(50%-3rem)] text-center sm:left-auto"
+                      : "sm:left-[calc(50%+6rem)] sm:text-left left-[calc(50%-3rem)] text-center sm:right-auto"
+                      }`}
+                  >
+                    {item.date}
+                  </time>
+
+                  {/* Card com descrição */}
+                  <div
+                    className={`w-full sm:w-[calc(50%-6rem)] max-w-md p-6 rounded-lg shadow-lg bg-gray-700 z-20 ${index % 2 === 0 ? "sm:ml-12 text-right" : "sm:mr-12 text-left"
+                      }`}
+                  >
+                    <p className="mt-2 text-gray-100">{item.description}</p>
+                    {item.imageUrl && (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.description}
+                        className="mt-4 w-full h-40 object-cover rounded-lg shadow-md"
+                      />
+                    )}
+                    {item.link && (
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block mt-4 text-purple-400 underline hover:text-purple-600"
+                      >
+                        Saiba mais
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
 
         {/* Portfólio */}
