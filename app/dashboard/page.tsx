@@ -17,9 +17,12 @@ import { FiDollarSign, FiUserPlus, FiTrendingUp, FiMessageCircle } from "react-i
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthProvider";
+import { getUser } from "@/services/AdminService";
+import { profileService } from "@/services/ProfileService";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, ArcElement, Title, Tooltip, Legend);
 
+// Tipagens e mockData (como no seu código)
 type DashboardData = {
   cards: {
     label: string;
@@ -40,29 +43,29 @@ const mockData: DashboardData = {
   cards: [
     {
       label: "Total de Vendas",
-      value: "$50,000",
-      change: "+10%",
+      value: "R$ 0,00",
+      change: "",
       color: "from-blue-500 to-blue-700",
       icon: <FiDollarSign />,
     },
     {
       label: "Novos Usuários",
-      value: "1,200",
-      change: "+5%",
+      value: "0",
+      change: "",
       color: "from-green-500 to-green-700",
       icon: <FiUserPlus />,
     },
     {
       label: "Taxa de Retenção",
-      value: "85%",
-      change: "-2%",
+      value: "0%",
+      change: "",
       color: "from-yellow-500 to-yellow-700",
       icon: <FiTrendingUp />,
     },
     {
       label: "Feedbacks Recebidos",
-      value: "320",
-      change: "+20%",
+      value: "0",
+      change: "",
       color: "from-purple-500 to-purple-700",
       icon: <FiMessageCircle />,
     },
@@ -113,6 +116,7 @@ const mockData: DashboardData = {
   ],
 };
 
+// Card individual
 const Card = ({ label, value, change, color, icon }: DashboardData["cards"][0]) => (
   <div
     className={`bg-gradient-to-br ${color} text-white shadow-lg rounded-lg p-6 flex flex-col items-start transition-transform duration-300 hover:scale-105 hover:shadow-2xl`}
@@ -125,9 +129,55 @@ const Card = ({ label, value, change, color, icon }: DashboardData["cards"][0]) 
 );
 
 const DashboardPage = () => {
-  const [data, setData] = useState<DashboardData | null>(null);
+  // Iniciamos data com mockData (pode iniciar com null se quiser)
+  const [data, setData] = useState<DashboardData>(mockData);
   const [isMobile, setIsMobile] = useState(false);
   const { isAuthenticated } = useAuth();
+  const user = getUser();
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      const users = await profileService.getUsers();
+      const userCount = users.length;
+
+      // Exemplo: atualizamos o card "Novos Usuários" e
+      // ajustamos a série de dados do "charts.users" para refletir userCount
+      setData((prev) => {
+        // Ajusta o card "Novos Usuários"
+        const updatedCards = prev.cards.map((card) => {
+          if (card.label === "Novos Usuários") {
+            return {
+              ...card,
+              value: String(userCount),
+            };
+          }
+          return card;
+        });
+
+        // Opcional: se quiser colocar userCount no final do array data de "Usuários Ativos"
+        // ou substituir completamente.
+        const updatedCharts = {
+          ...prev.charts,
+          users: {
+            ...prev.charts.users,
+            datasets: prev.charts.users.datasets.map((ds: any) => ({
+              ...ds,
+              data: ds.data.map(() => userCount),
+            })),
+          },
+        };
+
+        return {
+          ...prev,
+          cards: updatedCards,
+          charts: updatedCharts,
+        };
+      });
+    };
+
+    fetchUsers();
+  }, []);
+
   const router = useRouter();
 
   useEffect(() => {
@@ -162,7 +212,7 @@ const DashboardPage = () => {
           <Card key={index} {...card} />
         ))}
       </section>
-      <section className={`grid gap-8 ${isMobile ? "grid-cols-1 w-full" : "grid-cols-3"} mt-12`}>
+      {/* <section className={`grid gap-8 ${isMobile ? "grid-cols-1 w-full" : "grid-cols-3"} mt-12`}>
         <div className="bg-white shadow-lg rounded-lg p-6 h-80 w-full">
           <Bar data={data.charts.sales} />
         </div>
@@ -172,7 +222,7 @@ const DashboardPage = () => {
         <div className="bg-white shadow-lg rounded-lg p-6 h-80 w-full flex items-center justify-center">
           <Pie data={data.charts.pie} />
         </div>
-      </section>
+      </section> */}
     </div>
   );
 };

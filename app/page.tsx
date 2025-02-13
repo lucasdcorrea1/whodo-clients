@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Encryption from "../components/main/Encryption";
-import Hero from "../components/main/Hero";
-import Projects from "../components/main/Projects";
-import Products from "../components/main/Products";
+import HomeInfo from "../components/main/HomeInfo";
+import BackgroundCanvas from "../components/main/StarBackground"; // Importa o background estilizado
+import ChatBot from "@/components/sub/ChatBot";
 
-// Tipagem para o evento `beforeinstallprompt`
+
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
@@ -14,21 +13,19 @@ interface BeforeInstallPromptEvent extends Event {
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
-  const [deferredPrompt, setDeferredPrompt] = useState < BeforeInstallPromptEvent | null > (null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
-    setIsClient(true); // Define que o cliente assumiu o controle.
+    setIsClient(true);
 
-    // Adiciona o listener para o evento `beforeinstallprompt`
     const handleBeforeInstallPrompt = (e: Event) => {
       if ("prompt" in e && typeof (e as BeforeInstallPromptEvent).prompt === "function") {
-        e.preventDefault(); // Previne o comportamento padrão do navegador
-        setDeferredPrompt(e as BeforeInstallPromptEvent); // Armazena o evento para uso posterior
+        e.preventDefault();
+        setDeferredPrompt(e as BeforeInstallPromptEvent);
       }
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-
     return () => {
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     };
@@ -36,23 +33,28 @@ export default function Home() {
 
   const handleInstallClick = async () => {
     if (deferredPrompt) {
-      await deferredPrompt.prompt(); // Mostra o prompt
-      const result = await deferredPrompt.userChoice; // Aguarda a escolha do usuário
+      await deferredPrompt.prompt();
+      const result = await deferredPrompt.userChoice;
       console.log("User choice:", result);
-      setDeferredPrompt(null); // Reseta o prompt
+      setDeferredPrompt(null);
     }
   };
 
-  // Renderiza um fallback até que o cliente assuma o controle.
   if (!isClient) {
     return <div suppressHydrationWarning>Carregando...</div>;
   }
 
   return (
-    <main id="home" className="h-full w-full">
-      <div className="flex flex-col">
-        <Hero />
-        <Encryption />
+    <main id="home" className="relative h-full w-full overflow-hidden">
+      {/* Background Canvas */}
+
+      <BackgroundCanvas />
+      <ChatBot />
+
+      {/* Conteúdo da Página */}
+      <div className="flex flex-col relative z-20">
+
+        <HomeInfo />
       </div>
     </main>
   );

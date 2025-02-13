@@ -2,27 +2,32 @@
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { FiGrid, FiShoppingBag } from "react-icons/fi";
 import { BiSolidDashboard } from "react-icons/bi";
-import { IoStorefrontSharp, IoBagAdd ,IoHelpCircleSharp, IoCardSharp   } from "react-icons/io5";
-import { SiConsul } from "react-icons/si";
+import { FiShoppingBag } from "react-icons/fi";
 import { useRouter } from "next/navigation";
-import Lottie from "react-lottie";
 import loadingAnimation from "@/animations/astronaut.json";
 
 const Sidebar = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
-  const [hasAdminRole, setHasAdminRole] = useState(false);
   const router = useRouter();
 
+  // Defina os itens do menu com apenas dois itens: Dash e Assinaturas
   const menuItems = [
-    { label: "Home", path: "/home", icon: <BiSolidDashboard /> },
-    { label: "Soluções", path: "/solutions", icon: <IoBagAdd /> },
-    { label: "Assinatura", path: "/subscriptions", icon: <IoCardSharp /> },
-    { label: "Consultorias", path: "/consultorias", icon: <SiConsul  /> },
+    { label: "Dash", path: "/dashboard", icon: <BiSolidDashboard /> },
+    { label: "Assinaturas", path: "/consultorias", icon: <FiShoppingBag /> },
   ];
+
+  // Estado para armazenar o componente Lottie carregado dinamicamente
+  const [LottieComponent, setLottieComponent] = useState<any>(null);
+
+  useEffect(() => {
+    // Importa o react-lottie somente no ambiente do cliente
+    import("react-lottie").then((module) => {
+      setLottieComponent(() => module.default);
+    });
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -36,22 +41,7 @@ const Sidebar = () => {
       setIsVisible(scrollPosition < documentHeight - marginAboveFooter);
     };
 
-    const checkAdminRole = () => {
-      try {
-        const userData = localStorage.getItem("user");
-        if (userData) {
-          const user = JSON.parse(userData);
-          const roles = user?.userRoles?.map((role: any) => role.roleName) || [];
-          setHasAdminRole(roles.includes("Admin") || roles.includes("Super Admin"));
-          console.log("Has Admin Role:", roles.includes("Admin") || roles.includes("Super Admin"));
-        }
-      } catch (error) {
-        console.error("Erro ao verificar as roles do usuário:", error);
-      }
-    };
-
     handleResize();
-    checkAdminRole();
     window.addEventListener("resize", handleResize);
     window.addEventListener("scroll", handleScroll);
 
@@ -61,13 +51,7 @@ const Sidebar = () => {
     };
   }, []);
 
-  const handleClick = async (path: string) => {
-    if (!isLoading) {
-      setIsLoading(true);
-      router.push(path);
-      setTimeout(() => setIsLoading(false), 1000);
-    }
-  };
+  const handleClick = async (path: string) => router.push(path);
 
   const defaultOptions = {
     loop: true,
@@ -78,13 +62,15 @@ const Sidebar = () => {
     },
   };
 
-
-
   return (
     <>
       {isLoading && (
         <div className="fixed inset-0 z-50 bg-gradient-to-br from-[#3b82f6]/30 to-[#8b5cf6]/30 backdrop-blur-lg flex items-center justify-center">
-          <Lottie options={defaultOptions} height={140} width={140} />
+          {LottieComponent ? (
+            <LottieComponent options={defaultOptions} height={140} width={140} />
+          ) : (
+            <div>Loading Animation...</div>
+          )}
         </div>
       )}
       <motion.div
@@ -92,7 +78,7 @@ const Sidebar = () => {
           width: isMobile ? "100%" : "auto",
           height: isMobile ? "56px" : "calc(100vh - 140px)",
           bottom: isMobile ? "0" : "auto",
-          left: isMobile ? "0" : "24px",
+          left: isMobile ? "0" : "52px",
           top: isMobile ? "auto" : "80px",
           opacity: isVisible ? 1 : 0,
           pointerEvents: isLoading ? "none" : "auto",
@@ -118,6 +104,7 @@ const Sidebar = () => {
             } hover:opacity-100 rounded-full cursor-pointer ${
               isMobile ? "w-12 h-12" : "w-10 h-10"
             } hover:scale-110 transition-transform duration-300`}
+            title={item.label}
           >
             {item.icon}
           </div>

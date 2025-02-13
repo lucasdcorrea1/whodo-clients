@@ -1,20 +1,35 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { FiArrowLeft, FiExternalLink, FiMenu, FiX } from "react-icons/fi";
 
 const AlphaPreview = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [hideButtons, setHideButtons] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [companyName, setCompanyName] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Obter o parâmetro `company` da query string
+    const company = searchParams.get("company");
+    if (company) {
+      setCompanyName(company);
+    } else {
+      // Redireciona para a seleção de lojas caso o parâmetro esteja ausente
+      router.push("/store");
+    }
+  }, [searchParams, router]);
 
   const handleBack = () => {
     router.push("/store"); // Voltar para a seleção de temas
   };
 
   const handleVisitStore = () => {
-    window.open("https://e-hml.Whodo.com.br/", "_blank"); // Abrir a loja em uma nova aba
+    if (companyName) {
+      window.open(`https://e.brillify.com.br/`, "_blank"); // Abrir a loja específica
+    }
   };
 
   // Monitorar a posição do footer e esconder os botões
@@ -37,21 +52,13 @@ const AlphaPreview = () => {
   return (
     <main className="min-h-screen px-8 py-8 relative bg-gradient-to-br z-20">
       {/* Header */}
-      <header className="text-center mb-12 relative z-30">
-        <h1 className="text-5xl font-bold text-white drop-shadow-md mt-10">
-          Prévia do Tema Alpha
-        </h1>
-        <p className="text-gray-300 mt-4 text-lg">
-          Veja como sua loja está configurada e interaja diretamente com ela.
-        </p>
-      </header>
 
       {/* Iframe para exibição do site */}
-      <div className="relative mx-auto h-[85vh] w-[85vw] rounded-[25px] overflow-hidden shadow-2xl bg-gray-800 z-30">
+      <div className="relative mx-auto h-[80vh] -mb-20 w-[80vw] rounded-[25px] overflow-hidden shadow-2xl bg-gray-800 z-30">
         <iframe
           id="preview-iframe"
-          src="https://e-hml.Whodo.com.br/"
-          title="Prévia do Site"
+          src={`https://clownfish-app-ox85b.ondigitalocean.app/`}
+          title={`Prévia da Loja - ${companyName}`}
           className="w-full h-full border-none"
         ></iframe>
       </div>

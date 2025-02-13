@@ -73,7 +73,7 @@ const teamMembers = [
   {
     id: "vinicius",
     name: "Vinicius",
-    role: "CloudDevOps",
+    role: "DevOps",
     image: "/team/vinicius.jpg",
     instagram: "",
     linkedin: "",

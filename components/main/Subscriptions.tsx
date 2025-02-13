@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { slideInFromTop } from "@/utils/motion";
 import { SparklesIcon } from "@heroicons/react/24/solid";
 import PaymentModal from "@/components/modals/PaymentModal";
+import { useGlobalContext } from "@/contexts/GlobalContext";
 
 interface Payment {
   paymentId: string;
@@ -31,17 +32,17 @@ interface UserSubscription {
 }
 
 const Subscriptions: React.FC = () => {
+  const { showLoading, hideLoading } = useGlobalContext();
   const [subscriptions, setSubscriptions] = useState<UserSubscription[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState<boolean>(false);
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState<boolean>(false);
   const [selectedPayment, setSelectedPayment] = useState<Payment | null>(null);
-  const [selectedSubscription, setSelectedSubscription] =
-    useState<UserSubscription | null>(null);
+  const [selectedSubscription, setSelectedSubscription] = useState<UserSubscription | null>(null);
   const router = useRouter();
 
   useEffect(() => {
     const fetchSubscriptions = async () => {
+      showLoading();
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -72,7 +73,8 @@ const Subscriptions: React.FC = () => {
         console.error("Erro ao buscar assinaturas:", error);
         router.push("/solutions");
       } finally {
-        setLoading(false);
+        hideLoading();
+
       }
     };
 
@@ -107,10 +109,6 @@ const Subscriptions: React.FC = () => {
     console.log("Pagamento confirmado:", paymentDetails);
     setIsPaymentModalOpen(false);
   };
-
-  if (loading) {
-    return <p>Carregando...</p>;
-  }
 
   return (
     <main className="subscriptions-container p-8">

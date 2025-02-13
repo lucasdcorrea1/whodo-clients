@@ -410,8 +410,8 @@ const CollaboratorPortfolio: React.FC<Props> = ({ params }) => {
 
   return (
     <div className="flex flex-col items-center min-h-screen mt-20 p-4">
-   {/* Botão de Voltar */}
-   <div
+      {/* Botão de Voltar */}
+      <div
         className="fixed top-24 right-4 z-[1000] flex items-center justify-center"
         style={{ zIndex: 1000 }}
       >
@@ -489,10 +489,10 @@ const CollaboratorPortfolio: React.FC<Props> = ({ params }) => {
                   className={`relative flex flex-col items-center sm:flex-row ${index % 2 === 0 ? "sm:justify-end" : "sm:justify-start"
                     }`}
                 >
-                  {/* Bolinha no ponto da linha */}
-                  <div className="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-purple-500 rounded-full z-20"></div>
+                  {/* Bolinha no ponto da linha (apenas desktop) */}
+                  <div className="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-purple-500 rounded-full z-20 hidden sm:block"></div>
 
-                  {/* Linha horizontal conectando à bolinha (desktop) */}
+                  {/* Linha horizontal conectando à bolinha (somente desktop) */}
                   <div
                     className={`absolute top-[calc(50%-2px)] w-16 h-1 bg-purple-500 z-10 hidden sm:block ${index % 2 === 0
                       ? "right-[calc(50%+1rem)]"
@@ -500,11 +500,11 @@ const CollaboratorPortfolio: React.FC<Props> = ({ params }) => {
                       }`}
                   ></div>
 
-                  {/* Data (ajuste responsivo) */}
+                  {/* Data (acima do card em mobile) */}
                   <time
-                    className={`absolute top-[calc(50%-10px)] text-sm font-medium text-gray-400 ${index % 2 === 0
-                      ? "sm:right-[calc(50%+6rem)] sm:text-right left-[calc(50%-3rem)] text-center sm:left-auto"
-                      : "sm:left-[calc(50%+6rem)] sm:text-left left-[calc(50%-3rem)] text-center sm:right-auto"
+                    className={`mb-4 text-sm font-medium text-gray-400 sm:absolute sm:top-[calc(50%-10px)] ${index % 2 === 0
+                      ? "sm:right-[calc(50%+6rem)] sm:text-right"
+                      : "sm:left-[calc(50%+6rem)] sm:text-left"
                       }`}
                   >
                     {item.date}
@@ -540,46 +540,6 @@ const CollaboratorPortfolio: React.FC<Props> = ({ params }) => {
           </div>
         </div>
 
-
-        {/* Portfólio */}
-        <div className="mt-10">
-          <h2 className="text-2xl font-semibold mb-6 text-purple-300">Artigos e Portfólio</h2>
-          <ul className="space-y-6">
-            {collaborator.portfolio.map((item, index) => (
-              <li
-                key={index}
-                className="p-4 rounded-lg shadow-md bg-gray-700 hover:bg-gray-600 transition-colors"
-              >
-                <h3 className="text-lg font-semibold">{item.title}</h3>
-                <p className="text-sm text-gray-300 mt-2">{item.description}</p>
-                {item.link && (
-                  <a
-                    href={item.link}
-                    className="text-purple-400 text-sm underline hover:text-purple-600 mt-2 inline-block"
-                  >
-                    Leia mais
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Carreira e Estudos */}
-        <div className="mt-10">
-          <h2 className="text-2xl font-semibold mb-6 text-purple-300">Carreira e Estudos</h2>
-          <ul className="space-y-6">
-            {collaborator.careerAndStudies.map((item, index) => (
-              <li
-                key={index}
-                className="p-4 rounded-lg shadow-md bg-gray-700 hover:bg-gray-600 transition-colors"
-              >
-                <h3 className="text-lg font-semibold">{item.title}</h3>
-                <p className="text-sm text-gray-300 mt-2">{item.description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
 
         {/* Projetos */}
         <div className="mt-10">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthProvider"; // Supondo que você tenha um contexto de autenticação
+import { useGlobalContext } from "@/contexts/GlobalContext";
 
 interface SubscriptionData {
   id: string;
@@ -54,6 +55,7 @@ const fetchSubscriptionById = async (id: string): Promise<SubscriptionData | nul
 const SubscriptionPage = () => {
   const [subscription, setSubscription] = useState<SubscriptionData | null>(null);
   const searchParams = useSearchParams();
+  const { showLoading, hideLoading } = useGlobalContext();
   const router = useRouter();
   const id = searchParams.get("id");
   const { isAuthenticated } = useAuth(); // Verifica se o usuário está autenticado
@@ -66,7 +68,8 @@ const SubscriptionPage = () => {
 
     if (id) {
       const fetchData = async () => {
-        const subscriptionData = await fetchSubscriptionById(id);
+        showLoading();
+        const subscriptionData = await fetchSubscriptionById(id).finally(() => hideLoading());
         if (!subscriptionData) {
           router.push("/subscriptions"); // Redireciona para a lista se não encontrar a assinatura
           return;

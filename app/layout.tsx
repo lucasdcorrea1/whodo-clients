@@ -1,55 +1,39 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
+// app/layout.tsx (ou RootLayout)
+import React from "react";
 import StarsCanvas from "@/components/main/StarBackground";
 import Footer from "@/components/main/Footer";
-import Navbar from "@/components/main/Navbar";
-import { AuthProvider, useAuth } from "@/contexts/AuthProvider";
+import { AuthProvider } from "@/contexts/AuthProvider";
 import { NotificationProvider } from "@/contexts/NotificationContext";
-import Lottie from "lottie-react";
-import loadingAnimation from "@/animations/astronaut.json";
 import "./globals.css";
 import AuthenticatedLayout from "@/components/layouts/AuthenticatedLayout";
+import { GlobalProvider } from "@/contexts/GlobalContext";
+import dynamic from "next/dynamic";
+
+// Importa o Navbar dinamicamente, desabilitando o SSR:
+const Navbar = dynamic(() => import("@/components/main/Navbar"), {
+  ssr: false,
+});
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-
-    return () => clearTimeout(timeout);
-  }, []);
-
   return (
     <html lang="en">
       <body className="bg-[#030014] text-white overflow-x-hidden">
-        <AuthProvider>
-          <NotificationProvider>
-            <StarsCanvas />
-            {isLoading ? (
-              <div className="flex items-center justify-center min-h-screen bg-[#030014]">
-                <Lottie
-                  animationData={loadingAnimation}
-                  loop
-                  autoPlay
-                  className="w-48 h-48 sm:w-64 sm:h-64"
-                />
-              </div>
-            ) : (
-              <main className=" sm:px-8">
-                <Navbar/>
+        <GlobalProvider>
+          <AuthProvider>
+            <NotificationProvider>
+              <StarsCanvas />
+              <Navbar />
+              <main className="sm:px-8">
                 <AuthenticatedLayout>{children}</AuthenticatedLayout>
                 <Footer />
               </main>
-            )}
-          </NotificationProvider>
-        </AuthProvider>
+            </NotificationProvider>
+          </AuthProvider>
+        </GlobalProvider>
       </body>
     </html>
   );

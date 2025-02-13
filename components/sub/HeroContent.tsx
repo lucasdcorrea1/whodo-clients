@@ -11,7 +11,7 @@ import astronautAnimation from "@/animations/astronaut.json";
 
 const newsArray = [
   {
-    title: "Whodo",
+    title: "Brillify",
     title2: "20% OFF",
     content: "Inovação para Seu E-commerce",
     content2: "Desconto no 1º mês",
@@ -33,7 +33,7 @@ const newsArray = [
   },
 ];
 
-const newsInterval = 3900;
+const newsInterval = 8000;
 
 const HeroContent = () => {
   const [newsIndex, setNewsIndex] = useState(0);

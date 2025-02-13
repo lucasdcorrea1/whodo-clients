@@ -22,14 +22,31 @@ export interface Plan {
   border: string;
 }
 
+// src/types/Product.ts
+
+export interface ProductImage {
+  url: string;
+  isMain: boolean; // obrigatória
+}
+
 export interface Product {
-  id: string;
+  id?: string;
   name: string;
-  description?: string; // Opcional
+  sku?: string;
+  description: string; // obrigatória; use uma string vazia se não houver valor
   price: number;
-  stock: number;
-  images?: { id: string; url: string; isMain: boolean }[]; // Opcional
-};
+  priceDiscount?: number;
+  stockQuantity?: number;
+  weight?: number;
+  isActive?: boolean;
+  freeShipping?: boolean;
+  categories?: string[];
+  images?: ProductImage[];
+  seoTags?: string[];
+  seoBrands?: string[];
+  seoTitle?: string;
+  seoDescription?: string;
+}
 
 export interface PaginatedResponse<T> {
   items: T[];
@@ -47,6 +64,7 @@ export interface Company {
   themeId: string;
   description?: string; // Opcional
   logoUrl?: string; // Opcional
+  templateJsonData?: string; // Opcional
 };
 export interface Post {
   id: string;

@@ -4,75 +4,96 @@ import React, { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import PlanDetails from "@/components/main/PlanDetails";
 import { motion } from "framer-motion";
-import LoginFormModal from "../../components/modals/LoginFormModal";
 import { useAuth } from "@/contexts/AuthProvider";
 
+// Função para formatar valores em BRL (ex.: R$ 3.057,20)
+const formatBRL = (value) => {
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(value);
+};
+
+// Planos estáticos ajustados conforme as regras de desconto
 const staticPlans = [
   {
     id: "growth",
     name: "Growth",
-    oldPrice: 999.0,
-    newPrice: 799.0,
-    description: "Ideal para projetos em crescimento que precisam de suporte adicional.",
+    // 40 horas:
+    // Preço novo (com 15% de desconto): 40 × 75 = R$ 3.057,00
+    // Preço antigo: 3.057 ÷ 0.85 ≈ R$ 3.596,47
+    oldPrice: 3596.47,
+    newPrice: 3057.0,
+    description:
+      "Solução completa e inovadora para empresas que buscam resultados expressivos, com atendimento premium e foco em performance.",
     details: [
-      "50 horas de desenvolvimento mensal",
-      "Acompanhamento semanal com relatórios",
-      "Suporte técnico padrão via e-mail e chat",
+      "40 horas de desenvolvimento mensal",
+      "Acompanhamento semanal com relatórios detalhados",
+      "Suporte técnico premium via e-mail e chat",
     ],
-    images: ["/CodeCraf2.svg"], // Imagem azul para plano Growth
-    gradient: "from-blue-500 via-sky-500 to-indigo-500", // Gradiente azul suave
-    buttonGradient: "bg-gradient-to-r from-sky-500 to-blue-600 hover:opacity-90",
-    border: "border-blue-400 shadow-blue-600/50",
+    images: ["/CodeCraf2.svg"],
+    gradient: "from-blue-600 via-sky-600 to-indigo-600",
+    buttonGradient:
+      "bg-gradient-to-r from-sky-600 to-blue-700 hover:opacity-90",
+    border: "border-blue-500 shadow-blue-500/50",
   },
   {
     id: "premium",
     name: "Premium",
-    oldPrice: 1499.0,
-    newPrice: 1299.0,
-    description: "Soluções avançadas e suporte dedicado para empresas exigentes.",
+    // 100 horas:
+    // Preço novo (com 20% de desconto): 100 × 75 = R$ 6.000,00
+    // Preço antigo: 6.000 ÷ 0.8 = R$ 7.500,00
+    oldPrice: 7500.0,
+    newPrice: 6000.0,
+    description:
+      "Solução avançada com suporte prioritário e customizações exclusivas para potencializar seu negócio, com foco na entrega de resultados.",
     details: [
       "100 horas de desenvolvimento mensal",
-      "Relatórios detalhados com acompanhamento semanal",
+      "Relatórios detalhados e acompanhamento semanal",
       "Suporte prioritário via e-mail, chat e chamadas",
-      "Equipe dedicada para customizações avançadas",
+      "Equipe especializada para customizações avançadas",
     ],
-    images: ["/CodeCraf.svg"], // Imagem roxa para plano Premium
-    gradient: "from-purple-600 via-purple-700 to-fuchsia-800", // Gradiente roxo exclusivo
-    buttonGradient: "bg-gradient-to-r from-purple-700 to-fuchsia-600 hover:opacity-90",
-    border: "border-purple-500 shadow-purple-700/50",
+    images: ["/CodeCraf.svg"],
+    gradient: "from-purple-700 via-purple-800 to-fuchsia-900",
+    buttonGradient:
+      "bg-gradient-to-r from-purple-800 to-fuchsia-700 hover:opacity-90",
+    border: "border-purple-600 shadow-purple-800/50",
   },
   {
     id: "enterprise",
     name: "Enterprise",
-    oldPrice: 2999.0,
-    newPrice: 2499.0,
-    description: "Plano completo para empresas com alta demanda e projetos complexos.",
+    // 200 horas:
+    // Preço novo (com 30% de desconto): 200 × 75 = R$ 10.500,00
+    // Preço antigo: 10.500 ÷ 0.7 = R$ 15.000,00
+    oldPrice: 15000.0,
+    newPrice: 10500.0,
+    description:
+      "Solução corporativa completa com consultoria estratégica e atendimento 24/7 para demandas complexas, oferecendo máxima performance e personalização.",
     details: [
       "200 horas de desenvolvimento mensal",
       "Gerente de projeto dedicado",
-      "Consultoria estratégica e arquitetural",
+      "Consultoria estratégica e arquitetural personalizada",
       "Suporte 24/7 via múltiplos canais",
     ],
-    images: ["/CodeCraf3.svg"], // Imagem cinza para plano Enterprise
-    gradient: "from-gray-900 via-gray-800 to-black", // Gradiente cinza sofisticado
-    buttonGradient: "bg-gradient-to-r from-gray-800 to-gray-900 hover:opacity-90",
-    border: "border-gray-700 shadow-gray-900/70",
+    images: ["/CodeCraf3.svg"],
+    gradient: "from-gray-800 via-gray-900 to-black",
+    buttonGradient:
+      "bg-gradient-to-r from-gray-900 to-black hover:opacity-90",
+    border: "border-gray-800 shadow-gray-900/70",
   },
 ];
-
-
 
 const SolutionsPage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthenticated } = useAuth();
 
-  const [plans] = useState(staticPlans); // Usando JSON estático
-  const [selectedPlan, setSelectedPlan] = useState<any | null>(null);
+  const [plans] = useState(staticPlans);
+  const [selectedPlan, setSelectedPlan] = useState(null);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
-  // Atualiza o plano selecionado com base no ID nos parâmetros da URL
-  const handlePlanSelect = (planId: string) => {
+  // Atualiza o plano selecionado com base no ID passado pela URL
+  const handlePlanSelect = (planId) => {
     const plan = plans.find((p) => p.id === planId);
     setSelectedPlan(plan || null);
     router.push(`/solutions?id=${planId}`);
@@ -97,42 +118,55 @@ const SolutionsPage = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
           >
-            {plans.map((plan) => (
-              <motion.div
-                key={plan.id}
-                className={`relative p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out bg-gradient-to-br ${plan.gradient} ${plan.border}`}
-                whileHover={{ scale: 1.05 }}
-                onClick={() => handlePlanSelect(plan.id)}
-              >
-                <div className="absolute top-4 right-4">
-                  <span className="bg-white px-3 py-1 text-sm font-semibold rounded-full shadow-md text-gray-800">
-                    {plan.details[0]}
-                  </span>
-                </div>
-                <img
-                  src={plan.images[0]}
-                  alt={plan.name}
-                  className="w-full h-40 object-contain mb-4 rounded-md"
-                />
-                <h3 className="text-2xl font-bold text-white">{plan.name}</h3>
-                <p className="text-gray-200 text-sm mt-2">{plan.description}</p>
-                <div className="mt-4">
-                  <span className="line-through text-gray-300 text-sm">
-                    R$ {plan.oldPrice.toFixed(2)}
-                  </span>
-                  <span className="text-white font-bold text-lg ml-2">
-                    R$ {plan.newPrice.toFixed(2)}
-                  </span>
-                </div>
-                <div className="mt-6 flex justify-center">
-                  <button
-                    className={`px-4 py-2 ${plan.buttonGradient} text-white rounded-lg font-semibold hover:opacity-90 transition-all`}
-                  >
-                    Ver Mais
-                  </button>
-                </div>
-              </motion.div>
-            ))}
+            {plans.map((plan) => {
+              // Calcula o desconto em %
+              const discountPercentage = Math.round(
+                ((plan.oldPrice - plan.newPrice) / plan.oldPrice) * 100
+              );
+              return (
+                <motion.div
+                  key={plan.id}
+                  className={`relative p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out bg-gradient-to-br ${plan.gradient} ${plan.border}`}
+                  whileHover={{ scale: 1.05 }}
+                  onClick={() => handlePlanSelect(plan.id)}
+                >
+                  {/* Badge de desconto (canto superior esquerdo) */}
+                  <div className="absolute top-4 left-4">
+                    <span className="bg-red-600 text-white px-3 py-1 text-sm font-bold rounded-full shadow-lg">
+                      {discountPercentage}% OFF
+                    </span>
+                  </div>
+                  <img
+                    src={plan.images[0]}
+                    alt={plan.name}
+                    className="w-full h-40 object-contain mb-4 rounded-md"
+                  />
+                  <h3 className="text-2xl font-bold text-white">{plan.name}</h3>
+                  {/* Badge de horas posicionado abaixo do título */}
+                  <div className="flex justify-start mt-2 mb-2">
+                    <span className="bg-white px-3 py-1 text-sm font-semibold rounded-full shadow-md text-gray-800">
+                      {plan.details[0]}
+                    </span>
+                  </div>
+                  <p className="text-gray-200 text-sm mt-2">{plan.description}</p>
+                  <div className="mt-4">
+                    <span className="line-through text-gray-300 text-sm">
+                      {formatBRL(plan.oldPrice)}
+                    </span>
+                    <span className="text-white font-bold text-lg ml-2">
+                      {formatBRL(plan.newPrice)}
+                    </span>
+                  </div>
+                  <div className="mt-6 flex justify-center">
+                    <button
+                      className={`px-4 py-2 ${plan.buttonGradient} text-white rounded-lg font-semibold hover:opacity-90 transition-all`}
+                    >
+                      Ver Mais
+                    </button>
+                  </div>
+                </motion.div>
+              );
+            })}
           </motion.div>
         ) : (
           <motion.div
@@ -152,14 +186,6 @@ const SolutionsPage = () => {
           </motion.div>
         )}
       </section>
-
-      {/* Modal de Login */}
-      {isLoginModalOpen && (
-        <LoginFormModal
-          onClose={() => setIsLoginModalOpen(false)}
-          onLoginSuccess={handleLoginSuccess}
-        />
-      )}
     </>
   );
 };

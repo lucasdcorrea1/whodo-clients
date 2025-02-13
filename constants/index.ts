@@ -1,3 +1,4 @@
+
 export const Product_data = [
   {
     skill_name: "Plano Básico",
@@ -128,3 +129,4 @@ export const Other_skill = [
     ,
   },
 ];
+

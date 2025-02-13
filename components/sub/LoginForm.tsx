@@ -11,10 +11,13 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { FaUserCircle } from "react-icons/fa";
 import styles from "./LoginForm.module.css";
 import { loginUser, registerUser } from "@/services/AdminService";
+import { useGlobalContext } from "@/contexts/GlobalContext";
 
 const LoginForm = () => {
   const router = useRouter();
   const { showNotification } = useNotification();
+  const { showLoading, hideLoading } = useGlobalContext();
+
   const { login } = useAuth();
   const [state, setState] = useState<"login" | "register" | "recovery">("login");
   const [loading, setLoading] = useState(false);
@@ -66,38 +69,36 @@ const LoginForm = () => {
       return;
     }
 
-    setLoading(true);
-
+    showLoading();
     try {
       if (state === "login") {
-        setTimeout(async () => {
-          const data = await loginUser(formData.email, formData.password);
-          login(data.data.user);
-          showNotification("Login realizado com sucesso!", "success");
-          setLoading(false);
-          router.push("/");
-        }, 2000);
+          await loginUser(formData.email, formData.password).then((res) => {
+            login(res.data.user);
+            showNotification("Login realizado com sucesso!", "success");
+            router.push("/");
+          })
+          .catch((e) => {
+            showNotification(e.message, "error");
+          })
+          .finally(() => {
+            hideLoading();
+          });
       } else if (state === "register" && currentStep === 2) {
-        setTimeout(async () => {
           await registerUser(
             formData.name,
             formData.email,
             formData.password,
             formData.cpfCnpj
-          );
-          showNotification("Registro realizado com sucesso!", "success");
-          setLoading(false);
-          handleState("login");
-        }, 2000);
+          ).finally(() => {
+            hideLoading();
+          });;
       } else if (state === "recovery") {
-        setTimeout(() => {
-          showNotification(
-            `Instruções de recuperação enviadas para: ${formData.email}`,
-            "success"
-          );
-          setLoading(false);
-          handleState("login");
-        }, 2000);
+        showNotification(
+          `Instruções de recuperação enviadas para: ${formData.email}`,
+          "success"
+        );
+        setLoading(false);
+        handleState("login");
       }
     } catch (error: any) {
       const errorMessage =

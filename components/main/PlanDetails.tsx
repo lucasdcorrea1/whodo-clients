@@ -5,19 +5,19 @@ import Lottie from "lottie-react";
 import animationDetails from "@/animations/Animation04.json";
 import rocketAnimation from "@/animations/Animation05.json"; // Animação do foguete
 import { useAuth } from "@/contexts/AuthProvider";
-import { useNotification } from "@/contexts/NotificationContext";
 import { useRouter } from "next/navigation";
+import LoginFormModal from "../modals/LoginFormModal"; // Import do LoginModal
 
 const PlanDetails = ({ plan, onBack }: { plan: any; onBack: () => void }) => {
   const [step, setStep] = useState<"animation1" | "animation2">("animation1");
   const [rocketVisible, setRocketVisible] = useState(false); // Controle do foguete subindo
   const { isAuthenticated } = useAuth();
-  const { showNotification } = useNotification();
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false); // Controle do modal de login
   const router = useRouter();
 
   const handleSubscribe = async () => {
     if (!isAuthenticated) {
-      showNotification("Por favor, faça login para continuar.", "warning");
+      setIsLoginModalOpen(true); // Abre o modal de login
       return;
     }
 
@@ -93,6 +93,17 @@ const PlanDetails = ({ plan, onBack }: { plan: any; onBack: () => void }) => {
             style={{ background: "transparent" }}
           />
         </div>
+      )}
+
+      {/* Modal de Login */}
+      {isLoginModalOpen && (
+        <LoginFormModal
+          onClose={() => setIsLoginModalOpen(false)} // Fecha o modal
+          onLoginSuccess={() => {
+            setIsLoginModalOpen(false); // Fecha o modal após sucesso no login
+            handleSubscribe(); // Continua o processo de assinatura
+          }}
+        />
       )}
 
       {/* Estilo para a animação do foguete */}

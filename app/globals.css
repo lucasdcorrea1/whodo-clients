@@ -80,7 +80,6 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  overflow: hidden; /* Remove overflow */
 }
 
 /* Título e descrição do projeto */

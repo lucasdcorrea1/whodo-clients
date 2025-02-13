@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { FaEdit, FaSave } from "react-icons/fa";
 import { useRouter } from "next/navigation";
+import { profileService } from "@/services/ProfileService";
 
 // Tipos para o Perfil do Usuário
 interface UserProfile {
@@ -22,24 +23,63 @@ interface User {
 }
 
 const ProfilePage: React.FC = () => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<any>(null);
+  const [profileUser, setProfileUser] = useState<UserProfile | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editProfile, setEditProfile] = useState<UserProfile | null>(null);
   const router = useRouter();
 
-  useEffect(() => {
-    // Verifica se o usuário está logado
-    const userData = localStorage.getItem("user");
+  // useEffect(() => {
+  //   // Ao carregar a página, busca o perfil do usuário
+  //   const userData = localStorage.getItem("user");
+  //   const fetchProfile = async () => {
+  //     try {
+  //       const userProfile = await profileService.getProfile();
+  //       if (userProfile) {
+  //         setProfileUser(userProfile);
+  //       } else {
+  //         // Se a API não retornar nada, significa que não existe perfil
+  //         // Você pode já iniciar o modo de edição/cadastro
+  //         setIsEditing(true);
+  //       }
+  //     } catch (error) {
+        
+  //       console.error("Erro ao buscar o perfil:", error);
+  //       // Se der erro 401 ou algo assim, redireciona para login
+  //       router.replace("/login");
+  //     }
+  //   };
 
-    if (userData) {
-      const parsedUser = JSON.parse(userData) as User;
-      setUser(parsedUser);
-      setEditProfile({ ...parsedUser.profile });
-    } else {
-      // Redireciona para a página de login se não estiver autenticado
-      router.replace("/login");
+  //   fetchProfile();
+  // }, [router]);
+
+  
+useEffect(() => {
+  const userData = localStorage.getItem("user");
+
+  if (userData) {
+    const parsedUser = JSON.parse(userData) as User;
+
+    // Se não existir `profile`, cria um objeto de perfil vazio
+    if (!parsedUser.profile) {
+      parsedUser.profile = {
+        fullName: "",
+        phoneNumber: "",
+        imageProfile: "",
+        cnpj: "",
+        address: "",
+        updatedAt: new Date().toISOString(),
+      };
+      // Já coloca em modo de edição, pois queremos cadastrar o perfil
+      setIsEditing(true);
     }
-  }, [router]);
+
+    setUser(parsedUser);
+    setEditProfile({ ...parsedUser.profile });
+  } else {
+    router.replace("/login");
+  }
+}, [router]);
 
   const handleInputChange = (field: keyof UserProfile, value: string) => {
     if (editProfile) {
@@ -49,10 +89,20 @@ const ProfilePage: React.FC = () => {
 
   const handleSave = () => {
     if (user && editProfile) {
-      const updatedUser = { ...user, profile: { ...editProfile, updatedAt: new Date().toISOString() } };
-      setUser(updatedUser);
-      localStorage.setItem("user", JSON.stringify(updatedUser));
-      setIsEditing(false);
+      const updateUser = { 
+        name: user.name,
+        address: editProfile.address,
+        cnpj: editProfile.cnpj,
+        phoneNumber: editProfile.phoneNumber,
+        imageProfile: editProfile.imageProfile,
+      };
+
+      profileService.updateProfile(updateUser).then((r) => {
+        const updatedUser = { ...user, profile: { ...editProfile, updatedAt: new Date().toISOString() } };
+        setUser(updatedUser);
+        setIsEditing(false);
+        localStorage.setItem("user", JSON.stringify(updatedUser));
+      })
     }
   };
 
