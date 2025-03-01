@@ -7,12 +7,9 @@ import { NotificationProvider } from "@/contexts/NotificationContext";
 import "./globals.css";
 import AuthenticatedLayout from "@/components/layouts/AuthenticatedLayout";
 import { GlobalProvider } from "@/contexts/GlobalContext";
-import dynamic from "next/dynamic";
 
 // Importa o Navbar dinamicamente, desabilitando o SSR:
-const Navbar = dynamic(() => import("@/components/main/Navbar"), {
-  ssr: false,
-});
+import Navbar from "@/components/main/Navbar";
 
 export default function RootLayout({
   children,

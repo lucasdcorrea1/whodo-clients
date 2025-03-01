@@ -1,6 +1,5 @@
 import React from "react";
 import { Box, TextField } from "@mui/material";
-import { NumericFormat } from "react-number-format";
 import InputMask from "react-input-mask";
 
 export interface CreditCardEditableProps {
@@ -24,6 +23,13 @@ const CreditCardEditable: React.FC<CreditCardEditableProps> = ({
   onExpirationDateChange,
   onCvvChange,
 }) => {
+  // Verifica se nenhum campo foi preenchido
+  const isEmpty =
+    !( (cardNumber || "").trim() ||
+       (cardHolder || "").trim() ||
+       (expirationDate || "").trim() ||
+       (cvv || "").trim() );
+
   return (
     <Box
       sx={{
@@ -40,6 +46,30 @@ const CreditCardEditable: React.FC<CreditCardEditableProps> = ({
         overflow: "hidden",
       }}
     >
+      {/* Etiqueta de instrução centralizada na parte superior, um tiquinho mais abaixo */}
+      {isEmpty && (
+        <Box
+          sx={{
+            position: "absolute",
+            top: "20px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            fontSize: "0.85rem",
+            fontWeight: 500,
+            color: "#333",
+            textShadow: "0px 1px 2px rgba(0,0,0,0.3)",
+            pointerEvents: "none",
+            textAlign: "center",
+            px: 2,
+            py: 0.5,
+            borderRadius: "8px",
+            backgroundColor: "rgba(255,255,255,0.9)",
+          }}
+        >
+          Insira os dados
+        </Box>
+      )}
+
       {/* Cabeçalho com chip e logotipo */}
       <Box
         sx={{
@@ -47,6 +77,8 @@ const CreditCardEditable: React.FC<CreditCardEditableProps> = ({
           justifyContent: "space-between",
           alignItems: "center",
           mb: 1,
+          position: "relative",
+          zIndex: 1,
         }}
       >
         {/* Representação do chip */}
@@ -87,29 +119,36 @@ const CreditCardEditable: React.FC<CreditCardEditableProps> = ({
         </Box>
       </Box>
 
-      {/* Campo para o Número do Cartão com NumericFormat */}
-      <NumericFormat
+      {/* Campo para o Número do Cartão com InputMask */}
+      <InputMask
+        mask="#### #### #### ####"
         value={cardNumber}
-        onValueChange={({ value }) => onCardNumberChange(value)}
-        format="#### #### #### ####"
-        placeholder="0000 0000 0000 0000"
-        customInput={TextField}
-        InputProps={{
-          disableUnderline: true,
-          style: {
-            fontSize: "1.2rem",
-            letterSpacing: "0.3rem",
-            color: "#fff",
-          },
-        }}
-        sx={{
-          position: "absolute",
-          top: "50%",
-          left: 16,
-          width: "calc(100% - 32px)",
-          transform: "translateY(-50%)",
-        }}
-      />
+        onChange={(e) => onCardNumberChange(e.target.value)}
+        maskChar=""
+      >
+        {(inputProps: any) => (
+          <TextField
+            {...inputProps}
+            placeholder="0000 0000 0000 0000"
+            InputProps={{
+              disableUnderline: true,
+              style: {
+                fontSize: "1.2rem",
+                letterSpacing: "0.3rem",
+                color: "#fff",
+              },
+            }}
+            sx={{
+              position: "absolute",
+              top: "50%",
+              left: 16,
+              width: "calc(100% - 32px)",
+              transform: "translateY(-50%)",
+              zIndex: 1,
+            }}
+          />
+        )}
+      </InputMask>
 
       {/* Linha inferior com Nome do Titular, Data de Expiração e CVV */}
       <Box
@@ -120,6 +159,7 @@ const CreditCardEditable: React.FC<CreditCardEditableProps> = ({
           right: 16,
           display: "flex",
           gap: 2,
+          zIndex: 1,
         }}
       >
         <TextField

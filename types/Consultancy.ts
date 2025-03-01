@@ -1,13 +1,21 @@
-// Centralize a definição da interface em um arquivo compartilhado
+// src/types/Consultancy.ts
+
+export interface ConsultancySubscription {
+  signedAt: string; // Data de assinatura
+  hours: number;    // Número de horas contratadas
+  planId: "growth" | "premium" | "enterprise" | string; // Identificador do plano
+}
+
 export interface Consultancy {
   id: number;
-  type: string;
   message: string;
-  viewed: boolean;
   createdAt: string;
-  name: string; // Client name
-  email: string; // Client email
-};
+  viewed: boolean;
+  name: string;       // Nome do cliente
+  email: string;      // Email do cliente
+  subscription: ConsultancySubscription;
+}
+
 
 export interface Plan {
   id: string;

@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 
-// Tipagem para pedidos
 interface Order {
   id: number;
   store: string;
@@ -15,7 +14,6 @@ const OrdersPage = () => {
   const [orders, setOrders] = useState<Order[]>([]);
 
   useEffect(() => {
-    // Simulação de dados. Substituir por chamada à API no futuro.
     const fetchOrders = async () => {
       const mockOrders: Order[] = [
         { id: 1, store: "Loja A", total: "R$ 200,00", date: "2025-01-25", status: "Concluído" },

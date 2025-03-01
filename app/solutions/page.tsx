@@ -7,12 +7,13 @@ import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthProvider";
 
 // Função para formatar valores em BRL (ex.: R$ 3.057,20)
-const formatBRL = (value) => {
+const formatBRL = (value: number): string => {
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL",
   }).format(value);
 };
+
 
 // Planos estáticos ajustados conforme as regras de desconto
 const staticPlans = [
@@ -82,22 +83,38 @@ const staticPlans = [
     border: "border-gray-800 shadow-gray-900/70",
   },
 ];
+interface Plan {
+  id: string;
+  name: string;
+  oldPrice: number;
+  newPrice: number;
+  description: string;
+  details: string[];
+  images: string[];
+  gradient: string;
+  buttonGradient: string;
+  border: string;
+}
 
 const SolutionsPage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthenticated } = useAuth();
 
-  const [plans] = useState(staticPlans);
-  const [selectedPlan, setSelectedPlan] = useState(null);
+
+
+  
+  const [plans] = useState<Plan[]>(staticPlans);
+  const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+  
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
-  // Atualiza o plano selecionado com base no ID passado pela URL
-  const handlePlanSelect = (planId) => {
+  const handlePlanSelect = (planId: string) => {
     const plan = plans.find((p) => p.id === planId);
     setSelectedPlan(plan || null);
     router.push(`/solutions?id=${planId}`);
   };
+  
 
   const handleBack = () => {
     setSelectedPlan(null);

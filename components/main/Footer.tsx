@@ -79,6 +79,11 @@ const Footer = () => {
                 Blog
               </Link>
             </li>
+            <li>
+              <Link href="/landing" className="hover:text-purple-400 transition">
+                Landing Codecrafters
+              </Link>
+            </li>
           </ul>
         </div>
 

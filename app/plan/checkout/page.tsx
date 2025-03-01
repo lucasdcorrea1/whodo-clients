@@ -95,12 +95,23 @@ const CheckoutPage: React.FC = () => {
     }
   }, [payments, selectedPayment]);
 
-  // Atualiza os dados do cartão conforme o usuário digita
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setPaymentDetails((prev) => ({ ...prev, [name]: value }));
-  };
 
+  const handleCardNumberChange = (value: string) => {
+    setPaymentDetails((prev) => ({ ...prev, cardNumber: value }));
+  };
+  
+  const handleCardHolderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPaymentDetails((prev) => ({ ...prev, cardHolder: e.target.value }));
+  };
+  
+  const handleExpirationDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPaymentDetails((prev) => ({ ...prev, expirationDate: e.target.value }));
+  };
+  
+  const handleCvvChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPaymentDetails((prev) => ({ ...prev, cvv: e.target.value }));
+  };
+  
   const handlePaymentMethodChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPaymentMethod(e.target.value);
   };
@@ -116,20 +127,18 @@ const CheckoutPage: React.FC = () => {
       showNotification("Por favor, preencha todos os campos do cartão.", "error");
       return;
     }
+    if (!selectedPayment) {
+      showNotification("Nenhum pagamento selecionado.", "error");
+      return;
+    }
     setLoading(true);
     try {
       await createDetailedSubscription({
-        paymentId: selectedPayment?.id,
-        paymentMethod,
-        ...(paymentMethod === "cartao"
-          ? {
-              cardNumber: paymentDetails.cardNumber,
-              cardHolder: paymentDetails.cardHolder,
-              expirationDate: paymentDetails.expirationDate,
-              cvv: paymentDetails.cvv,
-            }
-          : {}),
-        amount: selectedPayment?.amount,
+        companyName: "Minha Empresa", // ajuste conforme necessário
+        companyDescription: "Descrição da Empresa", // ajuste conforme necessário
+        themeId: 1, // ajuste conforme necessário
+        templateId: 1, // ajuste conforme necessário
+        value: selectedPayment.amount,
       });
       showNotification("Pagamento realizado com sucesso!", "success");
       setCurrentStep(1);
@@ -153,7 +162,7 @@ const CheckoutPage: React.FC = () => {
         return (
           <Box
             component="form"
-            onSubmit={(e) => {
+            onSubmit={(e: React.FormEvent<HTMLFormElement>) => {
               e.preventDefault();
               handleNextStep();
             }}
@@ -192,7 +201,12 @@ const CheckoutPage: React.FC = () => {
               <Typography variant="subtitle1" sx={{ color: "#fff", mb: 1 }}>
                 Método de Pagamento
               </Typography>
-              <RadioGroup row name="paymentMethod" value={paymentMethod} onChange={handlePaymentMethodChange}>
+              <RadioGroup
+                row
+                name="paymentMethod"
+                value={paymentMethod}
+                onChange={handlePaymentMethodChange}
+              >
                 <FormControlLabel
                   value="cartao"
                   control={<Radio sx={{ color: "#fff" }} />}
@@ -215,16 +229,17 @@ const CheckoutPage: React.FC = () => {
             </Box>
 
             {paymentMethod === "cartao" && (
-              <CreditCardEditable
-                cardNumber={paymentDetails.cardNumber}
-                cardHolder={paymentDetails.cardHolder}
-                expirationDate={paymentDetails.expirationDate}
-                onCardNumberChange={handleInputChange}
-                onCardHolderChange={handleInputChange}
-                onExpirationDateChange={handleInputChange}
-                onCvvChange={handleInputChange}
-              />
-            )}
+            <CreditCardEditable
+              cardNumber={paymentDetails.cardNumber}
+              cardHolder={paymentDetails.cardHolder}
+              expirationDate={paymentDetails.expirationDate}
+              cvv={paymentDetails.cvv} // Agora passando cvv também
+              onCardNumberChange={handleCardNumberChange}
+              onCardHolderChange={handleCardHolderChange}
+              onExpirationDateChange={handleExpirationDateChange}
+              onCvvChange={handleCvvChange}
+            />
+          )}
 
             {paymentMethod === "boleto" && (
               <Box sx={{ mb: 2, textAlign: "center" }}>

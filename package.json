@@ -21,6 +21,7 @@
     "@mui/styled-engine-sc": "^6.0.0-alpha.14",
     "@react-three/drei": "^9.120.4",
     "@react-three/fiber": "^8.9.3",
+    "@types/react-input-mask": "^3.0.6",
     "axios": "^1.7.9",
     "chart.js": "^4.4.7",
     "date-fns": "^4.1.0",

@@ -5,11 +5,9 @@ import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-
-// Importação dinâmica do Lottie para evitar problemas com SSR
-const Lottie = dynamic(() => import("react-lottie"), { ssr: false });
-
+import Lottie from "react-lottie";
 import loadingAnimation from "@/animations/Animation03.json";
+import LoginFormModal from "@/components/modals/LoginFormModal"; // importe o modal
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -18,6 +16,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [notificationCount, setNotificationCount] = useState(3);
+  const [showLoginModal, setShowLoginModal] = useState(false); // estado para o modal
 
   useEffect(() => {
     if (pathname === "/login" && user) {
@@ -39,9 +38,9 @@ const Navbar = () => {
     setIsLoading(true);
     setMenuOpen(false);
     if (path.startsWith("http")) {
-      window.location.href = path; // Redireciona para links externos
+      window.location.href = path;
     } else {
-      router.push(path); // Navegação interna
+      router.push(path);
     }
     setTimeout(() => setIsLoading(false), 1000);
   };
@@ -53,6 +52,7 @@ const Navbar = () => {
     rendererSettings: {
       preserveAspectRatio: "xMidYMid slice",
     },
+    eventListeners: [],
   };
 
   return (
@@ -62,18 +62,27 @@ const Navbar = () => {
           <Lottie options={defaultOptions} height={200} width={200} />
         </div>
       )}
-      <nav className="fixed top-0 w-full h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#2c0a4e] to-[#3a1762] backdrop-blur-lg shadow-lg z-50">
+      
+      {/* Renderização condicional do modal de login */}
+      {showLoginModal && (
+        <LoginFormModal
+          onClose={() => setShowLoginModal(false)}
+          onLoginSuccess={() => setShowLoginModal(false)}
+        />
+      )}
+
+      <nav className="fixed top-0 w-full  h-16 flex items-center justify-between px-6 sm:px-8 bg-gradient-to-r from-[#2c0a4e] to-[#3a1762] backdrop-blur-lg shadow-lg z-50">
         {/* Logo */}
         <div
           onClick={() => {
             router.push("/");
             setMenuOpen(false);
           }}
-          className="flex items-center cursor-pointer"
+          className="flex ml-6 items-center cursor-pointer"
         >
           <Image src="/NavLogo.svg" alt="Logo" width={30} height={30} />
           <span className="ml-2 text-white text-xl font-semibold hidden md:block">
-            Whodo Group
+            Whodo 
           </span>
         </div>
 
@@ -111,7 +120,6 @@ const Navbar = () => {
         <div className="flex items-center gap-4">
           {user ? (
             <div className="relative">
-              {/* Avatar */}
               <div
                 onMouseEnter={() => setMenuOpen(true)}
                 className="cursor-pointer"
@@ -123,14 +131,12 @@ const Navbar = () => {
                   height={40}
                   className="w-10 h-10 rounded-full border-2 border-[#4b2e7a] shadow-lg object-cover"
                 />
-                {/* Notificações */}
                 {notificationCount > 0 && (
                   <span className="absolute top-0 right-0 text-xs text-white bg-red-500 rounded-full px-1.5 py-0.5 shadow-md">
                     {notificationCount}
                   </span>
                 )}
               </div>
-              {/* Dropdown Menu */}
               {menuOpen && (
                 <div
                   onMouseLeave={() => setMenuOpen(false)}
@@ -186,7 +192,8 @@ const Navbar = () => {
           ) : (
             <button
               onClick={() => {
-                router.push("/login");
+                // Em vez de redirecionar, abre o modal de login
+                setShowLoginModal(true);
                 setMenuOpen(false);
               }}
               className="text-white bg-gradient-to-r from-[#2c0a4e] to-[#3a1762] rounded-full py-2 px-4 transition-all hover:from-[#1f073a] hover:to-[#2b0f48] hover:scale-105"
